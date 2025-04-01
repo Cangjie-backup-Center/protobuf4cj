@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 package protobuf
 
@@ -37,43 +37,43 @@ public class RepeatedField<T> <: Collection<T> {
     }
 
     public func set(index: Int64, element: T): Unit {
-        data[index] = element
+        data.set(index, element)
         parent?.markDirty()
     }
 
     public func append(element: T): Unit {
-        data.add(element)
+        data.append(element)
         parent?.markDirty()
     }
 
     public func appendAll(elements: Collection<T>): Unit {
-        data.add(all: elements)
+        data.appendAll(elements)
         parent?.markDirty()
     }
 
     public func insert(index: Int64, element: T): Unit {
-        data.add(element, at: index)
+        data.insert(index, element)
         parent?.markDirty()
     }
 
     public func insertAll(index: Int64, elements: Collection<T>): Unit {
-        data.add(all: elements, at: index)
+        data.insertAll(index, elements)
         parent?.markDirty()
     }
 
     public func prepend(element: T): Unit {
-        data.add(element)
+        data.prepend(element)
         parent?.markDirty()
     }
 
     public func prependAll(elements: Collection<T>): Unit {
-        data.add(all: elements, at: 0)
+        data.prependAll(elements)
         parent?.markDirty()
     }
 
     public func remove(index: Int64): T {
         parent?.markDirty()
-        data.remove(at: index)
+        data.remove(index)
     }
 
     public func remove(range: Range<Int64>): Unit {
@@ -118,7 +118,7 @@ public class RepeatedField<T> <: Collection<T> {
     public func sortBy(comparator: (T, T) -> Ordering, stable!: Bool = false): Unit { data.sortBy(stable: stable, comparator: comparator) }
     public func reserve(additional: Int64): Unit { data.reserve(additional) }
     public func toArray(): Array<T> { data.toArray() }
-    public func capacity(): Int64 { data.capacity }
+    public func capacity(): Int64 { data.capacity() }
     public func iterator(): Iterator<T> { data.iterator() }
     public prop size: Int64 { get() { data.size } }
     public func isEmpty(): Bool { data.isEmpty() }
@@ -126,7 +126,7 @@ public class RepeatedField<T> <: Collection<T> {
     public operator func [](index: Int64): T { data[index] }
     public operator func [](index: Int64, value!: T): Unit { data[index] = value; parent?.markDirty() }
 
-    func appendDirty(element: T): Unit { data.add(element) }
+    func appendDirty(element: T): Unit { data.append(element) }
     func setParent(parent: MessageLite): Unit { this.parent = parent }
     func getRawData() { data }
 }
@@ -184,7 +184,7 @@ extend<T> RepeatedField<T> <: Equatable<ArrayList<T>> where T <: Equatable<T> {
     }
 }
 
-extend RepeatedField<BytesSlice> <: Equatable<Bytes> {
+extend<T> RepeatedField<T> <: Equatable<Bytes> where T <: BytesSlice {
     public operator func ==(that: Bytes): Bool {
         for (s in getRawData() where s != that) {
             return false
@@ -233,7 +233,7 @@ public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <
 
     public func set(index: Int64, element: T): Unit {
         unlink(this[index])
-        data[index] = element
+        data.set(index, element)
         parent?.markDirty()
         link(element)
     }
@@ -245,37 +245,37 @@ public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <
     }
 
     public func append(element: T): Unit {
-        data.add(element)
+        data.append(element)
         parent?.markDirty()
         link(element)
     }
 
     public func appendAll(elements: Collection<T>): Unit {
-        data.add(all: elements)
+        data.appendAll(elements)
         parent?.markDirty()
         link(elements)
     }
 
     public func insert(index: Int64, element: T): Unit {
-        data.add(element, at: index)
+        data.insert(index, element)
         parent?.markDirty()
         link(element)
     }
 
     public func insertAll(index: Int64, elements: Collection<T>): Unit {
-        data.add(all: elements, at: index)
+        data.insertAll(index, elements)
         parent?.markDirty()
         link(elements)
     }
 
     public func prepend(element: T): Unit {
-        data.add(element)
+        data.prepend(element)
         parent?.markDirty()
         link(element)
     }
 
     public func prependAll(elements: Collection<T>): Unit {
-        data.add(all: elements, at: 0)
+        data.prependAll(elements)
         parent?.markDirty()
         link(elements)
     }
@@ -283,7 +283,7 @@ public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <
     public func remove(index: Int64): T {
         unlink(data[index])
         parent?.markDirty()
-        data.remove(at: index)
+        data.remove(index)
     }
 
     public func remove(range: Range<Int64>): Unit {
@@ -310,7 +310,7 @@ public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <
         data.clear()
         for (m in rf.data) {
             let c = m.clone()
-            data.add(c)
+            data.append(c)
             link(c)
         }
         parent?.markDirty()
@@ -366,7 +366,7 @@ public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <
     public func sortBy(comparator: (T, T) -> Ordering, stable!: Bool = false): Unit { data.sortBy(stable: stable, comparator: comparator) }
     public func reserve(additional: Int64): Unit { data.reserve(additional) }
     public func toArray(): Array<T> { data.toArray() }
-    public func capacity(): Int64 { data.capacity }
+    public func capacity(): Int64 { data.capacity() }
     public func iterator(): Iterator<T> { data.iterator() }
     public prop size: Int64 { get() { data.size } }
     public func isEmpty(): Bool { data.isEmpty() }
@@ -378,7 +378,7 @@ public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <
     public operator func ==(that: RepeatedMessage<T>): Bool { data == that.data }
     public operator func !=(that: RepeatedMessage<T>): Bool { data != that.data }
 
-    func appendDirty(element: T): Unit { data.add(element); link(element) }
+    func appendDirty(element: T): Unit { data.append(element); link(element) }
     func setParent(parent: MessageLite): Unit { this.parent = parent }
 }
 

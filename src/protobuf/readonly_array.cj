@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 package protobuf
 
@@ -13,7 +13,7 @@ public struct RoArray<T> {
     }
 
     public init(size:Int64, item!:T) {
-        data = Array(size, repeat: item)
+        data = Array(size, item: item)
     }
 
     /* constuct ro-array from the copy of collection */
@@ -101,7 +101,7 @@ extend<T> RoArray<T> <: ToString where T <: ToString {
     }
 }
 
-extend RoArray<Byte> <: Hashable {
+extend<T> RoArray<T> <: Hashable where T <: Byte {
     public func hashCode(): Int64 {
         var hasher = DefaultHasher()
         for (v in data) {

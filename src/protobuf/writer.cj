@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
 package protobuf
@@ -176,7 +176,7 @@ public class SimpleWriter <: BytesWriter {
     }
 
     public init(size: Int64) {
-        this(Bytes(size, repeat: 0))
+        this(Bytes(size, item: 0))
     }
 
     /* reset offset to `0` */

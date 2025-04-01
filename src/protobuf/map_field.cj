@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 package protobuf
 
@@ -44,12 +44,8 @@ public class MapField<K, V> <: Map<K, V> where K <: Hashable & Equatable<K> {
         data.contains(key)
     }
 
-    public func contains(all!: Collection<K>): Bool {
-        data.contains(all: all)
-    }
-
-    public func entryView(key: K): MapEntryView<K, V> {
-        data.entryView(key)
+    public func containsAll(keys: Collection<K>): Bool {
+        data.containsAll(keys)
     }
 
     public operator func [](key: K, value!: V): Unit {
@@ -57,13 +53,13 @@ public class MapField<K, V> <: Map<K, V> where K <: Hashable & Equatable<K> {
         parent?.markDirty()
     }
 
-    public func add(key: K, value: V): ?V {
+    public func put(key: K, value: V): ?V {
         parent?.markDirty()
-        data.add(key, value)
+        data.put(key, value)
     }
 
-    public func add(all!: Collection<(K, V)>): Unit {
-        data.add(all: all)
+    public func putAll(elements: Collection<(K, V)>): Unit {
+        data.putAll(elements)
         parent?.markDirty()
     }
 
@@ -72,8 +68,8 @@ public class MapField<K, V> <: Map<K, V> where K <: Hashable & Equatable<K> {
         data.remove(key)
     }
 
-    public func remove(all!: Collection<K>): Unit {
-        data.remove(all: all)
+    public func removeAll(keys: Collection<K>): Unit {
+        data.removeAll(keys)
         parent?.markDirty()
     }
 
@@ -111,7 +107,7 @@ public class MapField<K, V> <: Map<K, V> where K <: Hashable & Equatable<K> {
     }
 
     public func reserve(additional: Int64): Unit { data.reserve(additional) }
-    public func capacity(): Int64 { data.capacity }
+    public func capacity(): Int64 { data.capacity() }
     public func clone(): MapField<K, V> { MapField(this) }
     public func toHashMap(): HashMap<K, V> { data.clone() }
     public func keys(): EquatableCollection<K> { data.keys() }
@@ -214,20 +210,16 @@ public class MapMessage<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>, V
         data.contains(key)
     }
 
-    public func contains(all!: Collection<K>): Bool {
-        data.contains(all: all)
-    }
-
-    public func entryView(key: K): MapEntryView<K, V> {
-        data.entryView(key)
+    public func containsAll(keys: Collection<K>): Bool {
+        data.containsAll(keys)
     }
 
     public operator func [](key: K, value!: V): Unit {
-        add(key, value)
+        put(key, value)
     }
 
-    public func add(key: K, value: V): ?V {
-        let old = data.add(key, value)
+    public func put(key: K, value: V): ?V {
+        let old = data.put(key, value)
         if (let Some(m) <- old) { unlink(m) }
 
         parent?.markDirty()
@@ -235,9 +227,9 @@ public class MapMessage<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>, V
         return old
     }
 
-    public func add(all!: Collection<(K, V)>): Unit {
-        for ((k, v) in all) {
-            if (let Some(m) <- data.add(k, v)) {
+    public func putAll(elements: Collection<(K, V)>): Unit {
+        for ((k, v) in elements) {
+            if (let Some(m) <- data.put(k, v)) {
                 unlink(m)
             }
 
@@ -257,8 +249,8 @@ public class MapMessage<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>, V
         return None
     }
 
-    public func remove(all!: Collection<K>): Unit {
-        for (key in all) {
+    public func removeAll(keys: Collection<K>): Unit {
+        for (key in keys) {
             if (let Some(m) <- data.remove(key)) {
                 unlink(m)
             }
@@ -347,7 +339,7 @@ public class MapMessage<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>, V
     }
 
     public func reserve(additional: Int64): Unit { data.reserve(additional) }
-    public func capacity(): Int64 { data.capacity }
+    public func capacity(): Int64 { data.capacity() }
     public func toHashMap(): HashMap<K, V> { data.clone() }
     public func keys(): EquatableCollection<K> { data.keys() }
     public func values(): Collection<V> { data.values() }
@@ -358,7 +350,7 @@ public class MapMessage<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>, V
     public operator func ==(that: MapMessage<K, V>): Bool { data == that.data }
     public operator func !=(that: MapMessage<K, V>): Bool { data != that.data }
 
-    func putDirty(key: K, value: V): Unit { if (let Some(m) <- data.add(key, value)) { unlink(m) }; link(value) }
+    func putDirty(key: K, value: V): Unit { if (let Some(m) <- data.put(key, value)) { unlink(m) }; link(value) }
     func setParent(parent: MessageLite): Unit { this.parent = parent }
     func getRawData() { data }
 }
