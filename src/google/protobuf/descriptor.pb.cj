@@ -16,10 +16,10 @@ public class FileDescriptorSet <: MessageLite & TypedMessage<FileDescriptorSet> 
         m_init()
     }
 
-    public init(src: FileDescriptorSet__Builder) {
+    /*public init(src: FileDescriptorSet__Builder) {
         this.file = RepeatedMessage<FileDescriptorProto>(src.file)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(file)
@@ -32,11 +32,7 @@ public class FileDescriptorSet <: MessageLite & TypedMessage<FileDescriptorSet> 
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!file.isEmpty()) { _x.write(file.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         file.isEmpty()
@@ -46,10 +42,10 @@ public class FileDescriptorSet <: MessageLite & TypedMessage<FileDescriptorSet> 
         file.clear()
     }
 
-    public operator func !=(src: FileDescriptorSet): Bool { !(this == src) }
-    public operator func ==(src: FileDescriptorSet): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields && file == src.file
-    }
+    // public operator func !=(src: FileDescriptorSet): Bool { !(this == src) }
+    // public operator func ==(src: FileDescriptorSet): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields && file == src.file
+    // }
 
     public func mergeFrom(src: FileDescriptorSet): Unit {
         if (!src.file.isEmpty()) { file.appendAll(src.file) }
@@ -67,7 +63,7 @@ public class FileDescriptorSet <: MessageLite & TypedMessage<FileDescriptorSet> 
         return FileDescriptorSet().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -81,7 +77,7 @@ public class FileDescriptorSet <: MessageLite & TypedMessage<FileDescriptorSet> 
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!file.isEmpty()) { for (_i in file) { out.append(10); out.packVarint(_i.size); _i.pack(out) } }
         m_unknown(out)
@@ -93,21 +89,21 @@ public class FileDescriptorSet <: MessageLite & TypedMessage<FileDescriptorSet> 
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { FileDescriptorSet() }
-    public static func newBuilder() { FileDescriptorSet__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = FileDescriptorSet(); _x.unpack(src); _x }
+    /*public static func newBuilder() { FileDescriptorSet__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = FileDescriptorSet(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = FileDescriptorSet(); _x.unpack(src); _x }
 }
 
-public class FileDescriptorSet__Builder {
+/*public class FileDescriptorSet__Builder {
     public var file: Array<FileDescriptorProto> = []
     public func setFile(file: Array<FileDescriptorProto>) { this.file = file; return this }
 
     public func build() { FileDescriptorSet(this) }
-}
+}*/
 
 public class FileDescriptorProto <: MessageLite & TypedMessage<FileDescriptorProto> {
     private var p_name: ?String
@@ -152,7 +148,7 @@ public class FileDescriptorProto <: MessageLite & TypedMessage<FileDescriptorPro
         m_init()
     }
 
-    public init(src: FileDescriptorProto__Builder) {
+    /*public init(src: FileDescriptorProto__Builder) {
         this.p_name = src.name
         this.p_package = src.package_
         this.dependency = RepeatedField<String>(src.dependency)
@@ -166,7 +162,7 @@ public class FileDescriptorProto <: MessageLite & TypedMessage<FileDescriptorPro
         this.p_sourceCodeInfo = PbMessage<SourceCodeInfo>(src.sourceCodeInfo)
         this.p_syntax = src.syntax
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(dependency)
@@ -218,22 +214,7 @@ public class FileDescriptorProto <: MessageLite & TypedMessage<FileDescriptorPro
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_package) { _x.write(_v.hashCode()) }
-        if (!dependency.isEmpty()) { _x.write(dependency.hashCode()) }
-        if (!publicDependency.isEmpty()) { _x.write(publicDependency.hashCode()) }
-        if (!weakDependency.isEmpty()) { _x.write(weakDependency.hashCode()) }
-        if (!messageType.isEmpty()) { _x.write(messageType.hashCode()) }
-        if (!enumType.isEmpty()) { _x.write(enumType.hashCode()) }
-        if (!service.isEmpty()) { _x.write(service.hashCode()) }
-        if (!extension.isEmpty()) { _x.write(extension.hashCode()) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_sourceCodeInfo.data) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_syntax) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && isNone(p_package) && dependency.isEmpty() && publicDependency.isEmpty() &&
@@ -256,15 +237,15 @@ public class FileDescriptorProto <: MessageLite & TypedMessage<FileDescriptorPro
         p_syntax = None
     }
 
-    public operator func !=(src: FileDescriptorProto): Bool { !(this == src) }
-    public operator func ==(src: FileDescriptorProto): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && p_package == src.p_package && dependency == src.dependency &&
-        publicDependency == src.publicDependency && weakDependency == src.weakDependency &&
-        messageType == src.messageType && enumType == src.enumType && service == src.service &&
-        extension == src.extension && p_options.data == src.p_options.data &&
-        p_sourceCodeInfo.data == src.p_sourceCodeInfo.data && p_syntax == src.p_syntax
-    }
+    // public operator func !=(src: FileDescriptorProto): Bool { !(this == src) }
+    // public operator func ==(src: FileDescriptorProto): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && p_package == src.p_package && dependency == src.dependency &&
+    //     publicDependency == src.publicDependency && weakDependency == src.weakDependency &&
+    //     messageType == src.messageType && enumType == src.enumType && service == src.service &&
+    //     extension == src.extension && p_options.data == src.p_options.data &&
+    //     p_sourceCodeInfo.data == src.p_sourceCodeInfo.data && p_syntax == src.p_syntax
+    // }
 
     public func mergeFrom(src: FileDescriptorProto): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -304,7 +285,7 @@ public class FileDescriptorProto <: MessageLite & TypedMessage<FileDescriptorPro
         return FileDescriptorProto().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -329,7 +310,7 @@ public class FileDescriptorProto <: MessageLite & TypedMessage<FileDescriptorPro
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_package) { out.append(18); out.packBin(_v) }
@@ -363,16 +344,16 @@ public class FileDescriptorProto <: MessageLite & TypedMessage<FileDescriptorPro
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { FileDescriptorProto() }
-    public static func newBuilder() { FileDescriptorProto__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = FileDescriptorProto(); _x.unpack(src); _x }
+    /*public static func newBuilder() { FileDescriptorProto__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = FileDescriptorProto(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = FileDescriptorProto(); _x.unpack(src); _x }
 }
 
-public class FileDescriptorProto__Builder {
+/*public class FileDescriptorProto__Builder {
     public var name: ?String = None
     public func setName(name: String) { this.name = name; return this }
 
@@ -410,7 +391,7 @@ public class FileDescriptorProto__Builder {
     public func setSyntax(syntax: String) { this.syntax = syntax; return this }
 
     public func build() { FileDescriptorProto(this) }
-}
+}*/
 
 public class DescriptorProto_ExtensionRange <: MessageLite & TypedMessage<DescriptorProto_ExtensionRange> {
     private var p_start: ?Int32
@@ -428,12 +409,12 @@ public class DescriptorProto_ExtensionRange <: MessageLite & TypedMessage<Descri
         m_init()
     }
 
-    public init(src: DescriptorProto_ExtensionRange__Builder) {
+    /*public init(src: DescriptorProto_ExtensionRange__Builder) {
         this.p_start = src.start
         this.p_end = src.end
         this.p_options = PbMessage<ExtensionRangeOptions>(src.options)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         if (let Some(_v) <- p_options.data) { m_init(_v) }
@@ -460,13 +441,7 @@ public class DescriptorProto_ExtensionRange <: MessageLite & TypedMessage<Descri
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_start) { _x.write(_v) }
-        if (let Some(_v) <- p_end) { _x.write(_v) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_start) && isNone(p_end) && isNone(p_options.data)
@@ -478,11 +453,11 @@ public class DescriptorProto_ExtensionRange <: MessageLite & TypedMessage<Descri
         p_options.removeFrom(this)
     }
 
-    public operator func !=(src: DescriptorProto_ExtensionRange): Bool { !(this == src) }
-    public operator func ==(src: DescriptorProto_ExtensionRange): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_start == src.p_start && p_end == src.p_end && p_options.data == src.p_options.data
-    }
+    // public operator func !=(src: DescriptorProto_ExtensionRange): Bool { !(this == src) }
+    // public operator func ==(src: DescriptorProto_ExtensionRange): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_start == src.p_start && p_end == src.p_end && p_options.data == src.p_options.data
+    // }
 
     public func mergeFrom(src: DescriptorProto_ExtensionRange): Unit {
         if (let Some(_v) <- src.p_start) { p_start = _v }
@@ -504,7 +479,7 @@ public class DescriptorProto_ExtensionRange <: MessageLite & TypedMessage<Descri
         return DescriptorProto_ExtensionRange().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -520,7 +495,7 @@ public class DescriptorProto_ExtensionRange <: MessageLite & TypedMessage<Descri
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_start) { out.append(8); out.packVarint(_v) }
         if (let Some(_v) <- p_end) { out.append(16); out.packVarint(_v) }
@@ -536,16 +511,16 @@ public class DescriptorProto_ExtensionRange <: MessageLite & TypedMessage<Descri
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { DescriptorProto_ExtensionRange() }
-    public static func newBuilder() { DescriptorProto_ExtensionRange__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = DescriptorProto_ExtensionRange(); _x.unpack(src); _x }
+    /*public static func newBuilder() { DescriptorProto_ExtensionRange__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = DescriptorProto_ExtensionRange(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = DescriptorProto_ExtensionRange(); _x.unpack(src); _x }
 }
 
-public class DescriptorProto_ExtensionRange__Builder {
+/*public class DescriptorProto_ExtensionRange__Builder {
     public var start: ?Int32 = None
     public func setStart(start: Int32) { this.start = start; return this }
 
@@ -556,7 +531,7 @@ public class DescriptorProto_ExtensionRange__Builder {
     public func setOptions(options: ExtensionRangeOptions) { this.options = options; return this }
 
     public func build() { DescriptorProto_ExtensionRange(this) }
-}
+}*/
 
 public class DescriptorProto_ReservedRange <: MessageLite & TypedMessage<DescriptorProto_ReservedRange> {
     private var p_start: ?Int32
@@ -571,11 +546,11 @@ public class DescriptorProto_ReservedRange <: MessageLite & TypedMessage<Descrip
         m_init()
     }
 
-    public init(src: DescriptorProto_ReservedRange__Builder) {
+    /*public init(src: DescriptorProto_ReservedRange__Builder) {
         this.p_start = src.start
         this.p_end = src.end
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_innerInit()
@@ -596,12 +571,7 @@ public class DescriptorProto_ReservedRange <: MessageLite & TypedMessage<Descrip
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_start) { _x.write(_v) }
-        if (let Some(_v) <- p_end) { _x.write(_v) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_start) && isNone(p_end)
@@ -612,11 +582,11 @@ public class DescriptorProto_ReservedRange <: MessageLite & TypedMessage<Descrip
         p_end = None
     }
 
-    public operator func !=(src: DescriptorProto_ReservedRange): Bool { !(this == src) }
-    public operator func ==(src: DescriptorProto_ReservedRange): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_start == src.p_start && p_end == src.p_end
-    }
+    // public operator func !=(src: DescriptorProto_ReservedRange): Bool { !(this == src) }
+    // public operator func ==(src: DescriptorProto_ReservedRange): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_start == src.p_start && p_end == src.p_end
+    // }
 
     public func mergeFrom(src: DescriptorProto_ReservedRange): Unit {
         if (let Some(_v) <- src.p_start) { p_start = _v }
@@ -636,7 +606,7 @@ public class DescriptorProto_ReservedRange <: MessageLite & TypedMessage<Descrip
         return DescriptorProto_ReservedRange().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -651,7 +621,7 @@ public class DescriptorProto_ReservedRange <: MessageLite & TypedMessage<Descrip
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_start) { out.append(8); out.packVarint(_v) }
         if (let Some(_v) <- p_end) { out.append(16); out.packVarint(_v) }
@@ -665,16 +635,16 @@ public class DescriptorProto_ReservedRange <: MessageLite & TypedMessage<Descrip
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { DescriptorProto_ReservedRange() }
-    public static func newBuilder() { DescriptorProto_ReservedRange__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = DescriptorProto_ReservedRange(); _x.unpack(src); _x }
+    /*public static func newBuilder() { DescriptorProto_ReservedRange__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = DescriptorProto_ReservedRange(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = DescriptorProto_ReservedRange(); _x.unpack(src); _x }
 }
 
-public class DescriptorProto_ReservedRange__Builder {
+/*public class DescriptorProto_ReservedRange__Builder {
     public var start: ?Int32 = None
     public func setStart(start: Int32) { this.start = start; return this }
 
@@ -682,7 +652,7 @@ public class DescriptorProto_ReservedRange__Builder {
     public func setEnd(end: Int32) { this.end = end; return this }
 
     public func build() { DescriptorProto_ReservedRange(this) }
-}
+}*/
 
 public class DescriptorProto <: MessageLite & TypedMessage<DescriptorProto> {
     private var p_name: ?String
@@ -721,7 +691,7 @@ public class DescriptorProto <: MessageLite & TypedMessage<DescriptorProto> {
         m_init()
     }
 
-    public init(src: DescriptorProto__Builder) {
+    /*public init(src: DescriptorProto__Builder) {
         this.p_name = src.name
         this.field = RepeatedMessage<FieldDescriptorProto>(src.field)
         this.extension = RepeatedMessage<FieldDescriptorProto>(src.extension)
@@ -733,7 +703,7 @@ public class DescriptorProto <: MessageLite & TypedMessage<DescriptorProto> {
         this.reservedRange = RepeatedMessage<DescriptorProto_ReservedRange>(src.reservedRange)
         this.reservedName = RepeatedField<String>(src.reservedName)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(field)
@@ -771,20 +741,7 @@ public class DescriptorProto <: MessageLite & TypedMessage<DescriptorProto> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (!field.isEmpty()) { _x.write(field.hashCode()) }
-        if (!extension.isEmpty()) { _x.write(extension.hashCode()) }
-        if (!nestedType.isEmpty()) { _x.write(nestedType.hashCode()) }
-        if (!enumType.isEmpty()) { _x.write(enumType.hashCode()) }
-        if (!extensionRange.isEmpty()) { _x.write(extensionRange.hashCode()) }
-        if (!oneofDecl.isEmpty()) { _x.write(oneofDecl.hashCode()) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        if (!reservedRange.isEmpty()) { _x.write(reservedRange.hashCode()) }
-        if (!reservedName.isEmpty()) { _x.write(reservedName.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && field.isEmpty() && extension.isEmpty() && nestedType.isEmpty() && enumType.isEmpty() &&
@@ -805,14 +762,14 @@ public class DescriptorProto <: MessageLite & TypedMessage<DescriptorProto> {
         reservedName.clear()
     }
 
-    public operator func !=(src: DescriptorProto): Bool { !(this == src) }
-    public operator func ==(src: DescriptorProto): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && field == src.field && extension == src.extension && nestedType == src.nestedType &&
-        enumType == src.enumType && extensionRange == src.extensionRange && oneofDecl == src.oneofDecl &&
-        p_options.data == src.p_options.data && reservedRange == src.reservedRange &&
-        reservedName == src.reservedName
-    }
+    // public operator func !=(src: DescriptorProto): Bool { !(this == src) }
+    // public operator func ==(src: DescriptorProto): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && field == src.field && extension == src.extension && nestedType == src.nestedType &&
+    //     enumType == src.enumType && extensionRange == src.extensionRange && oneofDecl == src.oneofDecl &&
+    //     p_options.data == src.p_options.data && reservedRange == src.reservedRange &&
+    //     reservedName == src.reservedName
+    // }
 
     public func mergeFrom(src: DescriptorProto): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -848,7 +805,7 @@ public class DescriptorProto <: MessageLite & TypedMessage<DescriptorProto> {
         return DescriptorProto().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -871,7 +828,7 @@ public class DescriptorProto <: MessageLite & TypedMessage<DescriptorProto> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (!field.isEmpty()) { for (_i in field) { out.append(18); out.packVarint(_i.size); _i.pack(out) } }
@@ -901,16 +858,16 @@ public class DescriptorProto <: MessageLite & TypedMessage<DescriptorProto> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { DescriptorProto() }
-    public static func newBuilder() { DescriptorProto__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = DescriptorProto(); _x.unpack(src); _x }
+    /*public static func newBuilder() { DescriptorProto__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = DescriptorProto(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = DescriptorProto(); _x.unpack(src); _x }
 }
 
-public class DescriptorProto__Builder {
+/*public class DescriptorProto__Builder {
     public var name: ?String = None
     public func setName(name: String) { this.name = name; return this }
 
@@ -942,7 +899,7 @@ public class DescriptorProto__Builder {
     public func setReservedName(reservedName: Array<String>) { this.reservedName = reservedName; return this }
 
     public func build() { DescriptorProto(this) }
-}
+}*/
 
 public class ExtensionRangeOptions <: MessageLite & TypedMessage<ExtensionRangeOptions> {
     public let uninterpretedOption: RepeatedMessage<UninterpretedOption>
@@ -954,10 +911,10 @@ public class ExtensionRangeOptions <: MessageLite & TypedMessage<ExtensionRangeO
         m_init()
     }
 
-    public init(src: ExtensionRangeOptions__Builder) {
+    /*public init(src: ExtensionRangeOptions__Builder) {
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -970,11 +927,7 @@ public class ExtensionRangeOptions <: MessageLite & TypedMessage<ExtensionRangeO
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         uninterpretedOption.isEmpty()
@@ -984,11 +937,11 @@ public class ExtensionRangeOptions <: MessageLite & TypedMessage<ExtensionRangeO
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: ExtensionRangeOptions): Bool { !(this == src) }
-    public operator func ==(src: ExtensionRangeOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: ExtensionRangeOptions): Bool { !(this == src) }
+    // public operator func ==(src: ExtensionRangeOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: ExtensionRangeOptions): Unit {
         if (!src.uninterpretedOption.isEmpty()) { uninterpretedOption.appendAll(src.uninterpretedOption) }
@@ -1006,7 +959,7 @@ public class ExtensionRangeOptions <: MessageLite & TypedMessage<ExtensionRangeO
         return ExtensionRangeOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -1020,7 +973,7 @@ public class ExtensionRangeOptions <: MessageLite & TypedMessage<ExtensionRangeO
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!uninterpretedOption.isEmpty()) { for (_i in uninterpretedOption) { out.packTag(999, PREFIXED); out.packVarint(_i.size); _i.pack(out) } }
         m_unknown(out)
@@ -1032,21 +985,21 @@ public class ExtensionRangeOptions <: MessageLite & TypedMessage<ExtensionRangeO
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ExtensionRangeOptions() }
-    public static func newBuilder() { ExtensionRangeOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = ExtensionRangeOptions(); _x.unpack(src); _x }
+    /*public static func newBuilder() { ExtensionRangeOptions__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = ExtensionRangeOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ExtensionRangeOptions(); _x.unpack(src); _x }
 }
 
-public class ExtensionRangeOptions__Builder {
+/*public class ExtensionRangeOptions__Builder {
     public var uninterpretedOption: Array<UninterpretedOption> = []
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { ExtensionRangeOptions(this) }
-}
+}*/
 
 public enum FieldDescriptorProto_Type <: Enum<FieldDescriptorProto_Type> {
     TYPE_DOUBLE | TYPE_FLOAT | TYPE_INT64 | TYPE_UINT64 | TYPE_INT32 | TYPE_FIXED64 | TYPE_FIXED32 | TYPE_BOOL |
@@ -1262,7 +1215,7 @@ public class FieldDescriptorProto <: MessageLite & TypedMessage<FieldDescriptorP
         m_init()
     }
 
-    public init(src: FieldDescriptorProto__Builder) {
+    /*public init(src: FieldDescriptorProto__Builder) {
         this.p_name = src.name
         this.p_number = src.number
         this.p_label = src.label
@@ -1276,7 +1229,7 @@ public class FieldDescriptorProto <: MessageLite & TypedMessage<FieldDescriptorP
         this.p_proto3Optional = src.proto3Optional
         this.mapEntry = RepeatedMessage<FieldDescriptorProto>(src.mapEntry)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         if (let Some(_v) <- p_options.data) { m_init(_v) }
@@ -1345,22 +1298,7 @@ public class FieldDescriptorProto <: MessageLite & TypedMessage<FieldDescriptorP
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_number) { _x.write(_v) }
-        if (let Some(_v) <- p_label) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_type) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_typeName) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_extendee) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_defaultValue) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_oneofIndex) { _x.write(_v) }
-        if (let Some(_v) <- p_jsonName) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_proto3Optional) { _x.write(_v) }
-        if (!mapEntry.isEmpty()) { _x.write(mapEntry.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && isNone(p_number) && isNone(p_label) && isNone(p_type) && isNone(p_typeName) &&
@@ -1383,14 +1321,14 @@ public class FieldDescriptorProto <: MessageLite & TypedMessage<FieldDescriptorP
         mapEntry.clear()
     }
 
-    public operator func !=(src: FieldDescriptorProto): Bool { !(this == src) }
-    public operator func ==(src: FieldDescriptorProto): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && p_number == src.p_number && p_label == src.p_label && p_type == src.p_type &&
-        p_typeName == src.p_typeName && p_extendee == src.p_extendee && p_defaultValue == src.p_defaultValue &&
-        p_oneofIndex == src.p_oneofIndex && p_jsonName == src.p_jsonName && p_options.data == src.p_options.data &&
-        p_proto3Optional == src.p_proto3Optional && mapEntry == src.mapEntry
-    }
+    // public operator func !=(src: FieldDescriptorProto): Bool { !(this == src) }
+    // public operator func ==(src: FieldDescriptorProto): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && p_number == src.p_number && p_label == src.p_label && p_type == src.p_type &&
+    //     p_typeName == src.p_typeName && p_extendee == src.p_extendee && p_defaultValue == src.p_defaultValue &&
+    //     p_oneofIndex == src.p_oneofIndex && p_jsonName == src.p_jsonName && p_options.data == src.p_options.data &&
+    //     p_proto3Optional == src.p_proto3Optional && mapEntry == src.mapEntry
+    // }
 
     public func mergeFrom(src: FieldDescriptorProto): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -1430,7 +1368,7 @@ public class FieldDescriptorProto <: MessageLite & TypedMessage<FieldDescriptorP
         return FieldDescriptorProto().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -1455,7 +1393,7 @@ public class FieldDescriptorProto <: MessageLite & TypedMessage<FieldDescriptorP
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_number) { out.append(24); out.packVarint(_v) }
@@ -1489,16 +1427,16 @@ public class FieldDescriptorProto <: MessageLite & TypedMessage<FieldDescriptorP
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { FieldDescriptorProto() }
-    public static func newBuilder() { FieldDescriptorProto__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = FieldDescriptorProto(); _x.unpack(src); _x }
+    /*public static func newBuilder() { FieldDescriptorProto__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = FieldDescriptorProto(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = FieldDescriptorProto(); _x.unpack(src); _x }
 }
 
-public class FieldDescriptorProto__Builder {
+/*public class FieldDescriptorProto__Builder {
     public var name: ?String = None
     public func setName(name: String) { this.name = name; return this }
 
@@ -1536,7 +1474,7 @@ public class FieldDescriptorProto__Builder {
     public func setMapEntry(mapEntry: Array<FieldDescriptorProto>) { this.mapEntry = mapEntry; return this }
 
     public func build() { FieldDescriptorProto(this) }
-}
+}*/
 
 public class OneofDescriptorProto <: MessageLite & TypedMessage<OneofDescriptorProto> {
     private var p_name: ?String
@@ -1551,11 +1489,11 @@ public class OneofDescriptorProto <: MessageLite & TypedMessage<OneofDescriptorP
         m_init()
     }
 
-    public init(src: OneofDescriptorProto__Builder) {
+    /*public init(src: OneofDescriptorProto__Builder) {
         this.p_name = src.name
         this.p_options = PbMessage<OneofOptions>(src.options)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         if (let Some(_v) <- p_options.data) { m_init(_v) }
@@ -1577,12 +1515,7 @@ public class OneofDescriptorProto <: MessageLite & TypedMessage<OneofDescriptorP
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && isNone(p_options.data)
@@ -1593,11 +1526,11 @@ public class OneofDescriptorProto <: MessageLite & TypedMessage<OneofDescriptorP
         p_options.removeFrom(this)
     }
 
-    public operator func !=(src: OneofDescriptorProto): Bool { !(this == src) }
-    public operator func ==(src: OneofDescriptorProto): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && p_options.data == src.p_options.data
-    }
+    // public operator func !=(src: OneofDescriptorProto): Bool { !(this == src) }
+    // public operator func ==(src: OneofDescriptorProto): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && p_options.data == src.p_options.data
+    // }
 
     public func mergeFrom(src: OneofDescriptorProto): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -1617,7 +1550,7 @@ public class OneofDescriptorProto <: MessageLite & TypedMessage<OneofDescriptorP
         return OneofDescriptorProto().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -1632,7 +1565,7 @@ public class OneofDescriptorProto <: MessageLite & TypedMessage<OneofDescriptorP
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_options.data) { out.append(18); out.packVarint(_v.size); _v.pack(out) }
@@ -1646,16 +1579,16 @@ public class OneofDescriptorProto <: MessageLite & TypedMessage<OneofDescriptorP
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { OneofDescriptorProto() }
-    public static func newBuilder() { OneofDescriptorProto__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = OneofDescriptorProto(); _x.unpack(src); _x }
+    /*public static func newBuilder() { OneofDescriptorProto__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = OneofDescriptorProto(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = OneofDescriptorProto(); _x.unpack(src); _x }
 }
 
-public class OneofDescriptorProto__Builder {
+/*public class OneofDescriptorProto__Builder {
     public var name: ?String = None
     public func setName(name: String) { this.name = name; return this }
 
@@ -1663,7 +1596,7 @@ public class OneofDescriptorProto__Builder {
     public func setOptions(options: OneofOptions) { this.options = options; return this }
 
     public func build() { OneofDescriptorProto(this) }
-}
+}*/
 
 public class EnumDescriptorProto_EnumReservedRange <: MessageLite & TypedMessage<EnumDescriptorProto_EnumReservedRange> {
     private var p_start: ?Int32
@@ -1678,11 +1611,11 @@ public class EnumDescriptorProto_EnumReservedRange <: MessageLite & TypedMessage
         m_init()
     }
 
-    public init(src: EnumDescriptorProto_EnumReservedRange__Builder) {
+    /*public init(src: EnumDescriptorProto_EnumReservedRange__Builder) {
         this.p_start = src.start
         this.p_end = src.end
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_innerInit()
@@ -1703,12 +1636,7 @@ public class EnumDescriptorProto_EnumReservedRange <: MessageLite & TypedMessage
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_start) { _x.write(_v) }
-        if (let Some(_v) <- p_end) { _x.write(_v) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_start) && isNone(p_end)
@@ -1719,11 +1647,11 @@ public class EnumDescriptorProto_EnumReservedRange <: MessageLite & TypedMessage
         p_end = None
     }
 
-    public operator func !=(src: EnumDescriptorProto_EnumReservedRange): Bool { !(this == src) }
-    public operator func ==(src: EnumDescriptorProto_EnumReservedRange): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_start == src.p_start && p_end == src.p_end
-    }
+    // public operator func !=(src: EnumDescriptorProto_EnumReservedRange): Bool { !(this == src) }
+    // public operator func ==(src: EnumDescriptorProto_EnumReservedRange): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_start == src.p_start && p_end == src.p_end
+    // }
 
     public func mergeFrom(src: EnumDescriptorProto_EnumReservedRange): Unit {
         if (let Some(_v) <- src.p_start) { p_start = _v }
@@ -1743,7 +1671,7 @@ public class EnumDescriptorProto_EnumReservedRange <: MessageLite & TypedMessage
         return EnumDescriptorProto_EnumReservedRange().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -1758,7 +1686,7 @@ public class EnumDescriptorProto_EnumReservedRange <: MessageLite & TypedMessage
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_start) { out.append(8); out.packVarint(_v) }
         if (let Some(_v) <- p_end) { out.append(16); out.packVarint(_v) }
@@ -1772,16 +1700,16 @@ public class EnumDescriptorProto_EnumReservedRange <: MessageLite & TypedMessage
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { EnumDescriptorProto_EnumReservedRange() }
-    public static func newBuilder() { EnumDescriptorProto_EnumReservedRange__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = EnumDescriptorProto_EnumReservedRange(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { EnumDescriptorProto_EnumReservedRange__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = EnumDescriptorProto_EnumReservedRange(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = EnumDescriptorProto_EnumReservedRange(); _x.unpack(src); _x }
 }
 
-public class EnumDescriptorProto_EnumReservedRange__Builder {
+/*public class EnumDescriptorProto_EnumReservedRange__Builder {
     public var start: ?Int32 = None
     public func setStart(start: Int32) { this.start = start; return this }
 
@@ -1789,7 +1717,7 @@ public class EnumDescriptorProto_EnumReservedRange__Builder {
     public func setEnd(end: Int32) { this.end = end; return this }
 
     public func build() { EnumDescriptorProto_EnumReservedRange(this) }
-}
+}*/
 
 public class EnumDescriptorProto <: MessageLite & TypedMessage<EnumDescriptorProto> {
     private var p_name: ?String
@@ -1813,14 +1741,14 @@ public class EnumDescriptorProto <: MessageLite & TypedMessage<EnumDescriptorPro
         m_init()
     }
 
-    public init(src: EnumDescriptorProto__Builder) {
+    /*public init(src: EnumDescriptorProto__Builder) {
         this.p_name = src.name
         this.value = RepeatedMessage<EnumValueDescriptorProto>(src.value)
         this.p_options = PbMessage<EnumOptions>(src.options)
         this.reservedRange = RepeatedMessage<EnumDescriptorProto_EnumReservedRange>(src.reservedRange)
         this.reservedName = RepeatedField<String>(src.reservedName)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(value)
@@ -1848,15 +1776,7 @@ public class EnumDescriptorProto <: MessageLite & TypedMessage<EnumDescriptorPro
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (!value.isEmpty()) { _x.write(value.hashCode()) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        if (!reservedRange.isEmpty()) { _x.write(reservedRange.hashCode()) }
-        if (!reservedName.isEmpty()) { _x.write(reservedName.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && value.isEmpty() && isNone(p_options.data) && reservedRange.isEmpty() &&
@@ -1871,12 +1791,12 @@ public class EnumDescriptorProto <: MessageLite & TypedMessage<EnumDescriptorPro
         reservedName.clear()
     }
 
-    public operator func !=(src: EnumDescriptorProto): Bool { !(this == src) }
-    public operator func ==(src: EnumDescriptorProto): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && value == src.value && p_options.data == src.p_options.data &&
-        reservedRange == src.reservedRange && reservedName == src.reservedName
-    }
+    // public operator func !=(src: EnumDescriptorProto): Bool { !(this == src) }
+    // public operator func ==(src: EnumDescriptorProto): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && value == src.value && p_options.data == src.p_options.data &&
+    //     reservedRange == src.reservedRange && reservedName == src.reservedName
+    // }
 
     public func mergeFrom(src: EnumDescriptorProto): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -1902,7 +1822,7 @@ public class EnumDescriptorProto <: MessageLite & TypedMessage<EnumDescriptorPro
         return EnumDescriptorProto().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -1920,7 +1840,7 @@ public class EnumDescriptorProto <: MessageLite & TypedMessage<EnumDescriptorPro
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (!value.isEmpty()) { for (_i in value) { out.append(18); out.packVarint(_i.size); _i.pack(out) } }
@@ -1940,16 +1860,16 @@ public class EnumDescriptorProto <: MessageLite & TypedMessage<EnumDescriptorPro
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { EnumDescriptorProto() }
-    public static func newBuilder() { EnumDescriptorProto__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = EnumDescriptorProto(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { EnumDescriptorProto__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = EnumDescriptorProto(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = EnumDescriptorProto(); _x.unpack(src); _x }
 }
 
-public class EnumDescriptorProto__Builder {
+/*public class EnumDescriptorProto__Builder {
     public var name: ?String = None
     public func setName(name: String) { this.name = name; return this }
 
@@ -1966,7 +1886,7 @@ public class EnumDescriptorProto__Builder {
     public func setReservedName(reservedName: Array<String>) { this.reservedName = reservedName; return this }
 
     public func build() { EnumDescriptorProto(this) }
-}
+}*/
 
 public class EnumValueDescriptorProto <: MessageLite & TypedMessage<EnumValueDescriptorProto> {
     private var p_name: ?String
@@ -1984,12 +1904,12 @@ public class EnumValueDescriptorProto <: MessageLite & TypedMessage<EnumValueDes
         m_init()
     }
 
-    public init(src: EnumValueDescriptorProto__Builder) {
+    /*public init(src: EnumValueDescriptorProto__Builder) {
         this.p_name = src.name
         this.p_number = src.number
         this.p_options = PbMessage<EnumValueOptions>(src.options)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         if (let Some(_v) <- p_options.data) { m_init(_v) }
@@ -2016,13 +1936,7 @@ public class EnumValueDescriptorProto <: MessageLite & TypedMessage<EnumValueDes
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_number) { _x.write(_v) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && isNone(p_number) && isNone(p_options.data)
@@ -2034,11 +1948,11 @@ public class EnumValueDescriptorProto <: MessageLite & TypedMessage<EnumValueDes
         p_options.removeFrom(this)
     }
 
-    public operator func !=(src: EnumValueDescriptorProto): Bool { !(this == src) }
-    public operator func ==(src: EnumValueDescriptorProto): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && p_number == src.p_number && p_options.data == src.p_options.data
-    }
+    // public operator func !=(src: EnumValueDescriptorProto): Bool { !(this == src) }
+    // public operator func ==(src: EnumValueDescriptorProto): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && p_number == src.p_number && p_options.data == src.p_options.data
+    // }
 
     public func mergeFrom(src: EnumValueDescriptorProto): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -2060,7 +1974,7 @@ public class EnumValueDescriptorProto <: MessageLite & TypedMessage<EnumValueDes
         return EnumValueDescriptorProto().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -2076,7 +1990,7 @@ public class EnumValueDescriptorProto <: MessageLite & TypedMessage<EnumValueDes
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_number) { out.append(16); out.packVarint(_v) }
@@ -2092,16 +2006,16 @@ public class EnumValueDescriptorProto <: MessageLite & TypedMessage<EnumValueDes
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { EnumValueDescriptorProto() }
-    public static func newBuilder() { EnumValueDescriptorProto__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = EnumValueDescriptorProto(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { EnumValueDescriptorProto__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = EnumValueDescriptorProto(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = EnumValueDescriptorProto(); _x.unpack(src); _x }
 }
 
-public class EnumValueDescriptorProto__Builder {
+/*public class EnumValueDescriptorProto__Builder {
     public var name: ?String = None
     public func setName(name: String) { this.name = name; return this }
 
@@ -2112,7 +2026,7 @@ public class EnumValueDescriptorProto__Builder {
     public func setOptions(options: EnumValueOptions) { this.options = options; return this }
 
     public func build() { EnumValueDescriptorProto(this) }
-}
+}*/
 
 public class ServiceDescriptorProto <: MessageLite & TypedMessage<ServiceDescriptorProto> {
     private var p_name: ?String
@@ -2130,12 +2044,12 @@ public class ServiceDescriptorProto <: MessageLite & TypedMessage<ServiceDescrip
         m_init()
     }
 
-    public init(src: ServiceDescriptorProto__Builder) {
+    /*public init(src: ServiceDescriptorProto__Builder) {
         this.p_name = src.name
         this.method = RepeatedMessage<MethodDescriptorProto>(src.method)
         this.p_options = PbMessage<ServiceOptions>(src.options)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(method)
@@ -2159,13 +2073,7 @@ public class ServiceDescriptorProto <: MessageLite & TypedMessage<ServiceDescrip
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (!method.isEmpty()) { _x.write(method.hashCode()) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && method.isEmpty() && isNone(p_options.data)
@@ -2177,11 +2085,11 @@ public class ServiceDescriptorProto <: MessageLite & TypedMessage<ServiceDescrip
         p_options.removeFrom(this)
     }
 
-    public operator func !=(src: ServiceDescriptorProto): Bool { !(this == src) }
-    public operator func ==(src: ServiceDescriptorProto): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && method == src.method && p_options.data == src.p_options.data
-    }
+    // public operator func !=(src: ServiceDescriptorProto): Bool { !(this == src) }
+    // public operator func ==(src: ServiceDescriptorProto): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && method == src.method && p_options.data == src.p_options.data
+    // }
 
     public func mergeFrom(src: ServiceDescriptorProto): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -2203,7 +2111,7 @@ public class ServiceDescriptorProto <: MessageLite & TypedMessage<ServiceDescrip
         return ServiceDescriptorProto().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -2219,7 +2127,7 @@ public class ServiceDescriptorProto <: MessageLite & TypedMessage<ServiceDescrip
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (!method.isEmpty()) { for (_i in method) { out.append(18); out.packVarint(_i.size); _i.pack(out) } }
@@ -2235,16 +2143,16 @@ public class ServiceDescriptorProto <: MessageLite & TypedMessage<ServiceDescrip
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ServiceDescriptorProto() }
-    public static func newBuilder() { ServiceDescriptorProto__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = ServiceDescriptorProto(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { ServiceDescriptorProto__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = ServiceDescriptorProto(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ServiceDescriptorProto(); _x.unpack(src); _x }
 }
 
-public class ServiceDescriptorProto__Builder {
+/*public class ServiceDescriptorProto__Builder {
     public var name: ?String = None
     public func setName(name: String) { this.name = name; return this }
 
@@ -2255,7 +2163,7 @@ public class ServiceDescriptorProto__Builder {
     public func setOptions(options: ServiceOptions) { this.options = options; return this }
 
     public func build() { ServiceDescriptorProto(this) }
-}
+}*/
 
 public class MethodDescriptorProto <: MessageLite & TypedMessage<MethodDescriptorProto> {
     private var p_name: ?String
@@ -2285,7 +2193,7 @@ public class MethodDescriptorProto <: MessageLite & TypedMessage<MethodDescripto
         m_init()
     }
 
-    public init(src: MethodDescriptorProto__Builder) {
+    /*public init(src: MethodDescriptorProto__Builder) {
         this.p_name = src.name
         this.p_inputType = src.inputType
         this.p_outputType = src.outputType
@@ -2294,7 +2202,7 @@ public class MethodDescriptorProto <: MessageLite & TypedMessage<MethodDescripto
         this.p_serverStreaming = if (src.serverStreaming != false) { src.serverStreaming } else { None }
         this.p_funcName = src.funcName
         m_init()
-    }
+    }*/
 
     private func m_init() {
         if (let Some(_v) <- p_options.data) { m_init(_v) }
@@ -2341,17 +2249,7 @@ public class MethodDescriptorProto <: MessageLite & TypedMessage<MethodDescripto
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_inputType) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_outputType) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_options.data) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_clientStreaming) { _x.write(_v) }
-        if (let Some(_v) <- p_serverStreaming) { _x.write(_v) }
-        if (let Some(_v) <- p_funcName) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && isNone(p_inputType) && isNone(p_outputType) && isNone(p_options.data) &&
@@ -2368,13 +2266,13 @@ public class MethodDescriptorProto <: MessageLite & TypedMessage<MethodDescripto
         p_funcName = None
     }
 
-    public operator func !=(src: MethodDescriptorProto): Bool { !(this == src) }
-    public operator func ==(src: MethodDescriptorProto): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && p_inputType == src.p_inputType && p_outputType == src.p_outputType &&
-        p_options.data == src.p_options.data && p_clientStreaming == src.p_clientStreaming &&
-        p_serverStreaming == src.p_serverStreaming && p_funcName == src.p_funcName
-    }
+    // public operator func !=(src: MethodDescriptorProto): Bool { !(this == src) }
+    // public operator func ==(src: MethodDescriptorProto): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && p_inputType == src.p_inputType && p_outputType == src.p_outputType &&
+    //     p_options.data == src.p_options.data && p_clientStreaming == src.p_clientStreaming &&
+    //     p_serverStreaming == src.p_serverStreaming && p_funcName == src.p_funcName
+    // }
 
     public func mergeFrom(src: MethodDescriptorProto): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -2404,7 +2302,7 @@ public class MethodDescriptorProto <: MessageLite & TypedMessage<MethodDescripto
         return MethodDescriptorProto().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -2424,7 +2322,7 @@ public class MethodDescriptorProto <: MessageLite & TypedMessage<MethodDescripto
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_inputType) { out.append(18); out.packBin(_v) }
@@ -2448,16 +2346,16 @@ public class MethodDescriptorProto <: MessageLite & TypedMessage<MethodDescripto
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { MethodDescriptorProto() }
-    public static func newBuilder() { MethodDescriptorProto__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = MethodDescriptorProto(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { MethodDescriptorProto__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = MethodDescriptorProto(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = MethodDescriptorProto(); _x.unpack(src); _x }
 }
 
-public class MethodDescriptorProto__Builder {
+/*public class MethodDescriptorProto__Builder {
     public var name: ?String = None
     public func setName(name: String) { this.name = name; return this }
 
@@ -2480,7 +2378,7 @@ public class MethodDescriptorProto__Builder {
     public func setFuncName(funcName: String) { this.funcName = funcName; return this }
 
     public func build() { MethodDescriptorProto(this) }
-}
+}*/
 
 public enum FileOptions_OptimizeMode <: Enum<FileOptions_OptimizeMode> {
     SPEED | CODE_SIZE | LITE_RUNTIME
@@ -2580,7 +2478,7 @@ public class FileOptions <: MessageLite & TypedMessage<FileOptions> {
         this.p_javaMultipleFiles = if (javaMultipleFiles != false) { javaMultipleFiles } else { None }
         this.p_javaGenerateEqualsAndHash = javaGenerateEqualsAndHash
         this.p_javaStringCheckUtf8 = if (javaStringCheckUtf8 != false) { javaStringCheckUtf8 } else { None }
-        this.p_optimizeFor = if (optimizeFor != SPEED) { optimizeFor } else { None }
+        this.p_optimizeFor = if (let Some(SPEED)<-optimizeFor) { None } else { optimizeFor }
         this.p_goPackage = goPackage
         this.p_ccGenericServices = if (ccGenericServices != false) { ccGenericServices } else { None }
         this.p_javaGenericServices = if (javaGenericServices != false) { javaGenericServices } else { None }
@@ -2599,7 +2497,7 @@ public class FileOptions <: MessageLite & TypedMessage<FileOptions> {
         m_init()
     }
 
-    public init(src: FileOptions__Builder) {
+    /*public init(src: FileOptions__Builder) {
         this.p_javaPackage = src.javaPackage
         this.p_javaOuterClassname = src.javaOuterClassname
         this.p_javaMultipleFiles = if (src.javaMultipleFiles != false) { src.javaMultipleFiles } else { None }
@@ -2622,7 +2520,7 @@ public class FileOptions <: MessageLite & TypedMessage<FileOptions> {
         this.p_rubyPackage = src.rubyPackage
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -2735,31 +2633,7 @@ public class FileOptions <: MessageLite & TypedMessage<FileOptions> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_javaPackage) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_javaOuterClassname) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_javaMultipleFiles) { _x.write(_v) }
-        if (let Some(_v) <- p_javaGenerateEqualsAndHash) { _x.write(_v) }
-        if (let Some(_v) <- p_javaStringCheckUtf8) { _x.write(_v) }
-        if (let Some(_v) <- p_optimizeFor) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_goPackage) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_ccGenericServices) { _x.write(_v) }
-        if (let Some(_v) <- p_javaGenericServices) { _x.write(_v) }
-        if (let Some(_v) <- p_pyGenericServices) { _x.write(_v) }
-        if (let Some(_v) <- p_phpGenericServices) { _x.write(_v) }
-        if (let Some(_v) <- p_deprecated) { _x.write(_v) }
-        if (let Some(_v) <- p_ccEnableArenas) { _x.write(_v) }
-        if (let Some(_v) <- p_objcClassPrefix) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_csharpNamespace) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_swiftPrefix) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_phpClassPrefix) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_phpNamespace) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_phpMetadataNamespace) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_rubyPackage) { _x.write(_v.hashCode()) }
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_javaPackage) && isNone(p_javaOuterClassname) && isNone(p_javaMultipleFiles) &&
@@ -2795,22 +2669,22 @@ public class FileOptions <: MessageLite & TypedMessage<FileOptions> {
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: FileOptions): Bool { !(this == src) }
-    public operator func ==(src: FileOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_javaPackage == src.p_javaPackage && p_javaOuterClassname == src.p_javaOuterClassname &&
-        p_javaMultipleFiles == src.p_javaMultipleFiles &&
-        p_javaGenerateEqualsAndHash == src.p_javaGenerateEqualsAndHash &&
-        p_javaStringCheckUtf8 == src.p_javaStringCheckUtf8 && p_optimizeFor == src.p_optimizeFor &&
-        p_goPackage == src.p_goPackage && p_ccGenericServices == src.p_ccGenericServices &&
-        p_javaGenericServices == src.p_javaGenericServices && p_pyGenericServices == src.p_pyGenericServices &&
-        p_phpGenericServices == src.p_phpGenericServices && p_deprecated == src.p_deprecated &&
-        p_ccEnableArenas == src.p_ccEnableArenas && p_objcClassPrefix == src.p_objcClassPrefix &&
-        p_csharpNamespace == src.p_csharpNamespace && p_swiftPrefix == src.p_swiftPrefix &&
-        p_phpClassPrefix == src.p_phpClassPrefix && p_phpNamespace == src.p_phpNamespace &&
-        p_phpMetadataNamespace == src.p_phpMetadataNamespace && p_rubyPackage == src.p_rubyPackage &&
-        uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: FileOptions): Bool { !(this == src) }
+    // public operator func ==(src: FileOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_javaPackage == src.p_javaPackage && p_javaOuterClassname == src.p_javaOuterClassname &&
+    //     p_javaMultipleFiles == src.p_javaMultipleFiles &&
+    //     p_javaGenerateEqualsAndHash == src.p_javaGenerateEqualsAndHash &&
+    //     p_javaStringCheckUtf8 == src.p_javaStringCheckUtf8 && p_optimizeFor == src.p_optimizeFor &&
+    //     p_goPackage == src.p_goPackage && p_ccGenericServices == src.p_ccGenericServices &&
+    //     p_javaGenericServices == src.p_javaGenericServices && p_pyGenericServices == src.p_pyGenericServices &&
+    //     p_phpGenericServices == src.p_phpGenericServices && p_deprecated == src.p_deprecated &&
+    //     p_ccEnableArenas == src.p_ccEnableArenas && p_objcClassPrefix == src.p_objcClassPrefix &&
+    //     p_csharpNamespace == src.p_csharpNamespace && p_swiftPrefix == src.p_swiftPrefix &&
+    //     p_phpClassPrefix == src.p_phpClassPrefix && p_phpNamespace == src.p_phpNamespace &&
+    //     p_phpMetadataNamespace == src.p_phpMetadataNamespace && p_rubyPackage == src.p_rubyPackage &&
+    //     uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: FileOptions): Unit {
         if (let Some(_v) <- src.p_javaPackage) { p_javaPackage = _v }
@@ -2868,7 +2742,7 @@ public class FileOptions <: MessageLite & TypedMessage<FileOptions> {
         return FileOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -2902,7 +2776,7 @@ public class FileOptions <: MessageLite & TypedMessage<FileOptions> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_javaPackage) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_javaOuterClassname) { out.append(66); out.packBin(_v) }
@@ -2954,16 +2828,16 @@ public class FileOptions <: MessageLite & TypedMessage<FileOptions> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { FileOptions() }
-    public static func newBuilder() { FileOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = FileOptions(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { FileOptions__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = FileOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = FileOptions(); _x.unpack(src); _x }
 }
 
-public class FileOptions__Builder {
+/*public class FileOptions__Builder {
     public var javaPackage: ?String = None
     public func setJavaPackage(javaPackage: String) { this.javaPackage = javaPackage; return this }
 
@@ -3028,7 +2902,7 @@ public class FileOptions__Builder {
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { FileOptions(this) }
-}
+}*/
 
 public class MessageOptions <: MessageLite & TypedMessage<MessageOptions> {
     private var p_messageSetWireFormat: ?Bool
@@ -3052,14 +2926,14 @@ public class MessageOptions <: MessageLite & TypedMessage<MessageOptions> {
         m_init()
     }
 
-    public init(src: MessageOptions__Builder) {
+    /*public init(src: MessageOptions__Builder) {
         this.p_messageSetWireFormat = if (src.messageSetWireFormat != false) { src.messageSetWireFormat } else { None }
         this.p_noStandardDescriptorAccessor = if (src.noStandardDescriptorAccessor != false) { src.noStandardDescriptorAccessor } else { None }
         this.p_deprecated = if (src.deprecated != false) { src.deprecated } else { None }
         this.p_mapEntry = src.mapEntry
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -3092,15 +2966,7 @@ public class MessageOptions <: MessageLite & TypedMessage<MessageOptions> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_messageSetWireFormat) { _x.write(_v) }
-        if (let Some(_v) <- p_noStandardDescriptorAccessor) { _x.write(_v) }
-        if (let Some(_v) <- p_deprecated) { _x.write(_v) }
-        if (let Some(_v) <- p_mapEntry) { _x.write(_v) }
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_messageSetWireFormat) && isNone(p_noStandardDescriptorAccessor) && isNone(p_deprecated) &&
@@ -3115,13 +2981,13 @@ public class MessageOptions <: MessageLite & TypedMessage<MessageOptions> {
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: MessageOptions): Bool { !(this == src) }
-    public operator func ==(src: MessageOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_messageSetWireFormat == src.p_messageSetWireFormat &&
-        p_noStandardDescriptorAccessor == src.p_noStandardDescriptorAccessor && p_deprecated == src.p_deprecated &&
-        p_mapEntry == src.p_mapEntry && uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: MessageOptions): Bool { !(this == src) }
+    // public operator func ==(src: MessageOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_messageSetWireFormat == src.p_messageSetWireFormat &&
+    //     p_noStandardDescriptorAccessor == src.p_noStandardDescriptorAccessor && p_deprecated == src.p_deprecated &&
+    //     p_mapEntry == src.p_mapEntry && uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: MessageOptions): Unit {
         if (let Some(_v) <- src.p_messageSetWireFormat) { p_messageSetWireFormat = _v }
@@ -3147,7 +3013,7 @@ public class MessageOptions <: MessageLite & TypedMessage<MessageOptions> {
         return MessageOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -3165,7 +3031,7 @@ public class MessageOptions <: MessageLite & TypedMessage<MessageOptions> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_messageSetWireFormat) { out.append(8); out.packBool(_v) }
         if (let Some(_v) <- p_noStandardDescriptorAccessor) { out.append(16); out.packBool(_v) }
@@ -3185,16 +3051,16 @@ public class MessageOptions <: MessageLite & TypedMessage<MessageOptions> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { MessageOptions() }
-    public static func newBuilder() { MessageOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = MessageOptions(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { MessageOptions__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = MessageOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = MessageOptions(); _x.unpack(src); _x }
 }
 
-public class MessageOptions__Builder {
+/*public class MessageOptions__Builder {
     public var messageSetWireFormat: ?Bool = None
     public func setMessageSetWireFormat(messageSetWireFormat: Bool) { this.messageSetWireFormat = messageSetWireFormat; return this }
 
@@ -3211,7 +3077,7 @@ public class MessageOptions__Builder {
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { MessageOptions(this) }
-}
+}*/
 
 public enum FieldOptions_CType <: Enum<FieldOptions_CType> {
     STRING | CORD | STRING_PIECE
@@ -3327,9 +3193,9 @@ public class FieldOptions <: MessageLite & TypedMessage<FieldOptions> {
         weak!: ?Bool = None,
         uninterpretedOption!: Array<UninterpretedOption> = []
     ) {
-        this.p_ctype = if (ctype != STRING) { ctype } else { None }
+        this.p_ctype = if (let Some(STRING)<-ctype) { None } else { ctype }
         this.p_packed = packed
-        this.p_jstype = if (jstype != JS_NORMAL) { jstype } else { None }
+        this.p_jstype = if (let Some(JS_NORMAL)<-jstype) { None } else { jstype }
         this.p_lazy = if (lazy != false) { lazy } else { None }
         this.p_unverifiedLazy = if (unverifiedLazy != false) { unverifiedLazy } else { None }
         this.p_deprecated = if (deprecated != false) { deprecated } else { None }
@@ -3338,7 +3204,7 @@ public class FieldOptions <: MessageLite & TypedMessage<FieldOptions> {
         m_init()
     }
 
-    public init(src: FieldOptions__Builder) {
+    /*public init(src: FieldOptions__Builder) {
         this.p_ctype = if (src.ctype != STRING) { src.ctype } else { None }
         this.p_packed = src.packed
         this.p_jstype = if (src.jstype != JS_NORMAL) { src.jstype } else { None }
@@ -3348,7 +3214,7 @@ public class FieldOptions <: MessageLite & TypedMessage<FieldOptions> {
         this.p_weak = if (src.weak != false) { src.weak } else { None }
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -3396,18 +3262,7 @@ public class FieldOptions <: MessageLite & TypedMessage<FieldOptions> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_ctype) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_packed) { _x.write(_v) }
-        if (let Some(_v) <- p_jstype) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_lazy) { _x.write(_v) }
-        if (let Some(_v) <- p_unverifiedLazy) { _x.write(_v) }
-        if (let Some(_v) <- p_deprecated) { _x.write(_v) }
-        if (let Some(_v) <- p_weak) { _x.write(_v) }
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_ctype) && isNone(p_packed) && isNone(p_jstype) && isNone(p_lazy) && isNone(p_unverifiedLazy) &&
@@ -3425,13 +3280,13 @@ public class FieldOptions <: MessageLite & TypedMessage<FieldOptions> {
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: FieldOptions): Bool { !(this == src) }
-    public operator func ==(src: FieldOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_ctype == src.p_ctype && p_packed == src.p_packed && p_jstype == src.p_jstype && p_lazy == src.p_lazy &&
-        p_unverifiedLazy == src.p_unverifiedLazy && p_deprecated == src.p_deprecated && p_weak == src.p_weak &&
-        uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: FieldOptions): Bool { !(this == src) }
+    // public operator func ==(src: FieldOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_ctype == src.p_ctype && p_packed == src.p_packed && p_jstype == src.p_jstype && p_lazy == src.p_lazy &&
+    //     p_unverifiedLazy == src.p_unverifiedLazy && p_deprecated == src.p_deprecated && p_weak == src.p_weak &&
+    //     uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: FieldOptions): Unit {
         if (let Some(_v) <- src.p_ctype) { p_ctype = _v }
@@ -3463,7 +3318,7 @@ public class FieldOptions <: MessageLite & TypedMessage<FieldOptions> {
         return FieldOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -3484,7 +3339,7 @@ public class FieldOptions <: MessageLite & TypedMessage<FieldOptions> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_ctype) { out.append(8); out.packVarint(_v) }
         if (let Some(_v) <- p_packed) { out.append(16); out.packBool(_v) }
@@ -3510,16 +3365,16 @@ public class FieldOptions <: MessageLite & TypedMessage<FieldOptions> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { FieldOptions() }
-    public static func newBuilder() { FieldOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = FieldOptions(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { FieldOptions__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = FieldOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = FieldOptions(); _x.unpack(src); _x }
 }
 
-public class FieldOptions__Builder {
+/*public class FieldOptions__Builder {
     public var ctype: ?FieldOptions_CType = None
     public func setCtype(ctype: FieldOptions_CType) { this.ctype = ctype; return this }
 
@@ -3545,7 +3400,7 @@ public class FieldOptions__Builder {
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { FieldOptions(this) }
-}
+}*/
 
 public class OneofOptions <: MessageLite & TypedMessage<OneofOptions> {
     public let uninterpretedOption: RepeatedMessage<UninterpretedOption>
@@ -3557,10 +3412,10 @@ public class OneofOptions <: MessageLite & TypedMessage<OneofOptions> {
         m_init()
     }
 
-    public init(src: OneofOptions__Builder) {
+    /*public init(src: OneofOptions__Builder) {
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -3573,11 +3428,7 @@ public class OneofOptions <: MessageLite & TypedMessage<OneofOptions> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         uninterpretedOption.isEmpty()
@@ -3587,11 +3438,11 @@ public class OneofOptions <: MessageLite & TypedMessage<OneofOptions> {
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: OneofOptions): Bool { !(this == src) }
-    public operator func ==(src: OneofOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: OneofOptions): Bool { !(this == src) }
+    // public operator func ==(src: OneofOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: OneofOptions): Unit {
         if (!src.uninterpretedOption.isEmpty()) { uninterpretedOption.appendAll(src.uninterpretedOption) }
@@ -3609,7 +3460,7 @@ public class OneofOptions <: MessageLite & TypedMessage<OneofOptions> {
         return OneofOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -3623,7 +3474,7 @@ public class OneofOptions <: MessageLite & TypedMessage<OneofOptions> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!uninterpretedOption.isEmpty()) { for (_i in uninterpretedOption) { out.packTag(999, PREFIXED); out.packVarint(_i.size); _i.pack(out) } }
         m_unknown(out)
@@ -3635,21 +3486,21 @@ public class OneofOptions <: MessageLite & TypedMessage<OneofOptions> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { OneofOptions() }
-    public static func newBuilder() { OneofOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = OneofOptions(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { OneofOptions__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = OneofOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = OneofOptions(); _x.unpack(src); _x }
 }
 
-public class OneofOptions__Builder {
+/*public class OneofOptions__Builder {
     public var uninterpretedOption: Array<UninterpretedOption> = []
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { OneofOptions(this) }
-}
+}*/
 
 public class EnumOptions <: MessageLite & TypedMessage<EnumOptions> {
     private var p_allowAlias: ?Bool
@@ -3667,12 +3518,12 @@ public class EnumOptions <: MessageLite & TypedMessage<EnumOptions> {
         m_init()
     }
 
-    public init(src: EnumOptions__Builder) {
+    /*public init(src: EnumOptions__Builder) {
         this.p_allowAlias = src.allowAlias
         this.p_deprecated = if (src.deprecated != false) { src.deprecated } else { None }
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -3695,13 +3546,7 @@ public class EnumOptions <: MessageLite & TypedMessage<EnumOptions> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_allowAlias) { _x.write(_v) }
-        if (let Some(_v) <- p_deprecated) { _x.write(_v) }
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_allowAlias) && isNone(p_deprecated) && uninterpretedOption.isEmpty()
@@ -3713,12 +3558,12 @@ public class EnumOptions <: MessageLite & TypedMessage<EnumOptions> {
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: EnumOptions): Bool { !(this == src) }
-    public operator func ==(src: EnumOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_allowAlias == src.p_allowAlias && p_deprecated == src.p_deprecated &&
-        uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: EnumOptions): Bool { !(this == src) }
+    // public operator func ==(src: EnumOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_allowAlias == src.p_allowAlias && p_deprecated == src.p_deprecated &&
+    //     uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: EnumOptions): Unit {
         if (let Some(_v) <- src.p_allowAlias) { p_allowAlias = _v }
@@ -3740,7 +3585,7 @@ public class EnumOptions <: MessageLite & TypedMessage<EnumOptions> {
         return EnumOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -3756,7 +3601,7 @@ public class EnumOptions <: MessageLite & TypedMessage<EnumOptions> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_allowAlias) { out.append(16); out.packBool(_v) }
         if (let Some(_v) <- p_deprecated) { out.append(24); out.packBool(_v) }
@@ -3772,16 +3617,16 @@ public class EnumOptions <: MessageLite & TypedMessage<EnumOptions> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { EnumOptions() }
-    public static func newBuilder() { EnumOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = EnumOptions(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { EnumOptions__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = EnumOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = EnumOptions(); _x.unpack(src); _x }
 }
 
-public class EnumOptions__Builder {
+/*public class EnumOptions__Builder {
     public var allowAlias: ?Bool = None
     public func setAllowAlias(allowAlias: Bool) { this.allowAlias = allowAlias; return this }
 
@@ -3792,7 +3637,7 @@ public class EnumOptions__Builder {
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { EnumOptions(this) }
-}
+}*/
 
 public class EnumValueOptions <: MessageLite & TypedMessage<EnumValueOptions> {
     private var p_deprecated: ?Bool
@@ -3807,11 +3652,11 @@ public class EnumValueOptions <: MessageLite & TypedMessage<EnumValueOptions> {
         m_init()
     }
 
-    public init(src: EnumValueOptions__Builder) {
+    /*public init(src: EnumValueOptions__Builder) {
         this.p_deprecated = if (src.deprecated != false) { src.deprecated } else { None }
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -3829,12 +3674,7 @@ public class EnumValueOptions <: MessageLite & TypedMessage<EnumValueOptions> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_deprecated) { _x.write(_v) }
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_deprecated) && uninterpretedOption.isEmpty()
@@ -3845,11 +3685,11 @@ public class EnumValueOptions <: MessageLite & TypedMessage<EnumValueOptions> {
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: EnumValueOptions): Bool { !(this == src) }
-    public operator func ==(src: EnumValueOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_deprecated == src.p_deprecated && uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: EnumValueOptions): Bool { !(this == src) }
+    // public operator func ==(src: EnumValueOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_deprecated == src.p_deprecated && uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: EnumValueOptions): Unit {
         if (let Some(_v) <- src.p_deprecated) { p_deprecated = _v }
@@ -3869,7 +3709,7 @@ public class EnumValueOptions <: MessageLite & TypedMessage<EnumValueOptions> {
         return EnumValueOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -3884,7 +3724,7 @@ public class EnumValueOptions <: MessageLite & TypedMessage<EnumValueOptions> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_deprecated) { out.append(8); out.packBool(_v) }
         if (!uninterpretedOption.isEmpty()) { for (_i in uninterpretedOption) { out.packTag(999, PREFIXED); out.packVarint(_i.size); _i.pack(out) } }
@@ -3898,16 +3738,16 @@ public class EnumValueOptions <: MessageLite & TypedMessage<EnumValueOptions> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { EnumValueOptions() }
-    public static func newBuilder() { EnumValueOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = EnumValueOptions(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { EnumValueOptions__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = EnumValueOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = EnumValueOptions(); _x.unpack(src); _x }
 }
 
-public class EnumValueOptions__Builder {
+/*public class EnumValueOptions__Builder {
     public var deprecated: ?Bool = None
     public func setDeprecated(deprecated: Bool) { this.deprecated = deprecated; return this }
 
@@ -3915,7 +3755,7 @@ public class EnumValueOptions__Builder {
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { EnumValueOptions(this) }
-}
+}*/
 
 public class ServiceOptions <: MessageLite & TypedMessage<ServiceOptions> {
     private var p_deprecated: ?Bool
@@ -3930,11 +3770,11 @@ public class ServiceOptions <: MessageLite & TypedMessage<ServiceOptions> {
         m_init()
     }
 
-    public init(src: ServiceOptions__Builder) {
+    /*public init(src: ServiceOptions__Builder) {
         this.p_deprecated = if (src.deprecated != false) { src.deprecated } else { None }
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -3952,12 +3792,7 @@ public class ServiceOptions <: MessageLite & TypedMessage<ServiceOptions> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_deprecated) { _x.write(_v) }
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_deprecated) && uninterpretedOption.isEmpty()
@@ -3968,11 +3803,11 @@ public class ServiceOptions <: MessageLite & TypedMessage<ServiceOptions> {
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: ServiceOptions): Bool { !(this == src) }
-    public operator func ==(src: ServiceOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_deprecated == src.p_deprecated && uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: ServiceOptions): Bool { !(this == src) }
+    // public operator func ==(src: ServiceOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_deprecated == src.p_deprecated && uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: ServiceOptions): Unit {
         if (let Some(_v) <- src.p_deprecated) { p_deprecated = _v }
@@ -3992,7 +3827,7 @@ public class ServiceOptions <: MessageLite & TypedMessage<ServiceOptions> {
         return ServiceOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -4007,7 +3842,7 @@ public class ServiceOptions <: MessageLite & TypedMessage<ServiceOptions> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_deprecated) { out.packTag(33, VARINT); out.packBool(_v) }
         if (!uninterpretedOption.isEmpty()) { for (_i in uninterpretedOption) { out.packTag(999, PREFIXED); out.packVarint(_i.size); _i.pack(out) } }
@@ -4021,16 +3856,16 @@ public class ServiceOptions <: MessageLite & TypedMessage<ServiceOptions> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { ServiceOptions() }
-    public static func newBuilder() { ServiceOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = ServiceOptions(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { ServiceOptions__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = ServiceOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ServiceOptions(); _x.unpack(src); _x }
 }
 
-public class ServiceOptions__Builder {
+/*public class ServiceOptions__Builder {
     public var deprecated: ?Bool = None
     public func setDeprecated(deprecated: Bool) { this.deprecated = deprecated; return this }
 
@@ -4038,7 +3873,7 @@ public class ServiceOptions__Builder {
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { ServiceOptions(this) }
-}
+}*/
 
 public enum MethodOptions_IdempotencyLevel <: Enum<MethodOptions_IdempotencyLevel> {
     IDEMPOTENCY_UNKNOWN | NO_SIDE_EFFECTS | IDEMPOTENT
@@ -4098,17 +3933,20 @@ public class MethodOptions <: MessageLite & TypedMessage<MethodOptions> {
         uninterpretedOption!: Array<UninterpretedOption> = []
     ) {
         this.p_deprecated = if (deprecated != false) { deprecated } else { None }
-        this.p_idempotencyLevel = if (idempotencyLevel != IDEMPOTENCY_UNKNOWN) { idempotencyLevel } else { None }
+        this.p_idempotencyLevel = match (idempotencyLevel){
+            case Some(IDEMPOTENCY_UNKNOWN)=>None
+            case _=>idempotencyLevel
+        }
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(uninterpretedOption)
         m_init()
     }
 
-    public init(src: MethodOptions__Builder) {
+    /*public init(src: MethodOptions__Builder) {
         this.p_deprecated = if (src.deprecated != false) { src.deprecated } else { None }
         this.p_idempotencyLevel = if (src.idempotencyLevel != IDEMPOTENCY_UNKNOWN) { src.idempotencyLevel } else { None }
         this.uninterpretedOption = RepeatedMessage<UninterpretedOption>(src.uninterpretedOption)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(uninterpretedOption)
@@ -4131,13 +3969,7 @@ public class MethodOptions <: MessageLite & TypedMessage<MethodOptions> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_deprecated) { _x.write(_v) }
-        if (let Some(_v) <- p_idempotencyLevel) { _x.write(_v.hashCode()) }
-        if (!uninterpretedOption.isEmpty()) { _x.write(uninterpretedOption.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_deprecated) && isNone(p_idempotencyLevel) && uninterpretedOption.isEmpty()
@@ -4149,12 +3981,12 @@ public class MethodOptions <: MessageLite & TypedMessage<MethodOptions> {
         uninterpretedOption.clear()
     }
 
-    public operator func !=(src: MethodOptions): Bool { !(this == src) }
-    public operator func ==(src: MethodOptions): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_deprecated == src.p_deprecated && p_idempotencyLevel == src.p_idempotencyLevel &&
-        uninterpretedOption == src.uninterpretedOption
-    }
+    // public operator func !=(src: MethodOptions): Bool { !(this == src) }
+    // public operator func ==(src: MethodOptions): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_deprecated == src.p_deprecated && p_idempotencyLevel == src.p_idempotencyLevel &&
+    //     uninterpretedOption == src.uninterpretedOption
+    // }
 
     public func mergeFrom(src: MethodOptions): Unit {
         if (let Some(_v) <- src.p_deprecated) { p_deprecated = _v }
@@ -4176,7 +4008,7 @@ public class MethodOptions <: MessageLite & TypedMessage<MethodOptions> {
         return MethodOptions().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -4192,7 +4024,7 @@ public class MethodOptions <: MessageLite & TypedMessage<MethodOptions> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_deprecated) { out.packTag(33, VARINT); out.packBool(_v) }
         if (let Some(_v) <- p_idempotencyLevel) { out.packTag(34, VARINT); out.packVarint(_v) }
@@ -4208,16 +4040,16 @@ public class MethodOptions <: MessageLite & TypedMessage<MethodOptions> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { MethodOptions() }
-    public static func newBuilder() { MethodOptions__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = MethodOptions(); _x.unpack(src); _x }
+    /*/*public static func newBuilder() { MethodOptions__Builder() }*/*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = MethodOptions(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = MethodOptions(); _x.unpack(src); _x }
 }
 
-public class MethodOptions__Builder {
+/*public class MethodOptions__Builder {
     public var deprecated: ?Bool = None
     public func setDeprecated(deprecated: Bool) { this.deprecated = deprecated; return this }
 
@@ -4228,7 +4060,7 @@ public class MethodOptions__Builder {
     public func setUninterpretedOption(uninterpretedOption: Array<UninterpretedOption>) { this.uninterpretedOption = uninterpretedOption; return this }
 
     public func build() { MethodOptions(this) }
-}
+}*/
 
 public class UninterpretedOption_NamePart <: MessageLite & TypedMessage<UninterpretedOption_NamePart> {
     private var p_namePart: ?String
@@ -4243,11 +4075,11 @@ public class UninterpretedOption_NamePart <: MessageLite & TypedMessage<Uninterp
         m_init()
     }
 
-    public init(src: UninterpretedOption_NamePart__Builder) {
+    /*public init(src: UninterpretedOption_NamePart__Builder) {
         this.p_namePart = src.namePart
         this.p_isExtension = src.isExtension
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_innerInit()
@@ -4268,12 +4100,7 @@ public class UninterpretedOption_NamePart <: MessageLite & TypedMessage<Uninterp
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_namePart) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_isExtension) { _x.write(_v) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_namePart) && isNone(p_isExtension)
@@ -4284,11 +4111,11 @@ public class UninterpretedOption_NamePart <: MessageLite & TypedMessage<Uninterp
         p_isExtension = None
     }
 
-    public operator func !=(src: UninterpretedOption_NamePart): Bool { !(this == src) }
-    public operator func ==(src: UninterpretedOption_NamePart): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_namePart == src.p_namePart && p_isExtension == src.p_isExtension
-    }
+    // public operator func !=(src: UninterpretedOption_NamePart): Bool { !(this == src) }
+    // public operator func ==(src: UninterpretedOption_NamePart): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_namePart == src.p_namePart && p_isExtension == src.p_isExtension
+    // }
 
     public func mergeFrom(src: UninterpretedOption_NamePart): Unit {
         if (let Some(_v) <- src.p_namePart) { p_namePart = _v }
@@ -4308,7 +4135,7 @@ public class UninterpretedOption_NamePart <: MessageLite & TypedMessage<Uninterp
         return UninterpretedOption_NamePart().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -4325,7 +4152,7 @@ public class UninterpretedOption_NamePart <: MessageLite & TypedMessage<Uninterp
         if (isNone(p_isExtension)) { throw RequiredFieldNotSetException("isExtension") }
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_namePart) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_isExtension) { out.append(16); out.packBool(_v) }
@@ -4339,16 +4166,16 @@ public class UninterpretedOption_NamePart <: MessageLite & TypedMessage<Uninterp
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { UninterpretedOption_NamePart() }
-    public static func newBuilder() { UninterpretedOption_NamePart__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = UninterpretedOption_NamePart(); _x.unpack(src); _x }
+    /*public static func newBuilder() { UninterpretedOption_NamePart__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = UninterpretedOption_NamePart(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = UninterpretedOption_NamePart(); _x.unpack(src); _x }
 }
 
-public class UninterpretedOption_NamePart__Builder {
+/*public class UninterpretedOption_NamePart__Builder {
     public var namePart: ?String = None
     public func setNamePart(namePart: String) { this.namePart = namePart; return this }
 
@@ -4356,7 +4183,7 @@ public class UninterpretedOption_NamePart__Builder {
     public func setIsExtension(isExtension: Bool) { this.isExtension = isExtension; return this }
 
     public func build() { UninterpretedOption_NamePart(this) }
-}
+}*/
 
 public class UninterpretedOption <: MessageLite & TypedMessage<UninterpretedOption> {
     public let name: RepeatedMessage<UninterpretedOption_NamePart>
@@ -4386,7 +4213,7 @@ public class UninterpretedOption <: MessageLite & TypedMessage<UninterpretedOpti
         m_init()
     }
 
-    public init(src: UninterpretedOption__Builder) {
+    /*public init(src: UninterpretedOption__Builder) {
         this.name = RepeatedMessage<UninterpretedOption_NamePart>(src.name)
         this.p_identifierValue = src.identifierValue
         this.p_positiveIntValue = src.positiveIntValue
@@ -4395,7 +4222,7 @@ public class UninterpretedOption <: MessageLite & TypedMessage<UninterpretedOpti
         this.p_stringValue = src.stringValue
         this.p_aggregateValue = src.aggregateValue
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(name)
@@ -4438,17 +4265,7 @@ public class UninterpretedOption <: MessageLite & TypedMessage<UninterpretedOpti
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!name.isEmpty()) { _x.write(name.hashCode()) }
-        if (let Some(_v) <- p_identifierValue) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_positiveIntValue) { _x.write(_v) }
-        if (let Some(_v) <- p_negativeIntValue) { _x.write(_v) }
-        if (let Some(_v) <- p_doubleValue) { _x.write(_v) }
-        if (let Some(_v) <- p_stringValue) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_aggregateValue) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         name.isEmpty() && isNone(p_identifierValue) && isNone(p_positiveIntValue) && isNone(p_negativeIntValue) &&
@@ -4465,13 +4282,13 @@ public class UninterpretedOption <: MessageLite & TypedMessage<UninterpretedOpti
         p_aggregateValue = None
     }
 
-    public operator func !=(src: UninterpretedOption): Bool { !(this == src) }
-    public operator func ==(src: UninterpretedOption): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields && name == src.name &&
-        p_identifierValue == src.p_identifierValue && p_positiveIntValue == src.p_positiveIntValue &&
-        p_negativeIntValue == src.p_negativeIntValue && p_doubleValue == src.p_doubleValue &&
-        p_stringValue == src.p_stringValue && p_aggregateValue == src.p_aggregateValue
-    }
+    // public operator func !=(src: UninterpretedOption): Bool { !(this == src) }
+    // public operator func ==(src: UninterpretedOption): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields && name == src.name &&
+    //     p_identifierValue == src.p_identifierValue && p_positiveIntValue == src.p_positiveIntValue &&
+    //     p_negativeIntValue == src.p_negativeIntValue && p_doubleValue == src.p_doubleValue &&
+    //     p_stringValue == src.p_stringValue && p_aggregateValue == src.p_aggregateValue
+    // }
 
     public func mergeFrom(src: UninterpretedOption): Unit {
         if (!src.name.isEmpty()) { name.appendAll(src.name) }
@@ -4501,7 +4318,7 @@ public class UninterpretedOption <: MessageLite & TypedMessage<UninterpretedOpti
         return UninterpretedOption().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -4521,7 +4338,7 @@ public class UninterpretedOption <: MessageLite & TypedMessage<UninterpretedOpti
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!name.isEmpty()) { for (_i in name) { out.append(18); out.packVarint(_i.size); _i.pack(out) } }
         if (let Some(_v) <- p_identifierValue) { out.append(26); out.packBin(_v) }
@@ -4545,16 +4362,16 @@ public class UninterpretedOption <: MessageLite & TypedMessage<UninterpretedOpti
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { UninterpretedOption() }
-    public static func newBuilder() { UninterpretedOption__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = UninterpretedOption(); _x.unpack(src); _x }
+    /*public static func newBuilder() { UninterpretedOption__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = UninterpretedOption(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = UninterpretedOption(); _x.unpack(src); _x }
 }
 
-public class UninterpretedOption__Builder {
+/*public class UninterpretedOption__Builder {
     public var name: Array<UninterpretedOption_NamePart> = []
     public func setName(name: Array<UninterpretedOption_NamePart>) { this.name = name; return this }
 
@@ -4577,7 +4394,7 @@ public class UninterpretedOption__Builder {
     public func setAggregateValue(aggregateValue: String) { this.aggregateValue = aggregateValue; return this }
 
     public func build() { UninterpretedOption(this) }
-}
+}*/
 
 public class SourceCodeInfo_Location <: MessageLite & TypedMessage<SourceCodeInfo_Location> {
     public let path: RepeatedField<Int32>
@@ -4601,14 +4418,14 @@ public class SourceCodeInfo_Location <: MessageLite & TypedMessage<SourceCodeInf
         m_init()
     }
 
-    public init(src: SourceCodeInfo_Location__Builder) {
+    /*public init(src: SourceCodeInfo_Location__Builder) {
         this.path = RepeatedField<Int32>(src.path)
         this.span = RepeatedField<Int32>(src.span)
         this.p_leadingComments = src.leadingComments
         this.p_trailingComments = src.trailingComments
         this.leadingDetachedComments = RepeatedField<String>(src.leadingDetachedComments)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(path)
@@ -4635,15 +4452,7 @@ public class SourceCodeInfo_Location <: MessageLite & TypedMessage<SourceCodeInf
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!path.isEmpty()) { _x.write(path.hashCode()) }
-        if (!span.isEmpty()) { _x.write(span.hashCode()) }
-        if (let Some(_v) <- p_leadingComments) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_trailingComments) { _x.write(_v.hashCode()) }
-        if (!leadingDetachedComments.isEmpty()) { _x.write(leadingDetachedComments.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         path.isEmpty() && span.isEmpty() && isNone(p_leadingComments) && isNone(p_trailingComments) &&
@@ -4658,12 +4467,12 @@ public class SourceCodeInfo_Location <: MessageLite & TypedMessage<SourceCodeInf
         leadingDetachedComments.clear()
     }
 
-    public operator func !=(src: SourceCodeInfo_Location): Bool { !(this == src) }
-    public operator func ==(src: SourceCodeInfo_Location): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields && path == src.path &&
-        span == src.span && p_leadingComments == src.p_leadingComments &&
-        p_trailingComments == src.p_trailingComments && leadingDetachedComments == src.leadingDetachedComments
-    }
+    // public operator func !=(src: SourceCodeInfo_Location): Bool { !(this == src) }
+    // public operator func ==(src: SourceCodeInfo_Location): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields && path == src.path &&
+    //     span == src.span && p_leadingComments == src.p_leadingComments &&
+    //     p_trailingComments == src.p_trailingComments && leadingDetachedComments == src.leadingDetachedComments
+    // }
 
     public func mergeFrom(src: SourceCodeInfo_Location): Unit {
         if (!src.path.isEmpty()) { path.appendAll(src.path) }
@@ -4689,7 +4498,7 @@ public class SourceCodeInfo_Location <: MessageLite & TypedMessage<SourceCodeInf
         return SourceCodeInfo_Location().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -4707,7 +4516,7 @@ public class SourceCodeInfo_Location <: MessageLite & TypedMessage<SourceCodeInf
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!path.isEmpty()) { out.append(10); var _s = 0; for (_i in path) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in path) { out.packVarint(_i) } }
         if (!span.isEmpty()) { out.append(18); var _s = 0; for (_i in span) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in span) { out.packVarint(_i) } }
@@ -4727,16 +4536,16 @@ public class SourceCodeInfo_Location <: MessageLite & TypedMessage<SourceCodeInf
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { SourceCodeInfo_Location() }
-    public static func newBuilder() { SourceCodeInfo_Location__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = SourceCodeInfo_Location(); _x.unpack(src); _x }
+    /*public static func newBuilder() { SourceCodeInfo_Location__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = SourceCodeInfo_Location(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = SourceCodeInfo_Location(); _x.unpack(src); _x }
 }
 
-public class SourceCodeInfo_Location__Builder {
+/*public class SourceCodeInfo_Location__Builder {
     public var path: Array<Int32> = []
     public func setPath(path: Array<Int32>) { this.path = path; return this }
 
@@ -4753,7 +4562,7 @@ public class SourceCodeInfo_Location__Builder {
     public func setLeadingDetachedComments(leadingDetachedComments: Array<String>) { this.leadingDetachedComments = leadingDetachedComments; return this }
 
     public func build() { SourceCodeInfo_Location(this) }
-}
+}*/
 
 public class SourceCodeInfo <: MessageLite & TypedMessage<SourceCodeInfo> {
     public let location: RepeatedMessage<SourceCodeInfo_Location>
@@ -4765,10 +4574,10 @@ public class SourceCodeInfo <: MessageLite & TypedMessage<SourceCodeInfo> {
         m_init()
     }
 
-    public init(src: SourceCodeInfo__Builder) {
+    /*public init(src: SourceCodeInfo__Builder) {
         this.location = RepeatedMessage<SourceCodeInfo_Location>(src.location)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(location)
@@ -4781,11 +4590,7 @@ public class SourceCodeInfo <: MessageLite & TypedMessage<SourceCodeInfo> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!location.isEmpty()) { _x.write(location.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         location.isEmpty()
@@ -4795,11 +4600,11 @@ public class SourceCodeInfo <: MessageLite & TypedMessage<SourceCodeInfo> {
         location.clear()
     }
 
-    public operator func !=(src: SourceCodeInfo): Bool { !(this == src) }
-    public operator func ==(src: SourceCodeInfo): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        location == src.location
-    }
+    // public operator func !=(src: SourceCodeInfo): Bool { !(this == src) }
+    // public operator func ==(src: SourceCodeInfo): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     location == src.location
+    // }
 
     public func mergeFrom(src: SourceCodeInfo): Unit {
         if (!src.location.isEmpty()) { location.appendAll(src.location) }
@@ -4817,7 +4622,7 @@ public class SourceCodeInfo <: MessageLite & TypedMessage<SourceCodeInfo> {
         return SourceCodeInfo().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -4831,7 +4636,7 @@ public class SourceCodeInfo <: MessageLite & TypedMessage<SourceCodeInfo> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!location.isEmpty()) { for (_i in location) { out.append(10); out.packVarint(_i.size); _i.pack(out) } }
         m_unknown(out)
@@ -4843,21 +4648,21 @@ public class SourceCodeInfo <: MessageLite & TypedMessage<SourceCodeInfo> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { SourceCodeInfo() }
-    public static func newBuilder() { SourceCodeInfo__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = SourceCodeInfo(); _x.unpack(src); _x }
+    /*public static func newBuilder() { SourceCodeInfo__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = SourceCodeInfo(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = SourceCodeInfo(); _x.unpack(src); _x }
 }
 
-public class SourceCodeInfo__Builder {
+/*public class SourceCodeInfo__Builder {
     public var location: Array<SourceCodeInfo_Location> = []
     public func setLocation(location: Array<SourceCodeInfo_Location>) { this.location = location; return this }
 
     public func build() { SourceCodeInfo(this) }
-}
+}*/
 
 public class GeneratedCodeInfo_Annotation <: MessageLite & TypedMessage<GeneratedCodeInfo_Annotation> {
     public let path: RepeatedField<Int32>
@@ -4878,13 +4683,13 @@ public class GeneratedCodeInfo_Annotation <: MessageLite & TypedMessage<Generate
         m_init()
     }
 
-    public init(src: GeneratedCodeInfo_Annotation__Builder) {
+    /*public init(src: GeneratedCodeInfo_Annotation__Builder) {
         this.path = RepeatedField<Int32>(src.path)
         this.p_sourceFile = src.sourceFile
         this.p_begin = src.begin
         this.p_end = src.end
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(path)
@@ -4912,14 +4717,7 @@ public class GeneratedCodeInfo_Annotation <: MessageLite & TypedMessage<Generate
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!path.isEmpty()) { _x.write(path.hashCode()) }
-        if (let Some(_v) <- p_sourceFile) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_begin) { _x.write(_v) }
-        if (let Some(_v) <- p_end) { _x.write(_v) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         path.isEmpty() && isNone(p_sourceFile) && isNone(p_begin) && isNone(p_end)
@@ -4932,11 +4730,11 @@ public class GeneratedCodeInfo_Annotation <: MessageLite & TypedMessage<Generate
         p_end = None
     }
 
-    public operator func !=(src: GeneratedCodeInfo_Annotation): Bool { !(this == src) }
-    public operator func ==(src: GeneratedCodeInfo_Annotation): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields && path == src.path &&
-        p_sourceFile == src.p_sourceFile && p_begin == src.p_begin && p_end == src.p_end
-    }
+    // public operator func !=(src: GeneratedCodeInfo_Annotation): Bool { !(this == src) }
+    // public operator func ==(src: GeneratedCodeInfo_Annotation): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields && path == src.path &&
+    //     p_sourceFile == src.p_sourceFile && p_begin == src.p_begin && p_end == src.p_end
+    // }
 
     public func mergeFrom(src: GeneratedCodeInfo_Annotation): Unit {
         if (!src.path.isEmpty()) { path.appendAll(src.path) }
@@ -4960,7 +4758,7 @@ public class GeneratedCodeInfo_Annotation <: MessageLite & TypedMessage<Generate
         return GeneratedCodeInfo_Annotation().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -4977,7 +4775,7 @@ public class GeneratedCodeInfo_Annotation <: MessageLite & TypedMessage<Generate
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!path.isEmpty()) { out.append(10); var _s = 0; for (_i in path) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in path) { out.packVarint(_i) } }
         if (let Some(_v) <- p_sourceFile) { out.append(18); out.packBin(_v) }
@@ -4995,16 +4793,16 @@ public class GeneratedCodeInfo_Annotation <: MessageLite & TypedMessage<Generate
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { GeneratedCodeInfo_Annotation() }
-    public static func newBuilder() { GeneratedCodeInfo_Annotation__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = GeneratedCodeInfo_Annotation(); _x.unpack(src); _x }
+    /*public static func newBuilder() { GeneratedCodeInfo_Annotation__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = GeneratedCodeInfo_Annotation(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = GeneratedCodeInfo_Annotation(); _x.unpack(src); _x }
 }
 
-public class GeneratedCodeInfo_Annotation__Builder {
+/*public class GeneratedCodeInfo_Annotation__Builder {
     public var path: Array<Int32> = []
     public func setPath(path: Array<Int32>) { this.path = path; return this }
 
@@ -5018,7 +4816,7 @@ public class GeneratedCodeInfo_Annotation__Builder {
     public func setEnd(end: Int32) { this.end = end; return this }
 
     public func build() { GeneratedCodeInfo_Annotation(this) }
-}
+}*/
 
 public class GeneratedCodeInfo <: MessageLite & TypedMessage<GeneratedCodeInfo> {
     public let annotation: RepeatedMessage<GeneratedCodeInfo_Annotation>
@@ -5030,10 +4828,10 @@ public class GeneratedCodeInfo <: MessageLite & TypedMessage<GeneratedCodeInfo> 
         m_init()
     }
 
-    public init(src: GeneratedCodeInfo__Builder) {
+    /*public init(src: GeneratedCodeInfo__Builder) {
         this.annotation = RepeatedMessage<GeneratedCodeInfo_Annotation>(src.annotation)
         m_init()
-    }
+    }*/
 
     private func m_init() {
         m_init(annotation)
@@ -5046,11 +4844,7 @@ public class GeneratedCodeInfo <: MessageLite & TypedMessage<GeneratedCodeInfo> 
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!annotation.isEmpty()) { _x.write(annotation.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         annotation.isEmpty()
@@ -5060,11 +4854,11 @@ public class GeneratedCodeInfo <: MessageLite & TypedMessage<GeneratedCodeInfo> 
         annotation.clear()
     }
 
-    public operator func !=(src: GeneratedCodeInfo): Bool { !(this == src) }
-    public operator func ==(src: GeneratedCodeInfo): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        annotation == src.annotation
-    }
+    // public operator func !=(src: GeneratedCodeInfo): Bool { !(this == src) }
+    // public operator func ==(src: GeneratedCodeInfo): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     annotation == src.annotation
+    // }
 
     public func mergeFrom(src: GeneratedCodeInfo): Unit {
         if (!src.annotation.isEmpty()) { annotation.appendAll(src.annotation) }
@@ -5082,7 +4876,7 @@ public class GeneratedCodeInfo <: MessageLite & TypedMessage<GeneratedCodeInfo> 
         return GeneratedCodeInfo().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -5096,7 +4890,7 @@ public class GeneratedCodeInfo <: MessageLite & TypedMessage<GeneratedCodeInfo> 
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!annotation.isEmpty()) { for (_i in annotation) { out.append(10); out.packVarint(_i.size); _i.pack(out) } }
         m_unknown(out)
@@ -5108,18 +4902,18 @@ public class GeneratedCodeInfo <: MessageLite & TypedMessage<GeneratedCodeInfo> 
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { GeneratedCodeInfo() }
-    public static func newBuilder() { GeneratedCodeInfo__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = GeneratedCodeInfo(); _x.unpack(src); _x }
+    /*public static func newBuilder() { GeneratedCodeInfo__Builder() }*/
+    //public static func fromBytes(src: Collection<Byte>) { let _x = GeneratedCodeInfo(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = GeneratedCodeInfo(); _x.unpack(src); _x }
 }
 
-public class GeneratedCodeInfo__Builder {
+/*public class GeneratedCodeInfo__Builder {
     public var annotation: Array<GeneratedCodeInfo_Annotation> = []
     public func setAnnotation(annotation: Array<GeneratedCodeInfo_Annotation>) { this.annotation = annotation; return this }
 
     public func build() { GeneratedCodeInfo(this) }
-}
+}*/

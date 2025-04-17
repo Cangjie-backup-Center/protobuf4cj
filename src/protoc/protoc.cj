@@ -25,7 +25,7 @@ internal import std.unicode.*
  */
 public func cj_generator(input: Array<UInt8>): Array<UInt8> {
     let req = CodeGeneratorRequest()
-    req.unpack(input)
+    req.unpack(SimpleReader(input))
 
     let resp = CodeGeneratorResponse()
 
@@ -382,9 +382,9 @@ func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     append("        }\n    }\n")
 
     // operator ==
-    append("\n    public operator func==(value: ${typeName}) {\n        match((this, value)) {\n")
-    for (v in values) { append("            case (${getEnumItemName(v.name)}, ${getEnumItemName(v.name)}) => true\n") }
-    append("            case _ => false\n        }\n    }\n")
+    // append("\n    public operator func==(value: ${typeName}) {\n        match((this, value)) {\n")
+    // for (v in values) { append("            case (${getEnumItemName(v.name)}, ${getEnumItemName(v.name)}) => true\n") }
+    // append("            case _ => false\n        }\n    }\n")
 
     // isEmpty & empty
     if (!helper.proto2) {
@@ -397,10 +397,6 @@ func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     for (v in values) { append("            case ${v.number} => ${getEnumItemName(v.name)}\n") }
     append("            case _ => throw InvalidEnumValueException(\"${typeName}\", value)\n        }\n    }\n")
 
-    // parse, from string
-    append("\n    public static func parse(value: String): ${typeName} {\n        match(value) {\n")
-    for (v in values) { append("            case \"${v.name}\" => ${getEnumItemName(v.name)}\n") }
-    append("            case _ => throw UnmatchedEnumStringException(\"${typeName}\", value)\n        }\n    }\n")
 
     // done
     append("}\n")
@@ -421,7 +417,7 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
         let sepOut = LineSepOut(helper.outbuf, sep: " |", sn: 4)
         let groupType = "${typeName}_Oneof_${titleCase(name)}"
 
-        append("\npublic enum ${groupType} <: OneofGroup & Equatable<${groupType}> {\n")
+        append("\npublic enum ${groupType} <: OneofGroup {\n")
         for (f in fields) { sepOut.append("${enumCase(f.name)}(${typeConvert(f)})") }
         sepOut.append("None\n\n")
 
@@ -439,10 +435,10 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
         append(getImplOneofGroupIsEmpty())
 
         // operator == !=
-        append("    public operator func !=(that: ${groupType}): Bool { !(this == that) }\n")
-        append("    public operator func ==(that: ${groupType}): Bool {\n        match ((this, that)) {\n")
-        for (field in fields) { append("            case (${enumCase(field.name)}(v1), ${enumCase(field.name)}(v2)) => v1 == v2\n") }
-        append("            case (None, None) => true\n            case _ => false\n        }\n    }\n\n")
+        // append("    public operator func !=(that: ${groupType}): Bool { !(this == that) }\n")
+        // append("    public operator func ==(that: ${groupType}): Bool {\n        match ((this, that)) {\n")
+        // for (field in fields) { append("            case (${enumCase(field.name)}(v1), ${enumCase(field.name)}(v2)) => v1 == v2\n") }
+        // append("            case (None, None) => true\n            case _ => false\n        }\n    }\n\n")
 
         // gen toString()
         append("    public func toString() {\n        match (this) {\n")
@@ -450,9 +446,9 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
         append("            case None => \"\"\n        }\n    }\n\n")
 
         // gen hashCode()
-        append("    public func hashCode(): Int64 {\n        match (this) {\n")
-        for (field in fields) { append("            case ${enumCase(field.name)}(v) => v.hashCode()\n") }
-        append("            case None => 0\n        }\n    }\n\n")
+        // append("    public func hashCode(): Int64 {\n        match (this) {\n")
+        // for (field in fields) { append("            case ${enumCase(field.name)}(v) => v.hashCode()\n") }
+        // append("            case None => 0\n        }\n    }\n\n")
 
         // gen which()
         append("    public func which() {\n        match (this) {\n")
@@ -505,12 +501,7 @@ func getImplOneofGroupIsEmpty() {
 func getImplIterfaceApi(typeName: String) {
 """
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
-
     public static func empty() { ${typeName}() }
-    public static func newBuilder() { ${typeName}__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = ${typeName}(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = ${typeName}(); _x.unpack(src); _x }
 """
 }
@@ -638,22 +629,15 @@ func getImplEmptyMessage(typeName: String) {
 public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
     public init() { m_innerInit() }
     protected func m_size(): Int64 { 0 }
-    protected func m_hashCode(): Int64 { 0 }
     protected func m_isEmpty(): Bool { true }
     protected func m_clear(): Unit { }
-    public operator func !=(src: ${typeName}): Bool { !(this == src) }
-    public operator func ==(src: ${typeName}): Bool { hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields }
-    public func mergeFrom(src: ${typeName}): Unit { if(!src.unknownFields.isEmpty()) { unknownFields.appendAll(src.unknownFields) } }
     public func copyFrom(src: ${typeName}): ${typeName} { m_innerCopyFrom(src); return this }
     public func clone(): ${typeName} { return ${typeName}().copyFrom(this) }
-    public func unpack<T>(src: T): Unit where T <: BytesReader { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
-    public func pack<T>(out: T): Unit where T <: BytesWriter { m_unknown(out) }
+    public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    public func pack(out: BytesWriter): Unit { m_unknown(out) }
     public func toString(): String { "{}" }
-    public func packi(out: BytesWriter) { pack(out) }
-    public func unpacki(src: BytesReader) { unpack(src) }
 
     public static func empty() { ${typeName}() }
-    public static func fromBytes(src: Collection<Byte>) { let m = ${typeName}(); m.unpack(src); m }
     public static func fromBytes(src: BytesReader) { let m = ${typeName}(); m.unpack(src); m }
 }
 """

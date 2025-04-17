@@ -4,7 +4,7 @@
 package protobuf
 
 /* abstract class of all the protobuf message. */
-public abstract class MessageLite <: ToString & Hashable {
+public abstract class MessageLite <: ToString {
     var m_parents = Parents()
 
     private var m_cachedSize = -1
@@ -34,7 +34,8 @@ public abstract class MessageLite <: ToString & Hashable {
     } }
 
     /* message hashCode, return `0` if isEmpty */
-    protected func m_hashCode(): Int64
+    /* 
+    protected func m_hashCode(): Int64 {0}
     public func hashCode(): Int64 {
         if (m_cachedHash == -1) {
             if (m_cachedSize == 0) {
@@ -55,6 +56,7 @@ public abstract class MessageLite <: ToString & Hashable {
 
         return m_cachedHash
     }
+     */
 
     /* message is empty */
     protected func m_isEmpty(): Bool
@@ -100,21 +102,21 @@ public abstract class MessageLite <: ToString & Hashable {
     }
 
     /* unpack from bytes reader interface */
-    public func unpacki(src: BytesReader): Unit
+    public func unpack(src: BytesReader): Unit
 
     /* pack to bytes writer interface */
-    public func packi(out: BytesWriter): Unit
+    public func pack(out: BytesWriter): Unit
 
     /* unpack from collection. */
-    public func unpack(src: Collection<Byte>): Unit { unpacki(SimpleReader(src)) }
+    // public func unpack(src: Collection<Byte>): Unit { unpacki(SimpleReader(src)) }
 
     /* unpack from bytes slice */
-    public func unpack(src: BytesSlice): Unit { unpacki(SimpleReader(src)) }
+    public func unpack(src: BytesSlice): Unit { unpack(SimpleReader(src)) }
 
     /* pack message to bytes */
     public func pack(): Bytes {
         let out = SimpleWriter(size)
-        packi(out)
+        pack(out)
 
         return out.data
     }
@@ -125,7 +127,7 @@ public abstract class MessageLite <: ToString & Hashable {
             throw InsufficientSpaceException(size, out.size)
         }
 
-        packi(SimpleWriter(out))
+        pack(SimpleWriter(out))
     }
 
     /* unknownFields */
