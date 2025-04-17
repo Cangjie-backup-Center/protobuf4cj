@@ -199,7 +199,7 @@ extend RepeatedField<BytesSlice> <: Equatable<Bytes> {
     }
 }
 
-public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <: MessageLite & TypedMessage<T> {
+public class RepeatedMessage<T> <: Collection<T> & ToString where T <: MessageLite & TypedMessage<T> {
     private var parent: ?MessageLite
     private var data: ArrayList<T>
 
@@ -355,13 +355,13 @@ public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <
         for (e in elements) { let ee: MessageLite = e; ee.m_parents.remove(m) }
     }
 
-    public func hashCode(): Int64 {
-        var hasher = DefaultHasher()
-        for (m in data) {
-            hasher.write(m.hashCode())
-        }
-        return hasher.finish()
-    }
+    // public func hashCode(): Int64 {
+    //     var hasher = DefaultHasher()
+    //     for (m in data) {
+    //         hasher.write(m.hashCode())
+    //     }
+    //     return hasher.finish()
+    // }
 
     public func reverse(): Unit { data.reverse() }
     public func sortBy(comparator: (T, T) -> Ordering, stable!: Bool = false): Unit { data.sortBy(stable: stable, comparator: comparator) }
@@ -377,8 +377,8 @@ public class RepeatedMessage<T> <: Collection<T> & ToString & Hashable where T <
     public operator func [](index: Int64): T { data[index] }
     public operator func [](index: Int64, value!: T): Unit { data[index] = value; parent?.markDirty(); link(value) }
 
-    public operator func ==(that: RepeatedMessage<T>): Bool { data == that.data }
-    public operator func !=(that: RepeatedMessage<T>): Bool { data != that.data }
+    // public operator func ==(that: RepeatedMessage<T>): Bool { data == that.data }
+    // public operator func !=(that: RepeatedMessage<T>): Bool { data != that.data }
 
     func appendDirty(element: T): Unit { data.add(element); link(element) }
     func setParent(parent: MessageLite): Unit { this.parent = parent }

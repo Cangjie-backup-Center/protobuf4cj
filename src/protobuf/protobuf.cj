@@ -168,25 +168,25 @@ public func binSize(val: MessageLite) {
     varintSize(size) + size
 }
 
-public interface Int32Enum <: ToString & Hashable {
+public interface Int32Enum <: ToString {
     func value(): Int32
-    func hashCode(): Int64 { Int64(value()) }
+    // func hashCode(): Int64 { Int64(value()) }
 }
 
-public interface Enum<E> <: Int32Enum & Equatable<E> where E <: Enum<E> {
-    operator func==(e: E): Bool
+public interface Enum<E> <: Int32Enum where E <: Enum<E> {
+    operator func==(e: E): Bool{false}
     operator func!=(e: E) { !(this == e) }
 
     static func parse(v: Int32): E
-    static func parse(v: String): E
+    // static func parse(v: String): E
 }
 
-public interface TypedMessage<M> <: Equatable<M> {
+public interface TypedMessage<M>  {
     func clone(): M
     func copyFrom(that: M): M
-    func mergeFrom(that: M): Unit
+    // func mergeFrom(that: M): Unit
     static func empty(): M
-    static func fromBytes(src: Collection<Byte>): M
+    // static func fromBytes(src: Collection<Byte>): M
     static func fromBytes(src: BytesReader): M
 }
 

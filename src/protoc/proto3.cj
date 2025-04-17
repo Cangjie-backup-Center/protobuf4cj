@@ -341,17 +341,17 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
     append("    }\n")
 
     /* init from builder */
-    append("\n    public init(src: ${typeName}__Builder) {\n")
-    for (field in fields where !field.hasOneofIndex) {
-        append("        this.${getFieldVarInitSrc(field)}\n")
-    }
+    // append("\n    public init(src: ${typeName}__Builder) {\n")
+    // for (field in fields where !field.hasOneofIndex) {
+    //     append("        this.${getFieldVarInitSrc(field)}\n")
+    // }
 
-    for ((name, _) in helper.oneofDecl) {
-        append("        this.p_${name} = src.${getMessagePropName(name)}\n")
-    }
+    // for ((name, _) in helper.oneofDecl) {
+    //     append("        this.p_${name} = src.${getMessagePropName(name)}\n")
+    // }
 
-    append("        m_init()\n")
-    append("    }\n")
+    // append("        m_init()\n")
+    // append("    }\n")
 
     /* m_init */
     append("\n    private func m_init() {\n")
@@ -606,7 +606,7 @@ func genCodeMessageFieldUnpack(typeName: String, fields: RepeatedMessage<FieldDe
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("    public func unpack<T>(src: T): Unit where T <: BytesReader {\n")
+    append("    public func unpack(src: BytesReader): Unit {\n")
     append("        while (!src.isEmpty()) {\n")
     append("            let _x = src.parseTag()\n")
     append("            match (_x[0]) {\n")
@@ -633,7 +633,7 @@ func genCodeMessageFieldPack(fields: RepeatedMessage<FieldDescriptorProto>, help
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("    public func pack<T>(out: T): Unit where T <: BytesWriter {\n")
+    append("    public func pack(out: BytesWriter): Unit {\n")
 
     for (field in fields where !field.hasOneofIndex) {
         append("        if (${getFieldNoEmptyExpr(field)}) { ${getFieldPackExpr(field)} }\n")
@@ -723,7 +723,7 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     genCodeMessageFieldSize(fields, helper)
 
     // func m_hashCode
-    genCodeMessageFieldHash(fields, helper)
+    // genCodeMessageFieldHash(fields, helper)
 
     // func m_isEmpty
     genCodeMessageFieldIsEmpty(fields, helper)
@@ -732,10 +732,10 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     genCodeMessageFieldClear(fields, helper)
 
     // operator == !=
-    genCodeMessageFieldEquat(typeName, fields, helper)
+    // genCodeMessageFieldEquat(typeName, fields, helper)
 
     // func mergeFrom
-    genCodeMessageFieldMergeFrom(typeName, fields, helper)
+    // genCodeMessageFieldMergeFrom(typeName, fields, helper)
 
     // func copyFrom
     genCodeMessageFieldCopyFrom(typeName, fields, helper)
@@ -759,5 +759,5 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     append("}\n")
 
     // message builder
-    genCodeMessageBuilder(typeName, fields, helper)
+    // genCodeMessageBuilder(typeName, fields, helper)
 }

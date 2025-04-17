@@ -367,8 +367,8 @@ public class MapMessage<K, V> <: Map<K, V> where K <: Hashable & Equatable<K>, V
     public prop size: Int64 { get() { data.size } }
     public func isEmpty(): Bool { data.isEmpty() }
 
-    public operator func ==(that: MapMessage<K, V>): Bool { data == that.data }
-    public operator func !=(that: MapMessage<K, V>): Bool { data != that.data }
+    // public operator func ==(that: MapMessage<K, V>): Bool { data == that.data }
+    // public operator func !=(that: MapMessage<K, V>): Bool { data != that.data }
 
     public func putDirty(key: K, value: V): Unit { if (let Some(m) <- data.add(key, value)) { unlink(m) }; link(value) }
     func setParent(parent: MessageLite): Unit { this.parent = parent }
@@ -387,7 +387,7 @@ extend<K, V> MapMessage<K, V> <: ToString where K <: ToString & Hashable & Equat
         res.done().toString()
     }
 }
-
+/* 
 extend<K, V> MapMessage<K, V> <: Hashable {
     public func hashCode(): Int64 {
         var hasher = DefaultHasher()
@@ -398,3 +398,4 @@ extend<K, V> MapMessage<K, V> <: Hashable {
         return hasher.finish()
     }
 }
+ */

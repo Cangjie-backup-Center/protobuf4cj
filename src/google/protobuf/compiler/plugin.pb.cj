@@ -63,14 +63,7 @@ public class Version <: MessageLite & TypedMessage<Version> {
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_major) { _x.write(_v) }
-        if (let Some(_v) <- p_minor) { _x.write(_v) }
-        if (let Some(_v) <- p_patch) { _x.write(_v) }
-        if (let Some(_v) <- p_suffix) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_major) && isNone(p_minor) && isNone(p_patch) && isNone(p_suffix)
@@ -83,11 +76,11 @@ public class Version <: MessageLite & TypedMessage<Version> {
         p_suffix = None
     }
 
-    public operator func !=(src: Version): Bool { !(this == src) }
-    public operator func ==(src: Version): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_major == src.p_major && p_minor == src.p_minor && p_patch == src.p_patch && p_suffix == src.p_suffix
-    }
+    // public operator func !=(src: Version): Bool { !(this == src) }
+    // public operator func ==(src: Version): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_major == src.p_major && p_minor == src.p_minor && p_patch == src.p_patch && p_suffix == src.p_suffix
+    // }
 
     public func mergeFrom(src: Version): Unit {
         if (let Some(_v) <- src.p_major) { p_major = _v }
@@ -111,7 +104,7 @@ public class Version <: MessageLite & TypedMessage<Version> {
         return Version().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -128,7 +121,7 @@ public class Version <: MessageLite & TypedMessage<Version> {
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_major) { out.append(8); out.packVarint(_v) }
         if (let Some(_v) <- p_minor) { out.append(16); out.packVarint(_v) }
@@ -146,12 +139,12 @@ public class Version <: MessageLite & TypedMessage<Version> {
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { Version() }
     public static func newBuilder() { Version__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = Version(); _x.unpack(src); _x }
+    //public static func fromBytes(src: Collection<Byte>) { let _x = Version(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = Version(); _x.unpack(src); _x }
 }
 
@@ -222,14 +215,7 @@ public class CodeGeneratorRequest <: MessageLite & TypedMessage<CodeGeneratorReq
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (!fileToGenerate.isEmpty()) { _x.write(fileToGenerate.hashCode()) }
-        if (let Some(_v) <- p_parameter) { _x.write(_v.hashCode()) }
-        if (!protoFile.isEmpty()) { _x.write(protoFile.hashCode()) }
-        if (let Some(_v) <- p_compilerVersion.data) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         fileToGenerate.isEmpty() && isNone(p_parameter) && protoFile.isEmpty() && isNone(p_compilerVersion.data)
@@ -242,12 +228,12 @@ public class CodeGeneratorRequest <: MessageLite & TypedMessage<CodeGeneratorReq
         p_compilerVersion.removeFrom(this)
     }
 
-    public operator func !=(src: CodeGeneratorRequest): Bool { !(this == src) }
-    public operator func ==(src: CodeGeneratorRequest): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        fileToGenerate == src.fileToGenerate && p_parameter == src.p_parameter && protoFile == src.protoFile &&
-        p_compilerVersion.data == src.p_compilerVersion.data
-    }
+    // public operator func !=(src: CodeGeneratorRequest): Bool { !(this == src) }
+    // public operator func ==(src: CodeGeneratorRequest): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     fileToGenerate == src.fileToGenerate && p_parameter == src.p_parameter && protoFile == src.protoFile &&
+    //     p_compilerVersion.data == src.p_compilerVersion.data
+    // }
 
     public func mergeFrom(src: CodeGeneratorRequest): Unit {
         if (!src.fileToGenerate.isEmpty()) { fileToGenerate.appendAll(src.fileToGenerate) }
@@ -271,7 +257,7 @@ public class CodeGeneratorRequest <: MessageLite & TypedMessage<CodeGeneratorReq
         return CodeGeneratorRequest().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -288,7 +274,7 @@ public class CodeGeneratorRequest <: MessageLite & TypedMessage<CodeGeneratorReq
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (!fileToGenerate.isEmpty()) { for (_i in fileToGenerate) { out.append(10); out.packBin(_i) } }
         if (let Some(_v) <- p_parameter) { out.append(18); out.packBin(_v) }
@@ -306,12 +292,12 @@ public class CodeGeneratorRequest <: MessageLite & TypedMessage<CodeGeneratorReq
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { CodeGeneratorRequest() }
     public static func newBuilder() { CodeGeneratorRequest__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = CodeGeneratorRequest(); _x.unpack(src); _x }
+    //public static func fromBytes(src: Collection<Byte>) { let _x = CodeGeneratorRequest(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = CodeGeneratorRequest(); _x.unpack(src); _x }
 }
 
@@ -388,14 +374,7 @@ public class CodeGeneratorResponse_File <: MessageLite & TypedMessage<CodeGenera
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_name) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_insertionPoint) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_content) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_generatedCodeInfo.data) { _x.write(_v.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_name) && isNone(p_insertionPoint) && isNone(p_content) && isNone(p_generatedCodeInfo.data)
@@ -408,12 +387,12 @@ public class CodeGeneratorResponse_File <: MessageLite & TypedMessage<CodeGenera
         p_generatedCodeInfo.removeFrom(this)
     }
 
-    public operator func !=(src: CodeGeneratorResponse_File): Bool { !(this == src) }
-    public operator func ==(src: CodeGeneratorResponse_File): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_name == src.p_name && p_insertionPoint == src.p_insertionPoint && p_content == src.p_content &&
-        p_generatedCodeInfo.data == src.p_generatedCodeInfo.data
-    }
+    // public operator func !=(src: CodeGeneratorResponse_File): Bool { !(this == src) }
+    // public operator func ==(src: CodeGeneratorResponse_File): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_name == src.p_name && p_insertionPoint == src.p_insertionPoint && p_content == src.p_content &&
+    //     p_generatedCodeInfo.data == src.p_generatedCodeInfo.data
+    // }
 
     public func mergeFrom(src: CodeGeneratorResponse_File): Unit {
         if (let Some(_v) <- src.p_name) { p_name = _v }
@@ -437,7 +416,7 @@ public class CodeGeneratorResponse_File <: MessageLite & TypedMessage<CodeGenera
         return CodeGeneratorResponse_File().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -454,7 +433,7 @@ public class CodeGeneratorResponse_File <: MessageLite & TypedMessage<CodeGenera
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_name) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_insertionPoint) { out.append(18); out.packBin(_v) }
@@ -472,12 +451,12 @@ public class CodeGeneratorResponse_File <: MessageLite & TypedMessage<CodeGenera
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { CodeGeneratorResponse_File() }
     public static func newBuilder() { CodeGeneratorResponse_File__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = CodeGeneratorResponse_File(); _x.unpack(src); _x }
+    //public static func fromBytes(src: Collection<Byte>) { let _x = CodeGeneratorResponse_File(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = CodeGeneratorResponse_File(); _x.unpack(src); _x }
 }
 
@@ -583,13 +562,7 @@ public class CodeGeneratorResponse <: MessageLite & TypedMessage<CodeGeneratorRe
         return _x
     }
 
-    protected func m_hashCode(): Int64 {
-        var _x = DefaultHasher()
-        if (let Some(_v) <- p_error) { _x.write(_v.hashCode()) }
-        if (let Some(_v) <- p_supportedFeatures) { _x.write(_v) }
-        if (!file.isEmpty()) { _x.write(file.hashCode()) }
-        return _x.finish()
-    }
+
 
     protected func m_isEmpty(): Bool {
         isNone(p_error) && isNone(p_supportedFeatures) && file.isEmpty()
@@ -601,11 +574,11 @@ public class CodeGeneratorResponse <: MessageLite & TypedMessage<CodeGeneratorRe
         file.clear()
     }
 
-    public operator func !=(src: CodeGeneratorResponse): Bool { !(this == src) }
-    public operator func ==(src: CodeGeneratorResponse): Bool {
-        hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
-        p_error == src.p_error && p_supportedFeatures == src.p_supportedFeatures && file == src.file
-    }
+    // public operator func !=(src: CodeGeneratorResponse): Bool { !(this == src) }
+    // public operator func ==(src: CodeGeneratorResponse): Bool {
+    //     hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields &&
+    //     p_error == src.p_error && p_supportedFeatures == src.p_supportedFeatures && file == src.file
+    // }
 
     public func mergeFrom(src: CodeGeneratorResponse): Unit {
         if (let Some(_v) <- src.p_error) { p_error = _v }
@@ -627,7 +600,7 @@ public class CodeGeneratorResponse <: MessageLite & TypedMessage<CodeGeneratorRe
         return CodeGeneratorResponse().copyFrom(this)
     }
 
-    public func unpack<T>(src: T): Unit where T <: BytesReader {
+    public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
@@ -643,7 +616,7 @@ public class CodeGeneratorResponse <: MessageLite & TypedMessage<CodeGeneratorRe
     public func check(): Unit /* throws RequiredFieldNotSetException */ {
     }
 
-    public func pack<T>(out: T): Unit where T <: BytesWriter {
+    public func pack(out: BytesWriter): Unit {
         check()
         if (let Some(_v) <- p_error) { out.append(10); out.packBin(_v) }
         if (let Some(_v) <- p_supportedFeatures) { out.append(16); out.packVarint(_v) }
@@ -659,12 +632,12 @@ public class CodeGeneratorResponse <: MessageLite & TypedMessage<CodeGeneratorRe
         return _x.done().toString()
     }
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
+    //public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
+    //public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
 
     public static func empty() { CodeGeneratorResponse() }
     public static func newBuilder() { CodeGeneratorResponse__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = CodeGeneratorResponse(); _x.unpack(src); _x }
+    //public static func fromBytes(src: Collection<Byte>) { let _x = CodeGeneratorResponse(); _x.unpack(src); _x }
     public static func fromBytes(src: BytesReader) { let _x = CodeGeneratorResponse(); _x.unpack(src); _x }
 }
 

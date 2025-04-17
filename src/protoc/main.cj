@@ -65,3 +65,7 @@ func shortTypeName(fullname: String): String {
     }
     return "${arr[arr.size - 2]}.${arr[arr.size - 1]}"
 }
+
+// class Config {
+//     static var slimcode = true
+// }
