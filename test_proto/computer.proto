@@ -1,0 +1,19 @@
+syntax = "proto3";
+option go_package = "protobuf/import;proto";
+package p0;
+import "component.proto";
+
+message Computer {
+  string name = 1;
+  p0.p1.CPU cpu = 2;
+}
+
+message CPU {
+  string Name = 1;
+  int64 Frequency = 2;
+}
+
+enum PhoneType{
+	MOBILE = 0;
+	FIXED = 1;
+}

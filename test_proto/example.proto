@@ -1,0 +1,36 @@
+syntax = "proto3";
+package p0;
+
+message Person {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone phones = 4;
+    repeated SocialAccount socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone {
+    PhoneType0 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType0 {
+    MOBILE0 = 0;
+    HOME1 = 1;
+    WORK2 = 2;
+}
+
+message SocialAccount {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example {
+  enum Kind {
+    A = 0;
+  }
+}
