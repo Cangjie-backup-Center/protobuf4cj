@@ -1,0 +1,15 @@
+[dependencies]
+  protobuf = { path = "../src/protobuf" }
+
+[package]
+  cjc-version = "0.59.6"
+  compile-option = ""
+  description = "nothing here"
+  link-option = ""
+  name = "p0"
+  output-type = "dynamic"
+  override-compile-option = "-Woff all"
+  src-dir = "p0"
+  target-dir = ""
+  version = "1.0.0"
+  package-configuration = {}

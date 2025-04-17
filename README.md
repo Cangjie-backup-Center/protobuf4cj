@@ -1,6 +1,4 @@
-<div align="center">
-<h1>protobuf-cj</h1>
-</div>
+修改`test_proto/example.proto` 添加要测试的message
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
