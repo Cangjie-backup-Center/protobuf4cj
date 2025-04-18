@@ -367,7 +367,7 @@ func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     let sepOut = LineSepOut(helper.outbuf, sep: " |", sn: 4)
 
     // enum items
-    append("\npublic enum ${typeName} <: Enum<${typeName}> {\n")
+    append("\npublic enum ${typeName} <: ToString {\n")
     for (v in values) { sepOut.append("${getEnumItemName(v.name)}") }
     append("\n\n")
 
@@ -581,7 +581,8 @@ func namedSize(name: String, field: FieldDescriptorProto) {
         case TYPE_FIXED32 | TYPE_SFIXED32 | TYPE_FLOAT => "4"
         case TYPE_BYTES | TYPE_STRING | TYPE_MESSAGE => "binSize(${name})"
         case TYPE_SINT32 | TYPE_SINT64 => "sintSize(${name})"
-        case _ => "varintSize(${name})"
+        case TYPE_ENUM => "sintSize(${name}.value())"
+        case _ => log(1.1,field.type_,name);"varintSize(${name})"
     }
 }
 
@@ -594,6 +595,7 @@ func namedPack(name: String, field: FieldDescriptorProto) {
         case TYPE_BYTES | TYPE_STRING => "${packTagOut(field.number, PREFIXED)}; out.packBin(${name})"
         case TYPE_MESSAGE => "${packTagOut(field.number, PREFIXED)}; out.packVarint(${name}.size); ${name}.pack(out)" /* for performance */
         case TYPE_SINT32 | TYPE_SINT64 => "${packTagOut(field.number, VARINT)}; out.packSInt(${name})"
+        case TYPE_ENUM => "${packTagOut(field.number, VARINT)}; out.packVarint(${name}.value())"
         case _ => "${packTagOut(field.number, VARINT)}; out.packVarint(${name})"
     }
 }

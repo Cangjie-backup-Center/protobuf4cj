@@ -160,7 +160,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
     public static func fromBytes(src: BytesReader) { let _x = CPU(); _x.unpack(src); _x }
 }
 
-public enum PhoneType <: Enum<PhoneType> {
+public enum PhoneType <: ToString {
     MOBILE | FIXED
 
     public func value(): Int32 {

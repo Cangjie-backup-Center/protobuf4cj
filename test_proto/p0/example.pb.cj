@@ -145,7 +145,7 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
 
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType.isEmpty()) { _x += 1 + varintSize(p_phoneType) }
+        if (!p_phoneType.isEmpty()) { _x += 1 + sintSize(p_phoneType.value()) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -183,7 +183,7 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
     }
 
     public func pack(out: BytesWriter): Unit {
-        if (!p_phoneType.isEmpty()) { out.append(8); out.packVarint(p_phoneType) }
+        if (!p_phoneType.isEmpty()) { out.append(8); out.packVarint(p_phoneType.value()) }
         if (!p_phoneNumber.isEmpty()) { out.append(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -320,7 +320,7 @@ public enum SocialAccount_Oneof_Account <: OneofGroup {
     }
 }
 
-public enum Example_Kind <: Enum<Example_Kind> {
+public enum Example_Kind <: ToString {
     A
 
     public func value(): Int32 {
@@ -362,7 +362,7 @@ public class Example <: MessageLite & TypedMessage<Example> {
     public static func fromBytes(src: BytesReader) { let m = Example(); m.unpack(src); m }
 }
 
-public enum PhoneType0 <: Enum<PhoneType0> {
+public enum PhoneType0 <: ToString {
     MOBILE0 | HOME1 | WORK2
 
     public func value(): Int32 {
