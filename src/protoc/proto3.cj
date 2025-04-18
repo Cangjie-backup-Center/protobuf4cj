@@ -116,6 +116,7 @@ func getFieldSizeExpr(field: FieldDescriptorProto) {
             case TYPE_DOUBLE | TYPE_FIXED64 | TYPE_SFIXED64 => "let _s = 8 * ${name}.size"
             case TYPE_FIXED32 | TYPE_SFIXED32 | TYPE_FLOAT => "let _s = 4 * ${name}.size"
             case TYPE_SINT32 | TYPE_SINT64 => "var _s = 0; for (_i in ${name}) { _s += sintSize(_i) }"
+            case TYPE_ENUM => "var _s = 0; for (_i in ${name}) { _s += varintSize(_i.value()) }"
             case _ => "var _s = 0; for (_i in ${name}) { _s += varintSize(_i) }"
         } + "; _x += ${tsize} + varintSize(_s) + _s"
     }
@@ -127,6 +128,7 @@ func getFieldSizeExpr(field: FieldDescriptorProto) {
         case TYPE_FIXED32 | TYPE_SFIXED32 | TYPE_FLOAT => "_x += (${tsize} + 4) * ${name}.size"
         case TYPE_BYTES | TYPE_STRING | TYPE_MESSAGE => "for (_i in ${name}) { _x += ${tsize} + binSize(_i) }"
         case TYPE_SINT32 | TYPE_SINT64 => "for (_i in ${name}) { _x += ${tsize} + sintSize(_i) }"
+        case TYPE_ENUM => "for (_i in ${name}) { _x += ${tsize} + varintSize(_i.value()) }"
         case _ => "for (_i in ${name}) { _x += ${tsize} + varintSize(_i) }"
     }
 }
@@ -172,6 +174,7 @@ func getFieldPackExpr(field: FieldDescriptorProto) {
             case TYPE_DOUBLE | TYPE_FIXED64 | TYPE_SFIXED64 => "out.packVarint(8 * ${name}.size); for (_i in ${name}) { out.packFixed(_i) }"
             case TYPE_FIXED32 | TYPE_SFIXED32 | TYPE_FLOAT => "out.packVarint(4 * ${name}.size); for (_i in ${name}) { out.packFixed(_i) }"
             case TYPE_SINT32 | TYPE_SINT64 => "var _s = 0; for (_i in ${name}) { _s += sintSize(_i) }; out.packVarint(_s); for (_i in ${name}) { out.packSInt(_i) }"
+            case TYPE_ENUM => "var _s = 0; for (_i in ${name}) { _s += varintSize(_i.value()) }; out.packVarint(_s); for (_i in ${name}) { out.packVarint(_i.value()) }"
             case _ => "var _s = 0; for (_i in ${name}) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in ${name}) { out.packVarint(_i) }"
         }
     }
@@ -184,6 +187,7 @@ func getFieldPackExpr(field: FieldDescriptorProto) {
         case TYPE_STRING | TYPE_BYTES => "for (_i in ${name}) { ${packTagOut(field.number, PREFIXED)}; out.packBin(_i) }"
         case TYPE_MESSAGE => "for (_i in ${name}) { ${packTagOut(field.number, PREFIXED)}; out.packVarint(_i.size); _i.pack(out) }" /* for performance */
         case TYPE_SINT32 | TYPE_SINT64 => "for (_i in ${name}) { ${packTagOut(field.number, VARINT)}; out.packSInt(_i) }"
+        case TYPE_ENUM => "for (_i in ${name}) { ${packTagOut(field.number, VARINT)}; out.packVarint(_i.value()) }"
         case _ => "for (_i in ${name}) { ${packTagOut(field.number, VARINT)}; out.packVarint(_i) }"
     }
 }
