@@ -362,6 +362,71 @@ public class Example <: MessageLite & TypedMessage<Example> {
     public static func fromBytes(src: BytesReader) { let m = Example(); m.unpack(src); m }
 }
 
+public class A <: MessageLite & TypedMessage<A> {
+    public let kind: RepeatedField<Kind>
+
+    public init(
+        kind!: Array<Kind> = []
+    ) {
+        this.kind = RepeatedField<Kind>(kind)
+        m_init()
+    }
+
+    private func m_init() {
+        m_init(kind)
+        m_innerInit()
+    }
+
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i.value()) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
+    protected func m_clear(): Unit {
+        kind.clear()
+    }
+
+    public func copyFrom(src: A): A {
+        kind.copyFrom(src.kind)
+        m_innerCopyFrom(src)
+        return this
+    }
+
+    public func clone(): A {
+        return A().copyFrom(this)
+    }
+
+    public func unpack(src: BytesReader): Unit {
+        while (!src.isEmpty()) {
+            let _x = src.parseTag()
+            match (_x[0]) {
+                case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, Kind.parse(_s.parseInt32())) } } else { s_add(kind, Kind.parse(src.parseInt32())) }
+                case _ => m_unknown(src, _x)
+            }
+        }
+        markDirty()
+    }
+
+    public func pack(out: BytesWriter): Unit {
+        if (!kind.isEmpty()) { out.append(10); var _s = 0; for (_i in kind) { _s += varintSize(_i.value()) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i.value()) } }
+        m_unknown(out)
+    }
+
+    public func toString(): String {
+        var _x = StructPrinter()
+        if (!kind.isEmpty()) { _x.append("kind", kind) }
+        return _x.done().toString()
+    }
+
+    public static func empty() { A() }
+    public static func fromBytes(src: BytesReader) { let _x = A(); _x.unpack(src); _x }
+}
+
 public enum PhoneType0 <: ToString {
     MOBILE0 | HOME1 | WORK2
 
@@ -391,6 +456,33 @@ public enum PhoneType0 <: ToString {
             case 1 => HOME1
             case 2 => WORK2
             case _ => throw InvalidEnumValueException("PhoneType0", value)
+        }
+    }
+}
+
+public enum Kind <: ToString {
+    KA
+
+    public func value(): Int32 {
+        match(this) {
+            case KA => 0
+        }
+    }
+
+    public func toString(): String {
+        match(this) {
+            case KA => "KA"
+        }
+    }
+
+    public func isEmpty() { match (this) { case KA => true case _ => false } }
+
+    public static func empty(): Kind { KA }
+
+    public static func parse(value: Int32): Kind {
+        match(value) {
+            case 0 => KA
+            case _ => throw InvalidEnumValueException("Kind", value)
         }
     }
 }

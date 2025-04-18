@@ -34,3 +34,10 @@ message Example {
     A = 0;
   }
 }
+
+message A {
+    repeated Kind kind = 1;
+}
+enum Kind {
+    KA = 0;
+}
