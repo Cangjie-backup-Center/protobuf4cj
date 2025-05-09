@@ -368,7 +368,7 @@ func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     let sepOut = LineSepOut(helper.outbuf, sep: " |", sn: 4)
 
     // enum items
-    append("\npublic enum ${typeName} <: ToString {\n")
+    append("\npublic enum ${typeName} {\n")
     for (v in values) { sepOut.append("${getEnumItemName(v.name)}") }
     append("\n\n")
 
@@ -378,9 +378,9 @@ func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     append("        }\n    }\n")
 
     // toString
-    append("\n    public func toString(): String {\n        match(this) {\n")
-    for (v in values) { append("            case ${getEnumItemName(v.name)} => \"${v.name}\"\n") }
-    append("        }\n    }\n")
+    // append("\n    public func toString(): String {\n        match(this) {\n")
+    // for (v in values) { append("            case ${getEnumItemName(v.name)} => \"${v.name}\"\n") }
+    // append("        }\n    }\n")
 
     // operator ==
     // append("\n    public operator func==(value: ${typeName}) {\n        match((this, value)) {\n")
@@ -442,9 +442,9 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
         // append("            case (None, None) => true\n            case _ => false\n        }\n    }\n\n")
 
         // gen toString()
-        append("    public func toString() {\n        match (this) {\n")
-        for (field in fields) { append("            case ${enumCase(field.name)}(v) => ${if (field.type_ == TYPE_STRING) { "\"\\\"\${v}\\\"\"" } else { "v.toString()" }}\n") }
-        append("            case None => \"\"\n        }\n    }\n\n")
+        // append("    public func toString() {\n        match (this) {\n")
+        // for (field in fields) { append("            case ${enumCase(field.name)}(v) => ${if (field.type_ == TYPE_STRING) { "\"\\\"\${v}\\\"\"" } else { "v.toString()" }}\n") }
+        // append("            case None => \"\"\n        }\n    }\n\n")
 
         // gen hashCode()
         // append("    public func hashCode(): Int64 {\n        match (this) {\n")
@@ -558,7 +558,7 @@ func initValue(field: FieldDescriptorProto) {
 /* pack tag out */
 func packTagOut(number: Int32, typ: WireNum) {
     if (number <= 15) {
-        return "out.append(${UInt8(number) << 3 | typ})"
+        return "outappend(${UInt8(number) << 3 | typ})"
     }
 
     return "out.packTag(${number}, ${WireType.parse(typ)})"
@@ -638,7 +638,6 @@ public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
     public func clone(): ${typeName} { return ${typeName}().copyFrom(this) }
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
-    public func toString(): String { "{}" }
 
     public static func empty() { ${typeName}() }
     public static func fromBytes(src: BytesReader) { let m = ${typeName}(); m.unpack(src); m }

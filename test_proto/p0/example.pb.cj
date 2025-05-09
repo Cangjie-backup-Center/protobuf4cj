@@ -98,24 +98,14 @@ public class Person <: MessageLite & TypedMessage<Person> {
     }
 
     public func pack(out: BytesWriter): Unit {
-        if (!p_name.isEmpty()) { out.append(10); out.packBin(p_name) }
-        if (p_id != 0) { out.append(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { out.append(26); out.packBin(p_email) }
-        if (!phones.isEmpty()) { for (_i in phones) { out.append(34); out.packVarint(_i.size); _i.pack(out) } }
-        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { out.append(42); out.packVarint(_i.size); _i.pack(out) } }
-        if (!associates.isEmpty()) { for ((_k, _v) in associates) { out.append(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { out.append(10); out.packBin(_k) }; if (!_v.isEmpty()) { out.append(18); out.packBin(_v) } } }
+        let outappend=out.append
+        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
+        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
+        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
         m_unknown(out)
-    }
-
-    public func toString(): String {
-        var _x = StructPrinter()
-        if (!p_name.isEmpty()) { _x.append("name", p_name) }
-        if (p_id != 0) { _x.append("id", p_id) }
-        if (!p_email.isEmpty()) { _x.append("email", p_email) }
-        if (!phones.isEmpty()) { _x.append("phones", phones) }
-        if (!socialAccounts.isEmpty()) { _x.append("socialAccounts", socialAccounts) }
-        if (!associates.isEmpty()) { _x.append("associates", associates) }
-        return _x.done().toString()
     }
 
     public static func empty() { Person() }
@@ -183,16 +173,10 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
     }
 
     public func pack(out: BytesWriter): Unit {
-        if (!p_phoneType.isEmpty()) { out.append(8); out.packVarint(p_phoneType.value()) }
-        if (!p_phoneNumber.isEmpty()) { out.append(18); out.packBin(p_phoneNumber) }
+        let outappend=out.append
+        if (!p_phoneType.isEmpty()) { outappend(8); out.packVarint(p_phoneType.value()) }
+        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
-    }
-
-    public func toString(): String {
-        var _x = StructPrinter()
-        if (!p_phoneType.isEmpty()) { _x.append("phoneType", p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x.append("phoneNumber", p_phoneNumber) }
-        return _x.done().toString()
     }
 
     public static func empty() { Phone() }
@@ -263,18 +247,13 @@ public class SocialAccount <: MessageLite & TypedMessage<SocialAccount> {
     }
 
     public func pack(out: BytesWriter): Unit {
+        let outappend=out.append
         match (p_account) {
-            case QQ(_v) => out.append(10); out.packBin(_v)
-            case WECHAT(_v) => out.append(18); out.packBin(_v)
+            case QQ(_v) => outappend(10); out.packBin(_v)
+            case WECHAT(_v) => outappend(18); out.packBin(_v)
             case _ => ()
         }
         m_unknown(out)
-    }
-
-    public func toString(): String {
-        var _x = StructPrinter()
-        if (!p_account.isEmpty()) { _x.append(p_account.which(), p_account) }
-        return _x.done().toString()
     }
 
     public static func empty() { SocialAccount() }
@@ -303,14 +282,6 @@ public enum SocialAccount_Oneof_Account <: OneofGroup {
         }
     }
 
-    public func toString() {
-        match (this) {
-            case QQ(v) => "\"${v}\""
-            case WECHAT(v) => "\"${v}\""
-            case None => ""
-        }
-    }
-
     public func which() {
         match (this) {
             case QQ(_) => "qq"
@@ -320,18 +291,12 @@ public enum SocialAccount_Oneof_Account <: OneofGroup {
     }
 }
 
-public enum Example_Kind <: ToString {
+public enum Example_Kind {
     A
 
     public func value(): Int32 {
         match(this) {
             case A => 0
-        }
-    }
-
-    public func toString(): String {
-        match(this) {
-            case A => "A"
         }
     }
 
@@ -356,7 +321,6 @@ public class Example <: MessageLite & TypedMessage<Example> {
     public func clone(): Example { return Example().copyFrom(this) }
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
-    public func toString(): String { "{}" }
 
     public static func empty() { Example() }
     public static func fromBytes(src: BytesReader) { let m = Example(); m.unpack(src); m }
@@ -413,21 +377,16 @@ public class A <: MessageLite & TypedMessage<A> {
     }
 
     public func pack(out: BytesWriter): Unit {
-        if (!kind.isEmpty()) { out.append(10); var _s = 0; for (_i in kind) { _s += varintSize(_i.value()) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i.value()) } }
+        let outappend=out.append
+        if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i.value()) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i.value()) } }
         m_unknown(out)
-    }
-
-    public func toString(): String {
-        var _x = StructPrinter()
-        if (!kind.isEmpty()) { _x.append("kind", kind) }
-        return _x.done().toString()
     }
 
     public static func empty() { A() }
     public static func fromBytes(src: BytesReader) { let _x = A(); _x.unpack(src); _x }
 }
 
-public enum PhoneType0 <: ToString {
+public enum PhoneType0 {
     MOBILE0 | HOME1 | WORK2
 
     public func value(): Int32 {
@@ -435,14 +394,6 @@ public enum PhoneType0 <: ToString {
             case MOBILE0 => 0
             case HOME1 => 1
             case WORK2 => 2
-        }
-    }
-
-    public func toString(): String {
-        match(this) {
-            case MOBILE0 => "MOBILE0"
-            case HOME1 => "HOME1"
-            case WORK2 => "WORK2"
         }
     }
 
@@ -460,18 +411,12 @@ public enum PhoneType0 <: ToString {
     }
 }
 
-public enum Kind <: ToString {
+public enum Kind {
     KA
 
     public func value(): Int32 {
         match(this) {
             case KA => 0
-        }
-    }
-
-    public func toString(): String {
-        match(this) {
-            case KA => "KA"
         }
     }
 

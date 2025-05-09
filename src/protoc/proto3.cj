@@ -639,6 +639,7 @@ func genCodeMessageFieldPack(fields: RepeatedMessage<FieldDescriptorProto>, help
     append("\n")
     append("    public func pack(out: BytesWriter): Unit {\n")
 
+    append("        let outappend=out.append\n")
     for (field in fields where !field.hasOneofIndex) {
         append("        if (${getFieldNoEmptyExpr(field)}) { ${getFieldPackExpr(field)} }\n")
     }
@@ -754,7 +755,7 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     genCodeMessageFieldPack(fields, helper)
 
     // func toString
-    genCodeMessageFieldToString(fields, helper)
+    // genCodeMessageFieldToString(fields, helper)
 
     // impl interface
     append(getImplIterfaceApi(typeName))

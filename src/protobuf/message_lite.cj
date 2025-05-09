@@ -193,6 +193,8 @@ public abstract class MessageLite <: ToString {
     protected func m_assign(old: OneofGroup, new: OneofGroup) { old.mutableData()?.m_parents.remove(this); new.mutableData()?.m_parents.insert(this) }
     protected func m_assign(old: OneofGroup, new: MessageLite) { old.mutableData()?.m_parents.remove(this); new.m_parents.insert(this) }
     protected func m_assign(old: OneofGroup) { old.mutableData()?.m_parents.remove(this) }
+
+    public open func toString(): String {""}
 }
 
 /* proto2 optional message */

@@ -64,16 +64,10 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
     }
 
     public func pack(out: BytesWriter): Unit {
-        if (!p_name.isEmpty()) { out.append(10); out.packBin(p_name) }
-        if (p_frequency != 0) { out.append(16); out.packVarint(p_frequency) }
+        let outappend=out.append
+        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
+        if (p_frequency != 0) { outappend(16); out.packVarint(p_frequency) }
         m_unknown(out)
-    }
-
-    public func toString(): String {
-        var _x = StructPrinter()
-        if (!p_name.isEmpty()) { _x.append("name", p_name) }
-        if (p_frequency != 0) { _x.append("frequency", p_frequency) }
-        return _x.done().toString()
     }
 
     public static func empty() { CPU() }

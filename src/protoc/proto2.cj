@@ -478,6 +478,7 @@ func genCodeMessageFieldPack2(fields: RepeatedMessage<FieldDescriptorProto>, hel
     append("\n")
     append("    public func pack(out: BytesWriter): Unit {\n")
     append("        check()\n")
+    append("        let outappend=out.append\n")
 
     for (field in fields where !field.hasOneofIndex) {
         if (field.label == LABEL_REPEATED) {
@@ -601,7 +602,7 @@ func genCodeMessageField2(typeName: String, fields: RepeatedMessage<FieldDescrip
     genCodeMessageFieldPack2(fields, helper)
 
     // func toString
-    genCodeMessageFieldToString2(fields, helper)
+    // genCodeMessageFieldToString2(fields, helper)
 
     // impl interface
     append(getImplIterfaceApi(typeName))

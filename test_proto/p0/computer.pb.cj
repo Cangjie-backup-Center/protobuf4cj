@@ -67,16 +67,10 @@ public class Computer <: MessageLite & TypedMessage<Computer> {
     }
 
     public func pack(out: BytesWriter): Unit {
-        if (!p_name.isEmpty()) { out.append(10); out.packBin(p_name) }
-        if (let Some(_v) <- p_cpu.nonEmptyData()) { out.append(18); out.packVarint(_v.size); _v.pack(out) }
+        let outappend=out.append
+        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
+        if (let Some(_v) <- p_cpu.nonEmptyData()) { outappend(18); out.packVarint(_v.size); _v.pack(out) }
         m_unknown(out)
-    }
-
-    public func toString(): String {
-        var _x = StructPrinter()
-        if (!p_name.isEmpty()) { _x.append("name", p_name) }
-        if (let Some(_v) <- p_cpu.nonEmptyData()) { _x.append("cpu", _v) }
-        return _x.done().toString()
     }
 
     public static func empty() { Computer() }
@@ -144,36 +138,23 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
     }
 
     public func pack(out: BytesWriter): Unit {
-        if (!p_name.isEmpty()) { out.append(10); out.packBin(p_name) }
-        if (p_frequency != 0) { out.append(16); out.packVarint(p_frequency) }
+        let outappend=out.append
+        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
+        if (p_frequency != 0) { outappend(16); out.packVarint(p_frequency) }
         m_unknown(out)
-    }
-
-    public func toString(): String {
-        var _x = StructPrinter()
-        if (!p_name.isEmpty()) { _x.append("name", p_name) }
-        if (p_frequency != 0) { _x.append("frequency", p_frequency) }
-        return _x.done().toString()
     }
 
     public static func empty() { CPU() }
     public static func fromBytes(src: BytesReader) { let _x = CPU(); _x.unpack(src); _x }
 }
 
-public enum PhoneType <: ToString {
+public enum PhoneType {
     MOBILE | FIXED
 
     public func value(): Int32 {
         match(this) {
             case MOBILE => 0
             case FIXED => 1
-        }
-    }
-
-    public func toString(): String {
-        match(this) {
-            case MOBILE => "MOBILE"
-            case FIXED => "FIXED"
         }
     }
 

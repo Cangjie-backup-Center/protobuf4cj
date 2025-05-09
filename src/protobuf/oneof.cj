@@ -16,4 +16,6 @@ public interface OneofGroup <: ToString {
 
     /* return true if no field is set */
     func isEmpty(): Bool
+
+    open func toString(): String {""}
 }

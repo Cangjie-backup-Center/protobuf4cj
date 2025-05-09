@@ -73,18 +73,11 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
     }
 
     public func pack(out: BytesWriter): Unit {
-        if (!p_name.isEmpty()) { out.append(10); out.packBin(p_name) }
-        if (p_id != 0) { out.append(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { out.append(26); out.packBin(p_email) }
+        let outappend=out.append
+        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
+        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
+        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
         m_unknown(out)
-    }
-
-    public func toString(): String {
-        var _x = StructPrinter()
-        if (!p_name.isEmpty()) { _x.append("name", p_name) }
-        if (p_id != 0) { _x.append("id", p_id) }
-        if (!p_email.isEmpty()) { _x.append("email", p_email) }
-        return _x.done().toString()
     }
 
     public static func empty() { Person1() }
