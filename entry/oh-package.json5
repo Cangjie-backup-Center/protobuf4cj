@@ -1,0 +1,15 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "library": "file:../library",
+//    "libark_interop_api.so": "file:../library/src/main/cangjie/ark_interop_api",
+//    "libark_interop_loader.so": "file:../library/src/main/cangjie/loader",
+  },
+  "devDependencies": {},
+  "dynamicDependencies": {}
+}
