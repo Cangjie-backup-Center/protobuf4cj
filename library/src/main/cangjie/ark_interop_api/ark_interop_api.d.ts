@@ -1,8 +1,8 @@
 export declare class HelloRequest {
     name: string
-    pack(): Array<number>
+    pack(): ArrayBuffer
 }
 
 export declare interface CustomLib {
-    HelloRequest: {new (bytes: Array<number>): HelloRequest}
+    HelloRequest: {new (bytes: ArrayBuffer): HelloRequest}
 }

@@ -37,11 +37,11 @@ struct Index {
 }
 
 let obj: HelloRequest = (() => {
-  let h = new cjLib.HelloRequest([])
+  let h = new cjLib.HelloRequest(new ArrayBuffer(0))
   h.name = '测试'
   return h
 })()
-let bytes = obj.pack()
+let bytes = new Uint8Array(new Uint8Array(obj.pack()))
 
 function pack(n: number) {
   let t0 = systemDateTime.getTime(true)
@@ -55,7 +55,10 @@ function pack(n: number) {
 function unpack(n: number) {
   let t0 = systemDateTime.getTime(true)
   for (let i = 0; i < n; i++) {
-    let obj = new cjLib.HelloRequest(bytes)
+    let obj1 = new cjLib.HelloRequest(bytes as ArrayBuffer)
+    // if (obj1.name!=obj.name) {
+    //   throw new Error(`${i} ${obj1.name}`)
+    // }
   }
   let time = systemDateTime.getTime(true) - t0
   hilog.error(0, 'bench', `unpack ${n}, ${time} ns, ${time / n} ns/op`)

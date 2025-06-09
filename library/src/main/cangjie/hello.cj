@@ -12,8 +12,8 @@ public class HelloRequest {
     @Interop[ArkTS, Invisible]
     private let instance: HelloRequest__
 
-    public init(bytes: JSArrayEx<UInt8>) {
-        instance = HelloRequest__.fromBytes(bytes.toArray())
+    public init(bytes: Array<Byte>) {
+        instance = HelloRequest__.fromBytes(bytes)
     }
 
     public mut prop name: String {
@@ -25,7 +25,7 @@ public class HelloRequest {
         }
     }
 
-    public func pack(): JSArrayEx<UInt8> {
-        JSArrayEx(instance.pack())
+    public func pack(): Array<Byte> {
+        instance.pack()
     }
 }
