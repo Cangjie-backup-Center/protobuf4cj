@@ -38,6 +38,7 @@ public func cj_generator(input: Array<UInt8>): Array<UInt8> {
     let filePackage = HashMap<String, String>()
     // Processing files that require code generation
     for (desc in req.protoFile) {
+        eprintln("b64 protoFile: ${toBase64String(desc.pack())}")
         if(!desc.hasPackage){
             desc.package_ = "default"
         }
@@ -270,6 +271,7 @@ func fileProcess(desc: FileDescriptorProto, deps: HashSet<String>, file: CodeGen
 
     // all message
     for (msg in desc.messageType) {
+        eprintln("b64 protoFile.messageType: ${toBase64String(msg.pack())}")
         genCodeMessage(msg, helper)
     }
 

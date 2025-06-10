@@ -4,6 +4,7 @@
 package protoc
 
 import std.env.*
+internal import stdx.encoding.base64.*
 
 @When[os == "Windows"]
 foreign func _setmode(fd: IntNative, mode: IntNative): IntNative
@@ -24,6 +25,7 @@ main() {
         input.add(all: buffer[..len])
         len = stdIn.read(buffer)
     }
+    eprintln("b64 full: ${toBase64String(input.toArray())}")
     let output = cj_generator(unsafe { input.getRawArray()[..input.size] })
 
     let stdOut = getStdOut()
