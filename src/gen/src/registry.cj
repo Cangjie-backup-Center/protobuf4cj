@@ -6,11 +6,11 @@ public interface Registry <: Iterable<Desc> {
             "registry"
         }
     }
-    func get(typeName: String): ?Desc // DescMessage | DescEnum | DescExtension | DescService | undefined
+    func get(typeName: String): ?Desc // DescMessage | DescEnum | DescExtension | DescService | None
     func getMessage(typeName: String): ?DescMessage
     func getEnum(typeName: String): ?DescEnum
     // func getExtension(typeName) :?DescExtension
-    // func getExtensionFor(extendee: DescMessage,no: number): ?DescExtension 
+    // func getExtensionFor(extendee: DescMessage,no: Int): ?DescExtension 
     // func getService(typeName) :?DescService
 }
 
@@ -20,6 +20,11 @@ public interface FileRegistry <: Registry {
 }
 
 class BaseRegistry <: FileRegistry {
+    public prop kind: String {
+        get() {
+            "registry"
+        }
+    }
     let types: HashMap<String, Desc> = HashMap() // DescMessage | DescEnum | DescExtension | DescService
     let extendees: HashMap<String, HashMap<Int, DescExtension>> = HashMap()
     let files_ = HashMap<String, DescFile>()
@@ -75,20 +80,20 @@ class BaseRegistry <: FileRegistry {
         let t = types.get(typeName) ?? return None
         return t as DescEnum
     }
-    // public func getExtension(typeName) :?DescExtension{
-    //   let t = types.get(typeName)?? return None
-    //   return if(t.kind == "extension"){t}else{None}
-    // }
-    // public func getExtensionFor(
-    //   extendee: DescMessage,
-    //   no: number,
-    // ): ?DescExtension {
-    //   return extendees.get(extendee.typeName)?.get(no)
-    // }
-    // public func getService(typeName) ?DescService{
-    //   let t = types.get(typeName)?? return None
-    //   return if(t.kind == "service"){t}else{None}
-    // }
+    public func getExtension(typeName: String): ?DescExtension {
+        let t = types.get(typeName) ?? return None
+        return t as DescExtension
+    }
+    public func getExtensionFor(
+        extendee: DescMessage,
+        no: Int
+    ): ?DescExtension {
+        return extendees.get(extendee.typeName)?.get(no) ?? None
+    }
+    public func getService(typeName: String): ?DescService {
+        let t = types.get(typeName) ?? return None
+        return t as DescService
+    }
 }
 
 class CreateFileRegistryBuilder {
@@ -156,130 +161,482 @@ public func createFileRegistry(
 }
 
 func createBaseRegistry(): BaseRegistry {
-    /* 
-    let types = new Map<
-    string,
-    DescMessage | DescEnum | DescExtension | DescService
-    >()
-    let extendees = new Map<string, Map<number, DescExtension>>()
-    let files = new Map<string, DescFile>()
-    return {
-    kind: "registry",
-    types,
-    extendees,
-    [Symbol.iterator]() {
-      return types.values()
-    },
-    get files() {
-      return files.values()
-    },
-    addFile(file, skipTypes, withDeps) {
-      files.add(file.proto.name, file)
-      if (!skipTypes) {
-        for (let type of nestedTypes(file)) {
-          this.add(type)
-        }
-      }
-      if (withDeps) {
-        for (let f of file.dependencies) {
-          this.addFile(f, skipTypes, withDeps)
-        }
-      }
-    },
-    add(desc) {
-      if (desc.kind == "extension") {
-        let numberToExt = extendees.get(desc.extendee.typeName)
-        if (!numberToExt) {
-          extendees.add(
-            desc.extendee.typeName,
-            // biome-ignore lint/suspicious/noAssignInExpressions: no
-            (numberToExt = new Map<number, DescExtension>()),
-          )
-        }
-        numberToExt.add(desc.number, desc)
-      }
-      types.add(desc.typeName, desc)
-    },
-    get(typeName) {
-      return types.get(typeName)
-    },
-    getFile(fileName) {
-      return files.get(fileName)
-    },
-    getMessage(typeName) {
-      let t = types.get(typeName)
-      return t?.kind == "message" ? t : undefined
-    },
-    getEnum(typeName) {
-      let t = types.get(typeName)
-      return t?.kind == "enum" ? t : undefined
-    },
-    getExtension(typeName) {
-      let t = types.get(typeName)
-      return t?.kind == "extension" ? t : undefined
-    },
-    getExtensionFor(
-      extendee: DescMessage,
-      no: number,
-    ): DescExtension | undefined {
-      return extendees.get(extendee.typeName)?.get(no)
-    },
-    getService(typeName) {
-      let t = types.get(typeName)
-      return t?.kind == "service" ? t : undefined
-    },
-    } */
-    throw Exception('TODO')
+    BaseRegistry()
 }
 
 /**
  * Create a descriptor for a file, add it to the registry.
  */
-func addFile(proto: FileDescriptorProto, reg: BaseRegistry): Unit { /* 
-  let file: DescFile = {
-    kind: "file",
+func addFile(proto: FileDescriptorProto, reg: BaseRegistry): Unit {
+    let file = DescFile()
+    file.proto = proto
+    if (proto.hasOptions) {
+        file.deprecated = proto.options.deprecated
+    }
+    // file.edition = getFileEdition(proto)
+    file.name = proto.name.trimEnd(".proto")
+    file.dependencies = findFileDependencies(proto, reg)
+
+    let mapEntriesStore = HashMap<String, DescMessage>()
+    let mapEntries = FileMapEntries(mapEntriesStore)
+
+    for (enumProto in proto.enumType) {
+        addEnum(enumProto, file, None, reg)
+    }
+    for (messageProto in proto.messageType) {
+        addMessage(messageProto, file, None, reg, mapEntries)
+    }
+    for (serviceProto in proto.service) {
+        addService(serviceProto, file, reg)
+    }
+    addExtensions(file, reg)
+    for (mapEntry in mapEntriesStore.values()) {
+        // to create a map field, we need access to the map entry's fields
+        addFields(mapEntry, reg, mapEntries)
+    }
+    for (message in file.messages) {
+        addFields(message, reg, mapEntries)
+        addExtensions(message, reg)
+    }
+    reg.addFile(file, true, None)
+}
+
+/**
+ * Resolve dependencies of FileDescriptorProto to DescFile.
+ */
+func findFileDependencies(
+    proto: FileDescriptorProto,
+    reg: FileRegistry
+): Array<DescFile> {
+    return proto.dependency |>
+        map {
+        wantName =>
+        let dep = reg.getFile(wantName) ?? throw Exception('Cannot find ${wantName}, imported by ${proto.name}')
+        return dep
+    } |> collectArray
+}
+
+/**
+ * Stores map entries - messages for map fields synthesized by the compiler.
+ * We need to track them while we create a DescFile from a FileDescriptorProto.
+ */
+class FileMapEntries {
+    FileMapEntries(let mapEntriesStore: HashMap<String, DescMessage>) {}
+    func add(desc: DescMessage): Unit {
+        // assert(desc.proto.options?.mapEntry === true)
+        mapEntriesStore.add(desc.typeName, desc)
+    }
+    func get(typeName: String): ?DescMessage {
+        return mapEntriesStore.get(typeName)
+    }
+}
+
+/**
+ * Create descriptors for extensions, and add them to the message / file,
+ * and to our cart.
+ * Recurses into nested types.
+ */
+func addExtensions(desc: Desc, reg: BaseRegistry): Unit {
+    match (desc) {
+        case desc: DescFile => for (proto in desc.proto.extension) {
+            let ext = newField(proto, desc, reg)
+            desc.extensions.add(ext)
+            reg.add(ext)
+        }
+        case desc: DescMessage =>
+            for (proto in desc.proto.extension) {
+                let ext = newField(proto, desc, reg)
+                desc.nestedExtensions.add(ext)
+                reg.add(ext)
+            }
+            for (message in desc.nestedMessages) {
+                addExtensions(message, reg)
+            }
+        case _ => ()
+    }
+}
+/**
+ * Create descriptors for fields and oneof groups, and add them to the message.
+ * Recurses into nested types.
+ */
+func addFields(
+    message: DescMessage,
+    reg: Registry,
+    mapEntries: FileMapEntries
+): Unit {
+    let allOneofs: Array<DescOneof> = message.proto.oneofDecl |> map {
+        proto => newOneof(proto, message)
+    } |> collectArray
+    let oneofsSeen = HashSet<DescOneof>()
+    for (proto in message.proto.field) {
+        let oneof = findOneof(proto, allOneofs)
+        let field = newField(proto, message, reg, oneof, mapEntries)
+        message.fields.add(field)
+        message.field[field.localName] = field
+        if (let Some(oneof) <- oneof) {
+            oneof.fields.add(field)
+            if (!oneofsSeen.contains(oneof)) {
+                oneofsSeen.add(oneof)
+                message.members.add(oneof)
+            }
+        } else {
+            message.members.add(field)
+        }
+    }
+    allOneofs |> filter {o => oneofsSeen.contains(o)} |> forEach {oneof => message.oneofs.add(oneof)}
+    for (child in message.nestedMessages) {
+        addFields(child, reg, mapEntries)
+    }
+}
+
+/**
+ * Create a descriptor for an enumeration, and add it our cart and to the
+ * parent type, if any.
+ */
+func addEnum(
+    proto: EnumDescriptorProto,
+    file: DescFile,
+    parent: ?DescMessage,
+    reg: BaseRegistry
+): Unit { /* 
+  let sharedPrefix = findEnumSharedPrefix(proto.name, proto.value)
+  let desc: { -readonly [P in keyof DescEnum]: DescEnum[P] } = {
+    kind: "enum",
     proto,
     deprecated: proto.options?.deprecated ?? false,
-    edition: getFileEdition(proto),
-    name: proto.name.replace(/\.proto$/, ""),
-    dependencies: findFileDependencies(proto, reg),
-    enums: [],
-    messages: [],
-    extensions: [],
-    services: [],
-    toString(): string {
-      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions -- we asserted above
-      return `file ${proto.name}`
+    file,
+    parent,
+    open: true,
+    name: proto.name,
+    typeName: makeTypeName(proto, parent, file),
+    value: {},
+    values: [],
+    sharedPrefix,
+    toString(): String {
+      return 'enum ${this.typeName}'
     },
   }
-  let mapEntriesStore = new Map<string, DescMessage>()
-  let mapEntries: FileMapEntries = {
-    get(typeName) {
-      return mapEntriesStore.get(typeName)
+  desc.open = isEnumOpen(desc)
+  reg.add(desc)
+  for (p in proto.value) {
+    let name = p.name
+    desc.values.add(
+      // biome-ignore lint/suspicious/noAssignInExpressions: no
+      (desc.value[p.Int] = {
+        kind: "enum_value" as let,
+        proto: p,
+        deprecated: p.options?.deprecated ?? false,
+        parent: desc,
+        name,
+        localName: safeObjectProperty(
+          sharedPrefix == None
+            ? name
+            : name.substring(sharedPrefix.length),
+        ),
+        Int: p.Int,
+        toString() {
+          return 'enum value ${desc.typeName}.${name}'
+        },
+      }),
+    )
+  }
+  (parent?.nestedEnums ?? file.enums).add(desc) */
+    throw Exception()
+}
+
+/**
+ * Create a descriptor for a message, including nested types, and add it to our
+ * cart. Note that this does not create descriptors fields.
+ */
+func addMessage(
+    proto: DescriptorProto,
+    file: DescFile,
+    parent: ?DescMessage,
+    reg: BaseRegistry,
+    mapEntries: FileMapEntries
+): Unit {
+    let desc = DescMessage()
+    desc.proto = proto
+    if (proto.hasOptions) {
+        file.deprecated = proto.options.deprecated
+    }
+    desc.file = file
+    desc.parent = parent
+    desc.name = proto.name
+    desc.typeName_ = makeTypeName(proto, parent, file)
+
+    if (proto.hasOptions && proto.options.mapEntry) {
+        mapEntries.add(desc)
+    } else {
+        (parent?.nestedMessages ?? file.messages).add(desc)
+        reg.add(desc)
+    }
+    for (enumProto in proto.enumType) {
+        addEnum(enumProto, file, desc, reg)
+    }
+    for (messageProto in proto.nestedType) {
+        addMessage(messageProto, file, desc, reg, mapEntries)
+    }
+}
+
+/**
+ * Create a descriptor for a service, including methods, and add it to our
+ * cart.
+ */
+func addService(
+    proto: ServiceDescriptorProto,
+    file: DescFile,
+    reg: BaseRegistry
+): Unit {
+    /* let desc: DescService = {
+    kind: "service",
+    proto,
+    deprecated: proto.options?.deprecated ?? false,
+    file,
+    name: proto.name,
+    typeName: makeTypeName(proto, None, file),
+    methods: [],
+    method: {},
+    toString(): String {
+      return 'service ${this.typeName}'
     },
-    add(desc) {
-      assert(desc.proto.options?.mapEntry === true)
-      mapEntriesStore.set(desc.typeName, desc)
-    },
+    }
+    file.services.add(desc)
+    reg.add(desc)
+    for (methodProto in proto.method) {
+    let method = newMethod(methodProto, desc, reg)
+    desc.methods.add(method)
+    desc.method[method.localName] = method
+    } */
+    throw Exception()
+}
+
+/**
+ * Create a descriptor for a oneof group.
+ */
+func newOneof(proto: OneofDescriptorProto, parent: DescMessage): DescOneof {
+    let d = DescOneof()
+    d.proto = proto
+    d.parent = parent
+    d.localName = safeObjectProperty(protoCamelCase(proto.name))
+    d
+}
+
+/**
+ * Create a descriptor for a field.
+ */
+func newField(
+    proto: FieldDescriptorProto,
+    parent: DescMessage,
+    reg: Registry,
+    oneof: ?DescOneof,
+    mapEntries: FileMapEntries
+): DescField {
+    throw Exception()
+}
+
+/**
+ * Create a descriptor for an extension field.
+ */
+func newField(
+    proto: FieldDescriptorProto,
+    parent: Desc /* DescFile | DescMessage */ ,
+    reg: Registry
+): DescExtension {
+    throw Exception()
+}
+
+func newField(
+    proto: FieldDescriptorProto,
+    parentOrFile: Desc, /* DescMessage | DescFile */
+    reg: Registry,
+    oneof: ?DescOneof,
+    mapEntries: ?FileMapEntries
+): Desc /* DescField | DescExtension */ { /* 
+  let isExtension = mapEntries === None
+  type AllKeys =
+    | keyof DescField
+    | keyof DescExtension
+    | keyof (DescField & { fieldKind: "message" })
+    | keyof (DescField & { fieldKind: "map" })
+    | keyof (DescField & { fieldKind: "list" })
+    | keyof (DescField & { fieldKind: "scalar" })
+  let field: Partial<Record<AllKeys, unknown>> = {
+    kind: "field",
+    proto,
+    deprecated: proto.options?.deprecated ?? false,
+    name: proto.name,
+    Int: proto.Int,
+    scalar: None,
+    message: None,
+    enum: None,
+    presence: getFieldPresence(proto, oneof, isExtension, parentOrFile),
+    listKind: None,
+    mapKind: None,
+    mapKey: None,
+    delimitedEncoding: None,
+    packed: None,
+    longAsString: false,
+    getDefaultValue: None,
   }
-  for (let enumProto of proto.enumType) {
-    addEnum(enumProto, file, undefined, reg)
+  if (isExtension) {
+    // extension field
+    let file = parentOrFile.kind == "file" ? parentOrFile : parentOrFile.file
+    let parent = parentOrFile.kind == "file" ? None : parentOrFile
+    let typeName = makeTypeName(proto, parent, file)
+    field.kind = "extension"
+    field.file = file
+    field.parent = parent
+    field.oneof = None
+    field.typeName = typeName
+    field.jsonName = '[${typeName}]'; // option json_name is not allowed on extension fields
+    field.toString = () => 'extension ${typeName}'
+    let extendee = reg.getMessage(trimLeadingDot(proto.extendee))
+    assert(
+      extendee,
+      'invalid FieldDescriptorProto: extendee ${proto.extendee} not found',
+    )
+    field.extendee = extendee
+  } else {
+    // regular field
+    let parent = parentOrFile
+    assert(parent.kind == "message")
+    field.parent = parent
+    field.oneof = oneof
+    field.localName = oneof
+      ? protoCamelCase(proto.name)
+      : safeObjectProperty(protoCamelCase(proto.name))
+    field.jsonName = proto.jsonName
+    field.toString = () => 'field ${parent.typeName}.${proto.name}'
   }
-  for (let messageProto of proto.messageType) {
-    addMessage(messageProto, file, undefined, reg, mapEntries)
+  let label: FieldDescriptorProto_Label = proto.label
+  let type: FieldDescriptorProto_Type = proto.type
+  let jstype: ?FieldOptions_JSType = proto.options?.jstype
+  if (label === LABEL_REPEATED) {
+    // list or map field
+    let mapEntry =
+      type == TYPE_MESSAGE
+        ? mapEntries?.get(trimLeadingDot(proto.typeName))
+        : None
+    if (mapEntry) {
+      // map field
+      field.fieldKind = "map"
+      let { key, value } = findMapEntryFields(mapEntry)
+      field.mapKey = key.scalar
+      field.mapKind = value.fieldKind
+      field.message = value.message
+      field.delimitedEncoding = false; // map fields are always LENGTH_PREFIXED
+      field.enum = value.enum
+      field.scalar = value.scalar
+      return field as DescField
+    }
+    // list field
+    field.fieldKind = "list"
+    match (type) {
+      case TYPE_MESSAGE =>
+      case TYPE_GROUP =>
+        field.listKind = "message"
+        field.message = reg.getMessage(trimLeadingDot(proto.typeName))
+        assert(field.message)
+        field.delimitedEncoding = isDelimitedEncoding(proto, parentOrFile)
+        break
+      case TYPE_ENUM =>
+        field.listKind = "enum"
+        field.enum = reg.getEnum(trimLeadingDot(proto.typeName))
+        assert(field.enum)
+        break
+      case _=>
+        field.listKind = "scalar"
+        field.scalar = type
+        field.longAsString = jstype == JS_STRING
+        break
+    }
+    field.packed = isPackedField(proto, parentOrFile)
+    return field as DescField | DescExtension
   }
-  for (let serviceProto of proto.service) {
-    addService(serviceProto, file, reg)
+  // singular
+  match (type) {
+    case TYPE_MESSAGE =>
+    case TYPE_GROUP =>
+      field.fieldKind = "message"
+      field.message = reg.getMessage(trimLeadingDot(proto.typeName))
+      assert(
+        field.message,
+        'invalid FieldDescriptorProto: type_name ${proto.typeName} not found',
+      )
+      field.delimitedEncoding = isDelimitedEncoding(proto, parentOrFile)
+      field.getDefaultValue = () => None
+      break
+    case TYPE_ENUM => {
+      let enumeration = reg.getEnum(trimLeadingDot(proto.typeName))
+      assert(
+        enumeration !== None,
+        'invalid FieldDescriptorProto: type_name ${proto.typeName} not found',
+      )
+      field.fieldKind = "enum"
+      field.enum = reg.getEnum(trimLeadingDot(proto.typeName))
+      field.getDefaultValue = () => {
+        return unsafeIsSetExplicit(proto, "defaultValue")
+          ? parseTextFormatEnumValue(enumeration, proto.defaultValue)
+          : None
+      }
+      break
+    }
+    case _=> {
+      field.fieldKind = "scalar"
+      field.scalar = type
+      field.longAsString = jstype == JS_STRING
+      field.getDefaultValue = () => {
+        return unsafeIsSetExplicit(proto, "defaultValue")
+          ? parseTextFormatScalarValue(
+              type as Int as ScalarType,
+              proto.defaultValue,
+            )
+          : None
+      }
+      break
+    }
   }
-  addExtensions(file, reg)
-  for (let mapEntry of mapEntriesStore.values()) {
-    // to create a map field, we need access to the map entry's fields
-    addFields(mapEntry, reg, mapEntries)
+  return field as DescField | DescExtension */
+    throw Exception()
+}
+
+func findOneof(
+    proto: FieldDescriptorProto,
+    allOneofs: Array<DescOneof>
+): ?DescOneof { /* 
+  if (!unsafeIsSetExplicit(proto, "oneofIndex")) {
+    return None
   }
-  for (let message of file.messages) {
-    addFields(message, reg, mapEntries)
-    addExtensions(message, reg)
+  if (proto.proto3Optional) {
+    return None
   }
-  reg.addFile(file, true) */
-    throw Exception('TODO')
+  let oneof = allOneofs[proto.oneofIndex]
+  assert(
+    oneof,
+    'invalid FieldDescriptorProto: oneof #${proto.oneofIndex} for field #${proto.Int} not found',
+  )
+  return oneof */
+    throw Exception()
+}
+
+func makeTypeName(
+    proto: MessageLite /* 
+    | DescriptorProto
+    | ServiceDescriptorProto
+    | EnumDescriptorProto
+    | FieldDescriptorProto */ ,
+    parent: Any, // DescMessage | DescService | None,
+    file: DescFile
+): String {
+    /* let typeName: String
+    if (parent) {
+    typeName = '${parent.typeName}.${proto.name}'
+    } else if (file.proto.package.length > 0) {
+    typeName = '${file.proto.package}.${proto.name}'
+    } else {
+    typeName = '${proto.name}'
+    }
+    return typeName */
+    throw Exception()
 }

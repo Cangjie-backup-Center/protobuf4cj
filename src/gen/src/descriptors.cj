@@ -56,15 +56,15 @@ public class DescFile <: Desc {
     // let edition: SupportedEdition
     public var name: String = ''
     public var dependencies: Array<DescFile> = []
-    public var enums: Array<DescEnum> = []
-    public var messages: Array<DescMessage> = []
-    public var extensions: Array<DescExtension> = []
-    public var services: Array<DescService> = []
+    public var enums: ArrayList<DescEnum> = ArrayList()
+    public var messages: ArrayList<DescMessage> = ArrayList()
+    public var extensions: ArrayList<DescExtension> = ArrayList()
+    public var services: ArrayList<DescService> = ArrayList()
     public var deprecated: ?Bool = None
     public var proto: FileDescriptorProto = FileDescriptorProto.empty()
 
     public func toString(): String {
-        ''
+        'file ${proto.name}'
     }
 }
 
@@ -119,30 +119,31 @@ public class DescMessage <: Desc {
         }
     }
     public var typeInfo: ?TypeInfo = None
+    var typeName_: String = ''
     public prop typeName: String {
         get() {
-            throw Exception('TODO')
+            typeName_
         }
     }
     public var name: String = ''
     public var file: ?DescFile = None
     public var parent: ?DescMessage = None
-    public var fields: ?Array<DescField> = None
-    public var field: ?HashMap<String, DescField> = None
-    public var oneofs: ?Array<DescOneof> = None
-    public var members: ?Array<Desc> = None // (DescField | DescOneof)[]
-    public var nestedEnums: Array<DescEnum> = []
-    public var nestedMessages: Array<DescMessage> = []
-    public var nestedExtensions: Array<DescExtension> = []
+    public var fields: ArrayList<DescField> = ArrayList()
+    public var field: HashMap<String, DescField> = HashMap()
+    public var oneofs: ArrayList<DescOneof> = ArrayList()
+    public var members: ArrayList<Desc> = ArrayList() // (DescField | DescOneof)[]
+    public var nestedEnums: ArrayList<DescEnum> = ArrayList()
+    public var nestedMessages: ArrayList<DescMessage> = ArrayList()
+    public var nestedExtensions: ArrayList<DescExtension> = ArrayList()
     public var deprecated: ?Bool = None
     public var proto: DescriptorProto = DescriptorProto.empty()
 
     public func toString(): String {
-        ''
+        'message ${this.typeName}'
     }
 }
 
-public class DescField {
+public class DescField <: Desc {
     public prop kind: String {
         get() {
             "field"
@@ -230,18 +231,40 @@ public class DescExtension <: Desc {
     public var delimitedEncoding: ?Bool = None
 }
 
-public class DescOneof <: Desc {
-    public prop kind: String {
-        get() {
-            "oneof"
-        }
-    }
-}
-
 public class DescService <: Desc {
     public prop kind: String {
         get() {
             "service"
         }
+    }
+}
+/**
+ * Describes a oneof group in a protobuf source file.
+ */
+public class DescOneof <: Desc & Hashable & Equatable<DescOneof> {
+    public prop kind: String {
+        get() {
+            "oneof"
+        }
+    }
+    public prop name: String {
+        get() {
+            proto.name
+        }
+    }
+    public var localName: String = ''
+    public var parent: DescMessage = DescMessage()
+    public var fields: ArrayList<DescField> = ArrayList()
+    public var deprecated: Bool = false
+    public var proto: OneofDescriptorProto = OneofDescriptorProto.empty()
+
+    public func toString(): String {
+        'oneof ${parent.typeName}.${this.name}'
+    }
+    public func hashCode(): Int {
+        (name + localName).hashCode()
+    }
+    public operator func ==(that: DescOneof): Bool {
+        refEq(this, that)
     }
 }
