@@ -1,4 +1,3 @@
 package gen
 
 interface Message {}
-

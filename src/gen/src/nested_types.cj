@@ -15,7 +15,7 @@ func nestedTypes(
             res.appendAll(desc.extensions)
         case desc: DescMessage =>
             for (message in desc.nestedMessages) {
-                res.appendAll(message)
+                res.add(message)
                 nestedTypes(message, res)
             }
             res.appendAll(desc.nestedEnums)
@@ -27,4 +27,5 @@ func nestedTypes(
 func nestedTypes(desc: Desc): ArrayList<Desc> {
     let res = ArrayList<Desc>()
     nestedTypes(desc, res)
+    res
 }

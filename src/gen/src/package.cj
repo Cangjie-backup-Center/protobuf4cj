@@ -36,12 +36,11 @@ extend ArrayList<Desc> {
     }
 }
 
-
-
 func messageDesc<T>(file: DescFile, path: ?Int, paths: Array<Int>): DescMessage where T <: Message {
-    var desc: DescriptorProto = file.messageType[0]
+    var desc: DescMessage = file.messages[0]
     for (i in paths) {
-        desc = desc.nestedType[i]
+        desc = desc.nestedMessages[i]
     }
-    throw Exception('todo')
+    desc.typeInfo = TypeInfo.of<T>()
+    return desc
 }

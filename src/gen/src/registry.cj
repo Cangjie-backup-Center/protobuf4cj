@@ -15,35 +15,37 @@ interface Registry <: Iterable<Desc> {
 }
 
 interface FileRegistry <: Registry {
-    prop files: Iterable<DescFile>
+    prop files: Collection<DescFile>
     func getFile(fileName: String): ?DescFile
 }
 
 class BaseRegistry <: FileRegistry {
     let types: HashMap<String, Desc> = HashMap() // DescMessage | DescEnum | DescExtension | DescService
     let extendees: HashMap<String, HashMap<Int, DescExtension>> = HashMap()
-    let files = HashMap<String, DescFile>()
-    public func iterator() {
-        return types.values()
+    let files_ = HashMap<String, DescFile>()
+    public func iterator(): Iterator<Desc> {
+        return types.values().iterator()
     }
-    public func getFiles() {
-        return files.values()
+    public prop files: Collection<DescFile> {
+        get() {
+            return files_.values()
+        }
     }
-    public func addFile(file: DescFile, skipTypes: ?Bool, withDeps: ?Bool) :Unit{
-        files.add(file.proto.name, file)
-        if (!(skipTypes??false)) {
+    public func addFile(file: DescFile, skipTypes: ?Bool, withDeps: ?Bool): Unit {
+        files_.add(file.proto.name, file)
+        if (!(skipTypes ?? false)) {
             for (typ in nestedTypes(file)) {
                 this.add(typ)
             }
         }
-        if (withDeps??false) {
+        if (withDeps ?? false) {
             for (f in file.dependencies) {
                 this.addFile(f, skipTypes, withDeps)
             }
         }
     }
-    public func add(desc: Desc) :Unit{
-        if (let Some(desc)<-(desc as DescExtension)) {
+    public func add(desc: Desc): Unit {
+        if (let Some(desc) <- (desc as DescExtension)) {
             let numberToExt = extendees.get(desc.extendee.typeName) ??
                 {
                 =>
@@ -60,29 +62,21 @@ class BaseRegistry <: FileRegistry {
         types.add(desc.typeName, desc)
     }
     public func getFile(fileName: String): ?DescFile {
-        return files.get(fileName)
+        return files_.get(fileName)
     }
     public func get(typeName: String): ?Desc {
         return types.get(typeName)
     }
     public func getMessage(typeName: String): ?DescMessage {
-        const t = types.get(typeName) ?? return None
-        return if (t.kind == "message") {
-            t
-        } else {
-            None
-        }
+        let t = types.get(typeName) ?? return None
+        return t as DescMessage
     }
     public func getEnum(typeName: String): ?DescEnum {
-        const t = types.get(typeName) ?? return None
-        return if (t.kind == "enum") {
-            t
-        } else {
-            None
-        }
+        let t = types.get(typeName) ?? return None
+        return t as DescEnum
     }
     // public func getExtension(typeName) :?DescExtension{
-    //   const t = types.get(typeName)?? return None
+    //   let t = types.get(typeName)?? return None
     //   return if(t.kind == "extension"){t}else{None}
     // }
     // public func getExtensionFor(
@@ -92,7 +86,7 @@ class BaseRegistry <: FileRegistry {
     //   return extendees.get(extendee.typeName)?.get(no)
     // }
     // public func getService(typeName) ?DescService{
-    //   const t = types.get(typeName)?? return None
+    //   let t = types.get(typeName)?? return None
     //   return if(t.kind == "service"){t}else{None}
     // }
 }

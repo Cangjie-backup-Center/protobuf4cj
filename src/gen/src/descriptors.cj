@@ -40,7 +40,11 @@ public enum ScalarType {
 
 public interface Desc {
     prop kind: String
-    prop typeName: String{get(){'\0'}}
+    prop typeName: String {
+        get() {
+            '\0'
+        }
+    }
 }
 
 public class DescFile <: Desc {
@@ -51,15 +55,17 @@ public class DescFile <: Desc {
     }
     // let edition: SupportedEdition
     public var name: String = ''
-    public var dependencies: Array<DescFile> =[]
+    public var dependencies: Array<DescFile> = []
     public var enums: Array<DescEnum> = []
-    public var messages: ?Array<DescMessage> = None
+    public var messages: Array<DescMessage> = []
     public var extensions: Array<DescExtension> = []
     public var services: Array<DescService> = []
     public var deprecated: ?Bool = None
-    public var proto: FileDescriptorProto
+    public var proto: FileDescriptorProto = FileDescriptorProto.empty()
 
-    public func toString(): String{''}
+    public func toString(): String {
+        ''
+    }
 }
 
 public class DescEnum <: Desc {
@@ -68,8 +74,10 @@ public class DescEnum <: Desc {
             "enum"
         }
     }
-    public prop typeName: String{
-        get(){throw Exception('TODO')}
+    public prop typeName: String {
+        get() {
+            throw Exception('TODO')
+        }
     }
     public var name: String = ''
     public var file: ?DescFile = None
@@ -79,9 +87,11 @@ public class DescEnum <: Desc {
     public var value: ?HashMap<Int, DescEnumValue> = None
     public var sharedPrefix: ?String = None
     public var deprecated: ?Bool = None
-    public var proto: EnumDescriptorProto
+    public var proto: EnumDescriptorProto = EnumDescriptorProto.empty()
 
-    public func toString(): String{''}
+    public func toString(): String {
+        ''
+    }
 }
 
 public class DescEnumValue <: Desc {
@@ -95,9 +105,11 @@ public class DescEnumValue <: Desc {
     public var parent: ?DescEnum = None
     public var number: ?Int = None
     public var deprecated: ?Bool = None
-    public var proto: EnumValueDescriptorProto
+    public var proto: EnumValueDescriptorProto = EnumValueDescriptorProto.empty()
 
-    public func toString(): String{''}
+    public func toString(): String {
+        ''
+    }
 }
 
 public class DescMessage <: Desc {
@@ -106,9 +118,11 @@ public class DescMessage <: Desc {
             "message"
         }
     }
-    public var typeInfo: ?TypeInfo= None
-    public prop typeName: String{
-        get(){throw Exception('TODO')}
+    public var typeInfo: ?TypeInfo = None
+    public prop typeName: String {
+        get() {
+            throw Exception('TODO')
+        }
     }
     public var name: String = ''
     public var file: ?DescFile = None
@@ -121,9 +135,11 @@ public class DescMessage <: Desc {
     public var nestedMessages: Array<DescMessage> = []
     public var nestedExtensions: Array<DescExtension> = []
     public var deprecated: ?Bool = None
-    public var proto: ?DescriptorProto = None
+    public var proto: DescriptorProto = DescriptorProto.empty()
 
-    public func toString(): String{''}
+    public func toString(): String {
+        ''
+    }
 }
 
 public class DescField {
@@ -132,7 +148,7 @@ public class DescField {
             "field"
         }
     }
-    public var parent: DescMessage
+    public var parent: DescMessage = DescMessage()
     public var localName: String = ''
 
     public var name: String = ''
@@ -140,7 +156,7 @@ public class DescField {
     public var jsonName: String = ''
     public var deprecated: ?Bool = None
     // public var presence: SupportedFieldPresence
-    public var proto: ?FieldDescriptorProto = None
+    public var proto: FieldDescriptorProto = FieldDescriptorProto.empty()
 
     /*descFieldSingularCommon*/
     public var oneof: ?DescOneof = None
@@ -166,39 +182,43 @@ public class DescField {
     /*descFieldEnum*/
 
     /*descFieldMap*/
-    public var mapKey: ScalarType
+    public var mapKey: ?ScalarType = None
     // public var delimitedEncoding: false
     public var mapKind: String = '' // "scalar"|"enum"|"message"
 }
 
-public class DescExtension {
+public class DescExtension <: Desc {
     public prop kind: String {
         get() {
             "extension"
         }
     }
-    public prop typeName: String{
-        get(){throw Exception('TODO')}
+    public prop typeName: String {
+        get() {
+            throw Exception('TODO')
+        }
     }
     public var file: ?DescFile = None
     public var parent: ?DescMessage = None
-    public var extendee: DescMessage
-    public var oneof: ?DescOneof
+    public var extendee: DescMessage = DescMessage()
+    public var oneof: ?DescOneof = None
 
     public var name: String = ''
     public var number: Int = -1
     public var jsonName: String = ''
     public var deprecated: ?Bool = None
     // public var presence: SupportedFieldPresence
-    public var proto: FieldDescriptorProto
-    public func toString(): String{''}
+    public var proto: FieldDescriptorProto = FieldDescriptorProto.empty()
+    public func toString(): String {
+        ''
+    }
 
     public var fieldKind: String = '' // "list"|"message"|"enum"|"map"
 
     /*descFieldScalar*/
-    public var scalar: ScalarType
+    public var scalar: ?ScalarType = None
     public var longAsString: ?Bool = None
-    public var message: DescMessage
+    public var message: DescMessage = DescMessage()
     public var descEnum: ?DescEnum = None
     public func getDefaultValue(): Any /*?ScalarValue<T>*/ {
         throw Exception('todo')
