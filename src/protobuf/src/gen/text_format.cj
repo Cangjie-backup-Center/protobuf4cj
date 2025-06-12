@@ -1,4 +1,4 @@
-package gen
+package protobuf.gen
 
 /**
  * Parse an enum value from the Protobuf text format.

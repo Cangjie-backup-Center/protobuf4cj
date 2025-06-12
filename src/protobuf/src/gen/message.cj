@@ -1,3 +1,3 @@
-package gen
+package protobuf.gen
 
 interface Message {}

@@ -1,4 +1,4 @@
-package gen
+package protobuf.gen
 
 /**
  * Scalar value types. This is a subset of field types declared by protobuf

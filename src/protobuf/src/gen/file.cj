@@ -1,4 +1,4 @@
-package gen
+package protobuf.gen
 
 func fileDesc(b64: String, imports: Array<DescFile>): DescFile {
     let root = FileDescriptorProto.fromBytes(Base64Util.urlDecode2Byte(b64))

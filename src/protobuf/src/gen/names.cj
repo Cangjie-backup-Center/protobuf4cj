@@ -1,4 +1,4 @@
-package gen
+package protobuf.gen
 /* 
 public func qualifiedName(desc: AnyDesc) {
   match (desc) {

@@ -1,4 +1,4 @@
-package gen
+package protobuf.gen
 
 public interface Registry <: Iterable<Desc> {
     prop kind: String {

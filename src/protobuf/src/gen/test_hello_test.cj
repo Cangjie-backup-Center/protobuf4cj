@@ -1,4 +1,4 @@
-package gen
+package protobuf.gen
 
 func logDescMessage(schema: DescMessage): Unit {
     println('1.0 ${schema}')

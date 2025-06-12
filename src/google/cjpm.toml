@@ -8,7 +8,7 @@
   name = "google"
   output-type = "static"
   override-compile-option = "-O2"
-  src-dir = "."
+  src-dir = "src"
   target-dir = "../../target"
   version = "1.0.0"
   package-configuration = {}

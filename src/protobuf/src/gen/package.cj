@@ -1,4 +1,4 @@
-package gen
+package protobuf.gen
 
 internal import std.collection.*
 internal import std.reflect.*

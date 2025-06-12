@@ -1,4 +1,4 @@
-package gen
+package protobuf.gen
 
 func nestedTypes(
     desc: Desc, /* DescFile | DescMessage */
