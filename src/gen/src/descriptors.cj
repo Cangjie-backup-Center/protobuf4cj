@@ -66,7 +66,7 @@ public interface Desc <: ToString {
         }
     }
     func toString(): String {
-        ''
+        '${kind} ${typeName}'
     }
 }
 
@@ -103,6 +103,7 @@ public class DescEnum <: Desc {
             typeName_
         }
     }
+    public var typeInfo: ?TypeInfo = None
     public var name: String = ''
     public var file: ?DescFile = None
     public var parent: ?DescMessage = None

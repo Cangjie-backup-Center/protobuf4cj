@@ -37,13 +37,23 @@ extend ArrayList<Desc> {
     }
 }
 
-func messageDesc<T>(file: DescFile, path: ?Int, paths: Array<Int>): DescMessage where T <: Message {
-    var desc: DescMessage = file.messages[0]
+func messageDesc<T>(file: DescFile, path: Int, paths: Array<Int>): DescMessage where T <: Message {
+    var desc: DescMessage = file.messages[path]
     for (i in paths) {
         desc = desc.nestedMessages[i]
     }
     desc.typeInfo = TypeInfo.of<T>()
     return desc
+}
+
+func enumDesc<T>(file: DescFile, path: Int, paths: Array<Int>): DescEnum where T <: Message {
+    var desc: DescMessage = file.messages[path]
+    for (i in paths[..paths.size - 1]) {
+        desc = desc.nestedMessages[i]
+    }
+    let e = desc.nestedEnums[paths[paths.size - 1]]
+    e.typeInfo = TypeInfo.of<T>()
+    return e
 }
 
 func assert(exp: Bool): Unit {
