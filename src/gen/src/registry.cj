@@ -298,50 +298,41 @@ func addEnum(
     file: DescFile,
     parent: ?DescMessage,
     reg: BaseRegistry
-): Unit { /* 
-  let sharedPrefix = findEnumSharedPrefix(proto.name, proto.value)
-  let desc: { -readonly [P in keyof DescEnum]: DescEnum[P] } = {
-    kind: "enum",
-    proto,
-    deprecated: proto.options?.deprecated ?? false,
-    file,
-    parent,
-    open: true,
-    name: proto.name,
-    typeName: makeTypeName(proto, parent, file),
-    value: {},
-    values: [],
-    sharedPrefix,
-    toString(): String {
-      return 'enum ${this.typeName}'
-    },
-  }
-  desc.open = isEnumOpen(desc)
-  reg.add(desc)
-  for (p in proto.value) {
-    let name = p.name
-    desc.values.add(
-      // biome-ignore lint/suspicious/noAssignInExpressions: no
-      (desc.value[p.Int] = {
-        kind: "enum_value" as let,
-        proto: p,
-        deprecated: p.options?.deprecated ?? false,
-        parent: desc,
-        name,
-        localName: safeObjectProperty(
-          sharedPrefix == None
-            ? name
-            : name.substring(sharedPrefix.length),
-        ),
-        Int: p.Int,
-        toString() {
-          return 'enum value ${desc.typeName}.${name}'
-        },
-      }),
-    )
-  }
-  (parent?.nestedEnums ?? file.enums).add(desc) */
-    throw Exception()
+): Unit {
+    let sharedPrefix = findEnumSharedPrefix(proto.name, proto.value)
+    let desc = DescEnum()
+    desc.proto = proto
+    if (proto.hasOptions) {
+        desc.deprecated = proto.options.deprecated
+    }
+    desc.file = file
+    desc.parent = parent
+    desc.name = proto.name
+    desc.typeName_ = makeTypeName(proto.name, parent, file)
+    desc.sharedPrefix = sharedPrefix
+
+    // desc.open_ = isEnumOpen(desc) // TODO
+    reg.add(desc)
+    for (p in proto.value) {
+        let name = p.name
+        let ev = DescEnumValue()
+        ev.proto = p
+        if (proto.hasOptions) {
+            ev.deprecated = p.options.deprecated
+        }
+        ev.parent = desc
+        ev.name = name
+        ev.localName = safeObjectProperty(
+            if (let Some(sharedPrefix) <- sharedPrefix) {
+                name[sharedPrefix.size..]
+            } else {
+                name
+            })
+        ev.number = p.number
+        desc.value[p.number] = ev
+        desc.values.add(ev)
+    }
+    (parent?.nestedEnums ?? file.enums).add(desc)
 }
 
 /**
@@ -363,7 +354,7 @@ func addMessage(
     desc.file = file
     desc.parent = parent
     desc.name = proto.name
-    desc.typeName_ = makeTypeName(proto, parent, file)
+    desc.typeName_ = makeTypeName(proto.name, parent, file)
 
     if (proto.hasOptions && proto.options.mapEntry) {
         mapEntries.add(desc)
@@ -391,7 +382,9 @@ func addService(
     /* let desc: DescService = {
     kind: "service",
     proto,
-    deprecated: proto.options?.deprecated ?? false,
+    if (proto.hasOptions) {
+        desc.deprecated = proto.options.deprecated
+    }
     file,
     name: proto.name,
     typeName: makeTypeName(proto, None, file),
@@ -418,7 +411,7 @@ func newOneof(proto: OneofDescriptorProto, parent: DescMessage): DescOneof {
     let d = DescOneof()
     d.proto = proto
     d.parent = parent
-    d.localName = safeObjectProperty(protoCamelCase(proto.name))
+    d.localName = protoCamelCase(proto.name)
     d
 }
 
@@ -464,7 +457,9 @@ func newField(
   let field: Partial<Record<AllKeys, unknown>> = {
     kind: "field",
     proto,
-    deprecated: proto.options?.deprecated ?? false,
+    if (proto.hasOptions) {
+        field.deprecated = proto.options.deprecated
+    }
     name: proto.name,
     Int: proto.Int,
     scalar: None,
@@ -620,23 +615,59 @@ func findOneof(
     throw Exception()
 }
 
-func makeTypeName(
-    proto: MessageLite /* 
-    | DescriptorProto
-    | ServiceDescriptorProto
-    | EnumDescriptorProto
-    | FieldDescriptorProto */ ,
-    parent: Any, // DescMessage | DescService | None,
+func makeTypeName<D>(
+    proto_name: String,
+    parent: ?D, /* DescMessage | DescService | None */
     file: DescFile
-): String {
-    /* let typeName: String
-    if (parent) {
-    typeName = '${parent.typeName}.${proto.name}'
-    } else if (file.proto.package.length > 0) {
-    typeName = '${file.proto.package}.${proto.name}'
+): String where D <: Desc {
+    if (let Some(parent) <- parent) {
+        '${parent.typeName}.${proto_name}'
+    } else if (file.proto.hasPackage) {
+        '${file.proto.package_}.${proto_name}'
     } else {
-    typeName = '${proto.name}'
+        proto_name
     }
-    return typeName */
-    throw Exception()
+}
+
+/**
+ * Finds a prefix shared by enum values, for example 'my_enum_' for
+ * 'enum MyEnum {MY_ENUM_A=0; MY_ENUM_B=1;}'.
+ */
+func findEnumSharedPrefix(
+    enumName: String,
+    values: Collection<EnumValueDescriptorProto>
+): ?String {
+    let prefix = camelToSnakeCase(enumName) + "_"
+    for (value in values) {
+        if (!value.name.toAsciiLower().startsWith(prefix)) {
+            return None
+        }
+        let shortName = value.name[..prefix.size]
+        if (shortName.size == 0) {
+            return None
+        }
+        let shortName0 = shortName[0]
+        if (b'0' <= shortName0 && shortName0 <= b'9') {
+            // identifiers must not start with numbers
+            return None
+        }
+    }
+    return prefix
+}
+
+/**
+ * Converts lowerCamelCase or UpperCamelCase into lower_snake_case.
+ * This is used to find shared prefixes in an enum.
+ */
+func camelToSnakeCase(camel: String): String {
+    let arr = ArrayList<Byte>()
+    arr.add(camel[0])
+    for (i in 1..camel.size) {
+        let b = camel[i]
+        if (b'A' <= b && b <= b'Z') {
+            arr.add(b'_')
+        }
+        arr.add(b)
+    }
+    return unsafe { String.fromUtf8Unchecked(arr.getRawArray()[..arr.size]).toAsciiLower() }
 }

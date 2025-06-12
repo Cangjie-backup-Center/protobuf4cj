@@ -42,7 +42,7 @@ public interface Desc {
     prop kind: String
     prop typeName: String {
         get() {
-            '\0'
+            ''
         }
     }
 }
@@ -74,23 +74,24 @@ public class DescEnum <: Desc {
             "enum"
         }
     }
+    var typeName_ = ''
     public prop typeName: String {
         get() {
-            throw Exception('TODO')
+            typeName_
         }
     }
     public var name: String = ''
     public var file: ?DescFile = None
     public var parent: ?DescMessage = None
-    public var canopen: ?Bool = None
-    public var values: ?Array<DescEnumValue> = None
-    public var value: ?HashMap<Int, DescEnumValue> = None
+    public var open_: Bool = true
+    public var values: ArrayList<DescEnumValue> = ArrayList()
+    public var value: HashMap<Int32, DescEnumValue> = HashMap()
     public var sharedPrefix: ?String = None
     public var deprecated: ?Bool = None
     public var proto: EnumDescriptorProto = EnumDescriptorProto.empty()
 
     public func toString(): String {
-        ''
+        'enum ${this.typeName}'
     }
 }
 
@@ -102,13 +103,13 @@ public class DescEnumValue <: Desc {
     }
     public var name: String = ''
     public var localName: String = ''
-    public var parent: ?DescEnum = None
-    public var number: ?Int = None
+    public var parent: DescEnum = DescEnum()
+    public var number: ?Int32 = None
     public var deprecated: ?Bool = None
     public var proto: EnumValueDescriptorProto = EnumValueDescriptorProto.empty()
 
     public func toString(): String {
-        ''
+        'enum value ${parent.typeName}.${name}'
     }
 }
 

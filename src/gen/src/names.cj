@@ -22,28 +22,26 @@ public func qualifiedName(desc: AnyDesc) {
  * Converts snake_case to protoCamelCase according to the convention
  * used by protoc to convert a field name to a JSON name.
  */
+@OverflowWrapping
 public func protoCamelCase(snakeCase: String): String {
-    /*   let capNext = false
-    let b = []
-    for (let i = 0; i < snakeCase.length; i++) {
-    let c = snakeCase.charAt(i)
-    match (c) {
-      case "_"=>
-        capNext = true
-
-      case "0"| "1"| "2"| "3"| "4"| "5"| "6"| "7"| "8"| "9"=>
-        b.push(c)
-        capNext = false
-      case _=>
-        if (capNext) {
-          capNext = false
-          c = c.toUpperCase()
+    var capNext = false
+    let b = ArrayList<Byte>()
+    for (i in 0..snakeCase.size) {
+        var c = snakeCase[i]
+        match (c) {
+            case b'_' => capNext = true
+            case b'0' | b'1' | b'2' | b'3' | b'4' | b'5' | b'6' | b'7' | b'8' | b'9' =>
+                b.add(c)
+                capNext = false
+            case _ =>
+                if (capNext) {
+                    capNext = false
+                    c = UInt8(UInt32(Rune(c).toAsciiUpperCase()))
+                }
+                b.add(c)
         }
-        b.push(c)
     }
-    }
-    return b.join("") */
-    throw Exception()
+    return unsafe { String.fromUtf8Unchecked(b.getRawArray()[..b.size]) }
 }
 
 /**
