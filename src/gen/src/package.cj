@@ -47,6 +47,9 @@ func messageDesc<T>(file: DescFile, path: Int, paths: Array<Int>): DescMessage w
 }
 
 func enumDesc<T>(file: DescFile, path: Int, paths: Array<Int>): DescEnum where T <: Message {
+    if (paths.size == 0) {
+        return file.enums[path]
+    }
     var desc: DescMessage = file.messages[path]
     for (i in paths[..paths.size - 1]) {
         desc = desc.nestedMessages[i]
