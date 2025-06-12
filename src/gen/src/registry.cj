@@ -418,15 +418,15 @@ func newOneof(proto: OneofDescriptorProto, parent: DescMessage): DescOneof {
 /**
  * Create a descriptor for a field.
  */
-func newField(
-    proto: FieldDescriptorProto,
-    parent: DescMessage,
-    reg: Registry,
-    oneof: ?DescOneof,
-    mapEntries: FileMapEntries
-): DescField {
-    throw Exception()
-}
+// func newField(
+//     proto: FieldDescriptorProto,
+//     parent: DescMessage,
+//     reg: Registry,
+//     oneof: ?DescOneof,
+//     mapEntries: FileMapEntries
+// ): DescField {
+//     throw Exception()
+// }
 
 /**
  * Create a descriptor for an extension field.
@@ -441,159 +441,118 @@ func newField(
 
 func newField(
     proto: FieldDescriptorProto,
-    parentOrFile: Desc, /* DescMessage | DescFile */
+    parentOrFile: DescMessage, /* DescMessage | DescFile */
     reg: Registry,
     oneof: ?DescOneof,
-    mapEntries: ?FileMapEntries
-): Desc /* DescField | DescExtension */ { /* 
-  let isExtension = mapEntries === None
-  type AllKeys =
-    | keyof DescField
-    | keyof DescExtension
-    | keyof (DescField & { fieldKind: "message" })
-    | keyof (DescField & { fieldKind: "map" })
-    | keyof (DescField & { fieldKind: "list" })
-    | keyof (DescField & { fieldKind: "scalar" })
-  let field: Partial<Record<AllKeys, unknown>> = {
-    kind: "field",
-    proto,
+    mapEntries: FileMapEntries
+): DescField /* DescField | DescExtension */ {
+    let isExtension = false
+    //   type AllKeys =
+    //     | keyof DescField
+    //     | keyof DescExtension
+    //     | keyof (DescField & { fieldKind: "message" })
+    //     | keyof (DescField & { fieldKind: "map" })
+    //     | keyof (DescField & { fieldKind: "list" })
+    //     | keyof (DescField & { fieldKind: "scalar" })
+    let field = DescField()
+    field.proto = proto
     if (proto.hasOptions) {
         field.deprecated = proto.options.deprecated
     }
-    name: proto.name,
-    Int: proto.Int,
-    scalar: None,
-    message: None,
-    enum: None,
-    presence: getFieldPresence(proto, oneof, isExtension, parentOrFile),
-    listKind: None,
-    mapKind: None,
-    mapKey: None,
-    delimitedEncoding: None,
-    packed: None,
-    longAsString: false,
-    getDefaultValue: None,
-  }
-  if (isExtension) {
-    // extension field
-    let file = parentOrFile.kind == "file" ? parentOrFile : parentOrFile.file
-    let parent = parentOrFile.kind == "file" ? None : parentOrFile
-    let typeName = makeTypeName(proto, parent, file)
-    field.kind = "extension"
-    field.file = file
-    field.parent = parent
-    field.oneof = None
-    field.typeName = typeName
-    field.jsonName = '[${typeName}]'; // option json_name is not allowed on extension fields
-    field.toString = () => 'extension ${typeName}'
-    let extendee = reg.getMessage(trimLeadingDot(proto.extendee))
-    assert(
-      extendee,
-      'invalid FieldDescriptorProto: extendee ${proto.extendee} not found',
-    )
-    field.extendee = extendee
-  } else {
+    field.name = proto.name
+    field.number = proto.number
+    // field.presence= getFieldPresence(proto, oneof, isExtension, parentOrFile) // TODO
+
     // regular field
     let parent = parentOrFile
     assert(parent.kind == "message")
     field.parent = parent
     field.oneof = oneof
-    field.localName = oneof
-      ? protoCamelCase(proto.name)
-      : safeObjectProperty(protoCamelCase(proto.name))
-    field.jsonName = proto.jsonName
-    field.toString = () => 'field ${parent.typeName}.${proto.name}'
-  }
-  let label: FieldDescriptorProto_Label = proto.label
-  let type: FieldDescriptorProto_Type = proto.type
-  let jstype: ?FieldOptions_JSType = proto.options?.jstype
-  if (label === LABEL_REPEATED) {
-    // list or map field
-    let mapEntry =
-      type == TYPE_MESSAGE
-        ? mapEntries?.get(trimLeadingDot(proto.typeName))
-        : None
-    if (mapEntry) {
-      // map field
-      field.fieldKind = "map"
-      let { key, value } = findMapEntryFields(mapEntry)
-      field.mapKey = key.scalar
-      field.mapKind = value.fieldKind
-      field.message = value.message
-      field.delimitedEncoding = false; // map fields are always LENGTH_PREFIXED
-      field.enum = value.enum
-      field.scalar = value.scalar
-      return field as DescField
+    field.localName = if (oneof.isSome()) {
+        protoCamelCase(proto.name)
+    } else {
+        safeObjectProperty(protoCamelCase(proto.name))
     }
-    // list field
-    field.fieldKind = "list"
-    match (type) {
-      case TYPE_MESSAGE =>
-      case TYPE_GROUP =>
-        field.listKind = "message"
-        field.message = reg.getMessage(trimLeadingDot(proto.typeName))
-        assert(field.message)
-        field.delimitedEncoding = isDelimitedEncoding(proto, parentOrFile)
-        break
-      case TYPE_ENUM =>
-        field.listKind = "enum"
-        field.enum = reg.getEnum(trimLeadingDot(proto.typeName))
-        assert(field.enum)
-        break
-      case _=>
-        field.listKind = "scalar"
-        field.scalar = type
-        field.longAsString = jstype == JS_STRING
-        break
+    if (proto.hasJsonName) {
+        field.jsonName = proto.jsonName
     }
-    field.packed = isPackedField(proto, parentOrFile)
-    return field as DescField | DescExtension
-  }
-  // singular
-  match (type) {
-    case TYPE_MESSAGE =>
-    case TYPE_GROUP =>
-      field.fieldKind = "message"
-      field.message = reg.getMessage(trimLeadingDot(proto.typeName))
-      assert(
-        field.message,
-        'invalid FieldDescriptorProto: type_name ${proto.typeName} not found',
-      )
-      field.delimitedEncoding = isDelimitedEncoding(proto, parentOrFile)
-      field.getDefaultValue = () => None
-      break
-    case TYPE_ENUM => {
-      let enumeration = reg.getEnum(trimLeadingDot(proto.typeName))
-      assert(
-        enumeration !== None,
-        'invalid FieldDescriptorProto: type_name ${proto.typeName} not found',
-      )
-      field.fieldKind = "enum"
-      field.enum = reg.getEnum(trimLeadingDot(proto.typeName))
-      field.getDefaultValue = () => {
-        return unsafeIsSetExplicit(proto, "defaultValue")
-          ? parseTextFormatEnumValue(enumeration, proto.defaultValue)
-          : None
-      }
-      break
+
+    // let label: FieldDescriptorProto_Label = proto.label
+    let type_: FieldDescriptorProto_Type = proto.type_
+    // let jstype: ?FieldOptions_JSType = proto.options?.jstype
+    if (proto.hasLabel && proto.label == LABEL_REPEATED) {
+        // list or map field
+        let mapEntry: ?DescMessage = if (proto.hasType && proto.type_ == TYPE_MESSAGE) {
+            mapEntries.get(trimLeadingDot(proto.typeName))
+        } else {
+            None
+        }
+        if (let Some(mapEntry) <- mapEntry) {
+            // map field
+            field.fieldKind = "map"
+            let (key, value) = findMapEntryFields(mapEntry)
+            field.mapKey = key.scalar
+            field.mapKind = value.fieldKind
+            field.message = value.message
+            field.delimitedEncoding = false // map fields are always LENGTH_PREFIXED
+            field.enum_ = value.enum_
+            field.scalar = value.scalar
+            return field
+        }
+        // list field
+        field.fieldKind = "list"
+        match (type_) {
+            case TYPE_MESSAGE | TYPE_GROUP =>
+                field.listKind = "message"
+                field.message = reg.getMessage(trimLeadingDot(proto.typeName))
+                assert(field.message.isSome())
+            // field.delimitedEncoding = isDelimitedEncoding(proto, parentOrFile)
+            case TYPE_ENUM =>
+                field.listKind = "enum"
+                field.enum_ = reg.getEnum(trimLeadingDot(proto.typeName))
+                assert(field.enum_.isSome())
+            case _ =>
+                field.listKind = "scalar"
+                field.scalar = type_
+            // field.longAsString = jstype == JS_STRING
+        }
+        field.packed = proto.hasOptions && proto.options.hasPacked && proto.options.packed
+        return field
     }
-    case _=> {
-      field.fieldKind = "scalar"
-      field.scalar = type
-      field.longAsString = jstype == JS_STRING
-      field.getDefaultValue = () => {
-        return unsafeIsSetExplicit(proto, "defaultValue")
-          ? parseTextFormatScalarValue(
-              type as Int as ScalarType,
-              proto.defaultValue,
-            )
-          : None
-      }
-      break
+
+    // singular
+    match (type_) {
+        case TYPE_MESSAGE | TYPE_GROUP =>
+            field.fieldKind = "message"
+            field.message = reg.getMessage(trimLeadingDot(proto.typeName))
+            assert(field.message.isSome(), 'invalid FieldDescriptorProto: type_name ${proto.typeName} not found')
+            // field.delimitedEncoding = isDelimitedEncoding(proto, parentOrFile)
+            field.getDefaultValue = {=> Option<Any>.None}
+        case TYPE_ENUM =>
+            let enumeration = reg.getEnum(trimLeadingDot(proto.typeName))
+            assert(enumeration.isSome(), 'invalid FieldDescriptorProto: type_name ${proto.typeName} not found')
+            field.fieldKind = "enum"
+            field.enum_ = reg.getEnum(trimLeadingDot(proto.typeName))
+            field.getDefaultValue = {
+                => return if (proto.hasDefaultValue) {
+                    parseTextFormatEnumValue(enumeration.getOrThrow(), proto.defaultValue)
+                } else {
+                    Option<Any>.None
+                }
+            }
+        case _ =>
+            field.fieldKind = "scalar"
+            field.scalar = type_
+            // field.longAsString = jstype == JS_STRING
+            field.getDefaultValue = {
+                => return if (proto.hasDefaultValue) {
+                    parseTextFormatScalarValue(type_, proto.defaultValue)
+                } else {
+                    Option<Any>.None
+                }
+            }
     }
-  }
-  return field as DescField | DescExtension */
-    throw Exception()
+    return field
 }
 
 func findOneof(
@@ -612,7 +571,7 @@ func findOneof(
     'invalid FieldDescriptorProto: oneof #${proto.oneofIndex} for field #${proto.Int} not found',
   )
   return oneof */
-    throw Exception()
+    return None // TODO
 }
 
 func makeTypeName<D>(
@@ -671,3 +630,48 @@ func camelToSnakeCase(camel: String): String {
     }
     return unsafe { String.fromUtf8Unchecked(arr.getRawArray()[..arr.size]).toAsciiLower() }
 }
+
+/**
+ * Find the key and value fields of a synthetic map entry message.
+ */
+func findMapEntryFields(mapEntry: DescMessage): (DescField, DescField) {
+    let key = (mapEntry.fields |> filter {f => f.number == 1} |> first).getOrThrow()
+    let value = (mapEntry.fields |> filter {f => f.number == 2} |> first).getOrThrow()
+    let key_scalar_value = key.scalar?.value() ?? -1
+    assert(
+        key.fieldKind == "scalar" && key_scalar_value != ScalarType.BYTES.value() && key_scalar_value !=
+            ScalarType.FLOAT.value() && key_scalar_value != ScalarType.DOUBLE.value() && value.fieldKind != "list" &&
+            value.fieldKind != "map")
+    return (key, value)
+}
+
+/**
+ * Remove the leading dot from a fully qualified type name.
+ */
+func trimLeadingDot(typeName: String): String {
+    return if (typeName.startsWith(".")) {
+        typeName[1..]
+    } else {
+        typeName
+    }
+}
+
+// /**
+//  * Encode the message delimited (a.k.a. proto2 group encoding), or
+//  * length-prefixed?
+//  */
+// func isDelimitedEncoding(
+//   proto: FieldDescriptorProto,
+//   parent: DescMessage | DescFile
+// ): Bool {
+//   if (proto.type_ == TYPE_GROUP) {
+//     return true
+//   }
+//   return (
+//     DELIMITED ==
+//     resolveFeature("messageEncoding", {
+//       proto,
+//       parent,
+//     })
+//   )
+// }

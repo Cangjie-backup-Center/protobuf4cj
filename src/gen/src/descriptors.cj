@@ -36,14 +36,37 @@ public enum ScalarType {
     | SFIXED64 //= 16,
     | SINT32 //= 17, // Uses ZigZag encoding.
     | SINT64 //= 18, // Uses ZigZag encoding.
+
+    func value(): Int32 {
+        match (this) {
+            case DOUBLE => 1
+            case FLOAT => 2
+            case INT64 => 3
+            case UINT64 => 4
+            case INT32 => 5
+            case FIXED64 => 6
+            case FIXED32 => 7
+            case BOOL => 8
+            case STRING => 9
+            case BYTES => 12
+            case UINT32 => 13
+            case SFIXED32 => 15
+            case SFIXED64 => 16
+            case SINT32 => 17
+            case SINT64 => 18
+        }
+    }
 }
 
-public interface Desc {
+public interface Desc <: ToString {
     prop kind: String
     prop typeName: String {
         get() {
             ''
         }
+    }
+    func toString(): String {
+        ''
     }
 }
 
@@ -104,7 +127,7 @@ public class DescEnumValue <: Desc {
     public var name: String = ''
     public var localName: String = ''
     public var parent: DescEnum = DescEnum()
-    public var number: ?Int32 = None
+    public var number: Int32 = -1
     public var deprecated: ?Bool = None
     public var proto: EnumValueDescriptorProto = EnumValueDescriptorProto.empty()
 
@@ -154,7 +177,7 @@ public class DescField <: Desc {
     public var localName: String = ''
 
     public var name: String = ''
-    public var number: ?Int = None
+    public var number: Int32 = -1
     public var jsonName: String = ''
     public var deprecated: ?Bool = None
     // public var presence: SupportedFieldPresence
@@ -166,13 +189,11 @@ public class DescField <: Desc {
     public var fieldKind: String = '' // "list"|"message"|"enum"|"map"
 
     /*descFieldScalar*/
-    public var scalar: ?ScalarType = None
-    public var longAsString: ?Bool = None
+    public var scalar: ?FieldDescriptorProto_Type = None
+    public var longAsString: Bool = false
     public var message: ?DescMessage = None
-    public var descEnum: ?DescEnum = None
-    public func getDefaultValue(): Any /*?ScalarValue<T>*/ {
-        throw Exception('todo')
-    }
+    public var enum_: ?DescEnum = None
+    public var getDefaultValue: ?() -> Any /*?ScalarValue<T>*/ = None
 
     /*descFieldList*/
     public var packed: ?Bool = None
@@ -184,7 +205,7 @@ public class DescField <: Desc {
     /*descFieldEnum*/
 
     /*descFieldMap*/
-    public var mapKey: ?ScalarType = None
+    public var mapKey: ?FieldDescriptorProto_Type = None
     // public var delimitedEncoding: false
     public var mapKind: String = '' // "scalar"|"enum"|"message"
 }
@@ -201,7 +222,7 @@ public class DescExtension <: Desc {
         }
     }
     public var file: ?DescFile = None
-    public var parent: ?DescMessage = None
+    public var parent: DescMessage = DescMessage()
     public var extendee: DescMessage = DescMessage()
     public var oneof: ?DescOneof = None
 
@@ -212,7 +233,7 @@ public class DescExtension <: Desc {
     // public var presence: SupportedFieldPresence
     public var proto: FieldDescriptorProto = FieldDescriptorProto.empty()
     public func toString(): String {
-        ''
+        'field ${parent.typeName}.${proto.name}'
     }
 
     public var fieldKind: String = '' // "list"|"message"|"enum"|"map"
@@ -221,10 +242,8 @@ public class DescExtension <: Desc {
     public var scalar: ?ScalarType = None
     public var longAsString: ?Bool = None
     public var message: DescMessage = DescMessage()
-    public var descEnum: ?DescEnum = None
-    public func getDefaultValue(): Any /*?ScalarValue<T>*/ {
-        throw Exception('todo')
-    }
+    public var enum_: ?DescEnum = None
+    public var getDefaultValue: ?() -> Any /*?ScalarValue<T>*/ = None
 
     /*descFieldList*/
     public var packed: ?Bool = None

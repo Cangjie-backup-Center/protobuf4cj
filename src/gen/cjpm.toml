@@ -7,7 +7,7 @@
   src-dir = ""
   output-type = "dynamic"
   compile-option = ""
-  override-compile-option = ""
+  override-compile-option = "-Woff unused"
   link-option = ""
   package-configuration = {}
 

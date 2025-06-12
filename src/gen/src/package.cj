@@ -2,6 +2,7 @@ package gen
 
 internal import std.collection.*
 internal import std.reflect.*
+internal import std.convert.*
 internal import stdx.encoding.base64.*
 internal import protobuf.*
 internal import google.protobuf.*
@@ -43,4 +44,16 @@ func messageDesc<T>(file: DescFile, path: ?Int, paths: Array<Int>): DescMessage 
     }
     desc.typeInfo = TypeInfo.of<T>()
     return desc
+}
+
+func assert(exp: Bool): Unit {
+    if (!exp) {
+        throw Exception('assert fail')
+    }
+}
+
+func assert(exp: Bool, msg: String): Unit {
+    if (!exp) {
+        throw Exception(msg)
+    }
 }

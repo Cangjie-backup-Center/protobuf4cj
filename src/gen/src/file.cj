@@ -8,10 +8,14 @@ func fileDesc(b64: String, imports: ?Array<DescFile>): DescFile {
             root.dependency.append(i.proto.name)
         }
     }
-    //   let reg = createFileRegistry(root, (protoFileName) =>
-    //     imports?.find((f) => f.proto.name === protoFileName),
-    //   )
+    let reg = createFileRegistry(
+        root,
+        {
+            protoFileName =>
+            let arr = imports ?? return None
+            arr |> filter {f => f.proto.name == protoFileName} |> first
+        }
+    )
     // biome-ignore lint/style/noNonNullAssertion: non-null assertion because we just created the registry from the file we look up
-    //   return reg.getFile(root.name).getOrThrow()
-    throw Exception('TODO')
+    return reg.getFile(root.name).getOrThrow()
 }
