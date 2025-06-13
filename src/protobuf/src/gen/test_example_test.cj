@@ -54,7 +54,7 @@ func test_SocialAccountSchema(): Unit {
     println('1.6 ${SocialAccountSchema.parent}')
     println('1.7 ${SocialAccountSchema.fields}')
     println('1.8 ${SocialAccountSchema.field}')
-    println('1.81 ${SocialAccountSchema.field['qq'].proto}')
+    println('1.8.1 ${SocialAccountSchema.field['qq'].proto}')
     println('1.9 ${SocialAccountSchema.oneofs}')
     println('1.10 ${SocialAccountSchema.members}')
     println('1.11 ${SocialAccountSchema.nestedEnums}')
