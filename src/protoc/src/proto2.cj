@@ -568,47 +568,47 @@ func genCodeMessageField2(typeName: String, fields: RepeatedMessage<FieldDescrip
     genCodeMessageFieldProps2(typeName, fields, helper)
 
     // func m_size
-    genCodeMessageFieldSize2(fields, helper)
+    // genCodeMessageFieldSize2(fields, helper)
 
     // func m_hashCode
-    genCodeMessageFieldHash2(fields, helper)
+    // genCodeMessageFieldHash2(fields, helper)
 
     // func m_isEmpty
-    genCodeMessageFieldIsEmpty2(fields, helper)
+    // genCodeMessageFieldIsEmpty2(fields, helper)
 
     // func m_clear
-    genCodeMessageFieldClear2(fields, helper)
+    // genCodeMessageFieldClear2(fields, helper)
 
     // operator == !=
-    genCodeMessageFieldEquat2(typeName, fields, helper)
+    // genCodeMessageFieldEquat2(typeName, fields, helper)
 
     // func mergeFrom
-    genCodeMessageFieldMergeFrom2(typeName, fields, helper)
+    // genCodeMessageFieldMergeFrom2(typeName, fields, helper)
 
     // func copyFrom
-    genCodeMessageFieldCopyFrom2(typeName, fields, helper)
+    // genCodeMessageFieldCopyFrom2(typeName, fields, helper)
 
     // func clone
-    genCodeMessageFieldClone(typeName, helper)
+    // genCodeMessageFieldClone(typeName, helper)
 
     // func unpack
-    genCodeMessageFieldUnpack2(typeName, fields, helper)
+    // genCodeMessageFieldUnpack2(typeName, fields, helper)
 
     // func check
-    genCodeMessageFieldCheck2(fields, helper)
+    // genCodeMessageFieldCheck2(fields, helper)
 
     // func pack
-    genCodeMessageFieldPack2(fields, helper)
+    // genCodeMessageFieldPack2(fields, helper)
 
     // func toString
-    genCodeMessageFieldToString2(fields, helper)
+    // genCodeMessageFieldToString2(fields, helper)
 
     // impl interface
-    append(getImplIterfaceApi(typeName))
+    // append(getImplIterfaceApi(typeName))
 
     // end
     append("}\n")
 
     // message builder
-    genCodeMessageBuilder2(typeName, fields, helper)
+    // genCodeMessageBuilder2(typeName, fields, helper)
 }
