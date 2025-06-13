@@ -2,14 +2,18 @@ package p0
 
 import std.collection.*
 import protobuf.*
+import protobuf.gen.*
+let file_example: DescFile = fileDesc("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")
 
-public class Person {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
+let PersonSchema: DescMessage = messageDesc<Person>(file_example, 0, [])
+
+public class Person <: Message {
+    private var p_name: ?String
+    private var p_id: ?Int32
+    private var p_email: ?String
     public let phones: ArrayList<Phone>
     public let socialAccounts: ArrayList<SocialAccount>
-    public let associates: MapField<String, String>
+    public let associates: HashMap<String, String>
 
     public init(
         name!: String = "",
@@ -24,19 +28,21 @@ public class Person {
         this.p_email = email
         this.phones = ArrayList<Phone>(phones)
         this.socialAccounts = ArrayList<SocialAccount>(socialAccounts)
-        this.associates = MapField<String, String>(associates)
+        this.associates = HashMap<String, String>(associates)
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; } }
+    public mut prop name: String { get() { p_name.getOrThrow() } set(_v) { p_name = _v; } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; } }
+    public mut prop id: Int32 { get() { p_id.getOrThrow() } set(_v) { p_id = _v; } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; } }
+    public mut prop email: String { get() { p_email.getOrThrow() } set(_v) { p_email = _v; } }
 }
 
-public class Phone {
-    private var p_phoneType: PhoneType0
-    private var p_phoneNumber: String
+let PhoneSchema: DescMessage = messageDesc<Phone>(file_example, 1, [])
+
+public class Phone <: Message {
+    private var p_phoneType: ?PhoneType0
+    private var p_phoneNumber: ?String
 
     public init(
         phoneType!: PhoneType0 = PhoneType0.empty(),
@@ -46,12 +52,14 @@ public class Phone {
         this.p_phoneNumber = phoneNumber
     }
 
-    public mut prop phoneType: PhoneType0 { get() { p_phoneType } set(_v) { p_phoneType = _v; } }
+    public mut prop phoneType: PhoneType0 { get() { p_phoneType.getOrThrow() } set(_v) { p_phoneType = _v; } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber.getOrThrow() } set(_v) { p_phoneNumber = _v; } }
 }
 
-public class SocialAccount {
+let SocialAccountSchema: DescMessage = messageDesc<SocialAccount>(file_example, 2, [])
+
+public class SocialAccount <: Message {
     private var p_account: SocialAccount_Oneof_Account
 
     public init(
@@ -170,7 +178,9 @@ public enum Example_Kind <: Enum<Example_Kind> {
 public class Example {
 }
 
-public class A {
+let ASchema: DescMessage = messageDesc<A>(file_example, 4, [])
+
+public class A <: Message {
     public let kind: ArrayList<Kind>
 
     public init(

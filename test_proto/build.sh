@@ -1,4 +1,4 @@
-(cd src/protoc && cjpm build -i --output protoc-gen-cj && cjpm install --name protoc-gen-cj --skip-build)
+(cd src/protoc && cjpm build -V --output protoc-gen-cj && cjpm install --name protoc-gen-cj --skip-build)
 
 if [ $? -ne 0 ]; then
     exit 1

@@ -4,10 +4,14 @@ import std.collection.*
 import protobuf.*
 import p0.p1 as pkg_p0_p1
 import p0.p1.*
+import protobuf.gen.*
+let file_computer: DescFile = fileDesc("Cg5jb21wdXRlci5wcm90bxICcDAaD2NvbXBvbmVudC5wcm90byI8CghDb21wdXRlchISCgRuYW1lGAEgASgJUgRuYW1lEhwKA2NwdRgCIAEoCzIKLnAwLnAxLkNQVVIDY3B1IjcKA0NQVRISCgROYW1lGAEgASgJUgROYW1lEhwKCUZyZXF1ZW5jeRgCIAEoA1IJRnJlcXVlbmN5KiIKCVBob25lVHlwZRIKCgZNT0JJTEUQABIJCgVGSVhFRBABQhdaFXByb3RvYnVmL2ltcG9ydDtwcm90b0qyAwoGEgQAABIBCggKAQwSAwAAEgoICgEIEgMBACwKCQoCCAsSAwEALAoICgECEgMCAAsKCQoCAwASAwMAGQoKCgIEABIEBQAIAQoKCgMEAAESAwUIEAoLCgQEAAIAEgMGAhIKDAoFBAACAAUSAwYCCAoMCgUEAAIAARIDBgkNCgwKBQQAAgADEgMGEBEKCwoEBAACARIDBwIUCgwKBQQAAgEGEgMHAgsKDAoFBAACAQESAwcMDwoMCgUEAAIBAxIDBxITCgoKAgQBEgQKAA0BCgoKAwQBARIDCggLCgsKBAQBAgASAwsCEgoMCgUEAQIABRIDCwIICgwKBQQBAgABEgMLCQ0KDAoFBAECAAMSAwsQEQoLCgQEAQIBEgMMAhYKDAoFBAECAQUSAwwCBwoMCgUEAQIBARIDDAgRCgwKBQQBAgEDEgMMFBUKCgoCBQASBA8AEgEKCgoDBQABEgMPBQ4KCwoEBQACABIDEAgTCgwKBQUAAgABEgMQCA4KDAoFBQACAAISAxAREgoLCgQFAAIBEgMRCBIKDAoFBQACAQESAxEIDQoMCgUFAAIBAhIDERARYgZwcm90bzM")
 
-public class Computer {
-    private var p_name: String
-    private var p_cpu: pkg_p0_p1.CPU
+let ComputerSchema: DescMessage = messageDesc<Computer>(file_computer, 0, [])
+
+public class Computer <: Message {
+    private var p_name: ?String
+    private var p_cpu: ?pkg_p0_p1.CPU
 
     public init(
         name!: String = "",
@@ -17,14 +21,16 @@ public class Computer {
         this.p_cpu = (cpu)
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; } }
+    public mut prop name: String { get() { p_name.getOrThrow() } set(_v) { p_name = _v; } }
 
-    public mut prop cpu: pkg_p0_p1.CPU { get() { p_cpu.getOrDefault(this) } set(_v) { p_cpu.set(this, _v); } }
+    public mut prop cpu: pkg_p0_p1.CPU { get() { p_cpu.getOrThrow() } set(_v) { p_cpu = _v; } }
 }
 
-public class CPU {
-    private var p_name: String
-    private var p_frequency: Int64
+let CPUSchema: DescMessage = messageDesc<CPU>(file_computer, 1, [])
+
+public class CPU <: Message {
+    private var p_name: ?String
+    private var p_frequency: ?Int64
 
     public init(
         name!: String = "",
@@ -34,9 +40,9 @@ public class CPU {
         this.p_frequency = frequency
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; } }
+    public mut prop name: String { get() { p_name.getOrThrow() } set(_v) { p_name = _v; } }
 
-    public mut prop frequency: Int64 { get() { p_frequency } set(_v) { p_frequency = _v; } }
+    public mut prop frequency: Int64 { get() { p_frequency.getOrThrow() } set(_v) { p_frequency = _v; } }
 }
 
 public enum PhoneType <: Enum<PhoneType> {
