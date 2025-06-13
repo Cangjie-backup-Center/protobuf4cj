@@ -72,9 +72,8 @@ cjpm build
 # 编译protobuf-gen-cj插件
 cd src/protoc
 cjpm build --output protoc-gen-cj
-
 # 安装protobuf-gen-cj插件
-cjpm install --name protoc-gen-cj
+cjpm install --name protoc-gen-cj --skip-build
 ```
 
 ### 示例
