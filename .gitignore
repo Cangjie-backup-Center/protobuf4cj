@@ -14,3 +14,12 @@
 **/*.cj.macrocall
 **/ability_mainability_entry.cj
 **/module_**_entry.cj
+
+.cache
+.vscode
+target
+test_proto
+tmp
+cjpm.lock
+/test
+build-script-cache
