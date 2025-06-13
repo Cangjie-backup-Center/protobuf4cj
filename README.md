@@ -23,9 +23,9 @@
 
 软件目前主要分为 protobuf, protoc 两个部分
 
-- `protobuf` 提供 Protocol Buffers 编解码能力
+- `protobuf` 提供 Protocol Buffers 编解码能力 , 是pb代码的运行时依赖
 
-- `protoc` 提供 `protoc-gen-cj`, 一个 google protoc 的 plugin, 用于使用protoc命令将`.proto`文件编译为仓颉代码
+- `protoc` 提供 `protoc-gen-cj`, 一个 google protoc 的 plugin, 用于使用protoc命令将`.proto`文件编译为仓颉代码(.pb.cj)
 
 ```text
  protobuf:
@@ -45,7 +45,7 @@
 │   ├── design.md
 │   ├── feature_api.md
 ├── src
-│   ├── protobuf # protobuf核心功能
+│   ├── protobuf # protobuf runtime
 │   ├── google   # protoc依赖项
 │   ├── protoc   # protoc-gen-cj插件
 └── test
@@ -65,7 +65,16 @@
 ### 编译
 
 ```bash
+# 编译protobuf4cj运行时
 cjpm build
+
+# 默认不编译protobuf-gen-cj插件
+# 编译protobuf-gen-cj插件
+cd src/protoc
+cjpm build --output protoc-gen-cj
+
+# 安装protobuf-gen-cj插件
+cjpm install --name protoc-gen-cj
 ```
 
 ### 示例
@@ -110,16 +119,12 @@ main() {
 
 ### 使用说明
 
-- `src/protoc`模块会生成一个二进制`protoc` 此exe实际名称应为`protoc-gen-cj` 但`protoc-gen-cj`不能作为输出名称
 - `protoc-gen-cj`是[google protobuf compiler](https://github.com/protocolbuffers/protobuf)的插件
 - `google protobuf compiler`提供了一个命令行工具`protoc` 用以将`proto`文件转换为各种语言的源码
 - 只需将`protoc-gen-cj`放置在任何`PATH`路径 `protoc`即可调用cj能力
 
 1. 安装[google protobuf compiler](https://github.com/protocolbuffers/protobuf#protocol-compiler-installation)
 1. 安装`protoc-gen-cj`插件
-   - 由于各种环境下对编译输出路径的重定向 此处只说明手动安装方式
-   - 将编译生成的`protoc`手动重命名为`protoc-gen-cj` (windows保留exe后缀名)
-   - 将`protoc-gen-cj`放置到任何`PATH`路径下
 1. 使用`protoc`命令将`proto`文件编译为`*.pb.cj`文件: `protoc --cj_out . xxx.proto` (其他选项参考`protoc`帮助)
 1. 在你的项目中导入`*.pb.cj`文件 并引用`protobuf`库
 1. 如需其他格式的序列化操作 参考[protobuf-format-cj](https://gitcode.com/Cangjie-TPC/protobuf-format-cj/)
