@@ -132,7 +132,7 @@ func genCodeMessageFieldClass2(typeName: String, fields: RepeatedMessage<FieldDe
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {\n")
+    append("public class ${typeName} {\n")
 
     for (field in fields where !field.hasOneofIndex) {
         append("    ${getFieldVarDefine2(field)}\n")
