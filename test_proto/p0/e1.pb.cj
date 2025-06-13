@@ -1,4 +1,4 @@
-package default
+package p0
 
 import std.collection.*
 import protobuf.*
