@@ -637,26 +637,7 @@ func namedParseSrc(name: String, src: String, field: FieldDescriptorProto) {
 func getImplEmptyMessage(typeName: String) {
 """
 
-public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
-    public init() { m_innerInit() }
-    protected func m_size(): Int64 { 0 }
-    protected func m_hashCode(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public operator func !=(src: ${typeName}): Bool { !(this == src) }
-    public operator func ==(src: ${typeName}): Bool { hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields }
-    public func mergeFrom(src: ${typeName}): Unit { if(!src.unknownFields.isEmpty()) { unknownFields.appendAll(src.unknownFields) } }
-    public func copyFrom(src: ${typeName}): ${typeName} { m_innerCopyFrom(src); return this }
-    public func clone(): ${typeName} { return ${typeName}().copyFrom(this) }
-    public func unpack<T>(src: T): Unit where T <: BytesReader { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
-    public func pack<T>(out: T): Unit where T <: BytesWriter { m_unknown(out) }
-    public func toString(): String { "{}" }
-    public func packi(out: BytesWriter) { pack(out) }
-    public func unpacki(src: BytesReader) { unpack(src) }
-
-    public static func empty() { ${typeName}() }
-    public static func fromBytes(src: Collection<Byte>) { let m = ${typeName}(); m.unpack(src); m }
-    public static func fromBytes(src: BytesReader) { let m = ${typeName}(); m.unpack(src); m }
+public class ${typeName} {
 }
 """
 }

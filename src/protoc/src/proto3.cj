@@ -9,9 +9,9 @@ package protoc
 func getFieldVarDefine(field: FieldDescriptorProto) {
     match {
         case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "public let ${field.propName}: ${field.typeName}"
-        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "public let ${field.propName}: RepeatedMessage<${field.shortTypeName}>"
-        case field.label == LABEL_REPEATED => "public let ${field.propName}: RepeatedField<${typeConvert(field)}>"
-        case field.type_ == TYPE_MESSAGE => "private var p_${field.name}: PbMessage<${field.shortTypeName}>"
+        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "public let ${field.propName}: ArrayList<${field.shortTypeName}>"
+        case field.label == LABEL_REPEATED => "public let ${field.propName}: ArrayList<${typeConvert(field)}>"
+        case field.type_ == TYPE_MESSAGE => "private var p_${field.name}: ${field.shortTypeName}"
         case _ => "private var p_${field.name}: ${typeConvert(field)}"
     }
 }
@@ -32,10 +32,10 @@ func getFieldVarInit(field: FieldDescriptorProto) {
     let name = field.propName
     match {
         case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "${name} = ${field.typeName}(${name})"
-        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "${name} = RepeatedMessage<${field.shortTypeName}>(${name})"
-        case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "${name} = RepeatedField<BytesSlice>(${name}.size) { _i => BytesSlice(${name}[_i]) }"
-        case field.label == LABEL_REPEATED => "${name} = RepeatedField<${typeConvert(field)}>(${name})"
-        case field.type_ == TYPE_MESSAGE => "p_${field.name} = PbMessage<${field.shortTypeName}>(${name})"
+        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "${name} = ArrayList<${field.shortTypeName}>(${name})"
+        case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "${name} = ArrayList<Array<Byte>>(${name}.size) { _i => (${name}[_i]) }"
+        case field.label == LABEL_REPEATED => "${name} = ArrayList<${typeConvert(field)}>(${name})"
+        case field.type_ == TYPE_MESSAGE => "p_${field.name} = (${name})"
         case _ => "p_${field.name} = ${name}"
     }
 }
@@ -285,10 +285,10 @@ func getFieldOneofPropSetExpr(typeName: String, name: String, field: FieldDescri
     let set = "p_${name} = ${typeName}_Oneof_${titleCase(name)}.${enumCase(field.name)}(_v)"
 
     if (field.type_ == TYPE_MESSAGE) {
-        return "m_assign(p_${name}, _v); ${set}; markDirty()"
+        return " ${set}; "
     }
 
-    return "m_assign(p_${name}); ${set}; markDirty()"
+    return " ${set}; "
 }
 
 /* message class and member variable define */
@@ -337,39 +337,8 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
         append("        this.p_${name} = ${getMessagePropName(name)}\n")
     }
 
-    append("        m_init()\n")
     append("    }\n")
 
-    /* init from builder */
-    append("\n    public init(src: ${typeName}__Builder) {\n")
-    for (field in fields where !field.hasOneofIndex) {
-        append("        this.${getFieldVarInitSrc(field)}\n")
-    }
-
-    for ((name, _) in helper.oneofDecl) {
-        append("        this.p_${name} = src.${getMessagePropName(name)}\n")
-    }
-
-    append("        m_init()\n")
-    append("    }\n")
-
-    /* m_init */
-    append("\n    private func m_init() {\n")
-
-    for (field in fields where !field.hasOneofIndex) {
-        if (field.label == LABEL_REPEATED) {
-            append("        m_init(${field.propName})\n")
-        } else if (field.type_ == TYPE_MESSAGE) {
-            append("        if (let Some(_v) <- p_${field.name}.data) { m_init(_v) }\n")
-        }
-    }
-
-    for ((name, _) in helper.oneofDecl) {
-        append("        m_init(p_${name})\n")
-    }
-
-    append("        m_innerInit()\n")
-    append("    }\n")
 }
 
 /* message props define */
@@ -383,16 +352,16 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
 
         append("\n")
         if (field.type_ == TYPE_MESSAGE) {
-            append("    public mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); markDirty() } }\n")
+            append("    public mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); } }\n")
         } else {
-            append("    public mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; markDirty() } }\n")
+            append("    public mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; } }\n")
         }
     }
 
     // oneof field props
     for ((name, ofields) in helper.oneofDecl) {
         append("\n")
-        append("    public mut prop ${getMessagePropName(name)}: ${typeName}_Oneof_${titleCase(name)} { get() { p_${name} } set(_v) { m_assign(p_${name}, _v); p_${name} = _v; markDirty() } }\n")
+        append("    public mut prop ${getMessagePropName(name)}: ${typeName}_Oneof_${titleCase(name)} { get() { p_${name} } set(_v) { p_${name} = _v; } }\n")
         for (field in ofields) {
             append("\n")
             append("    public prop has${titleCase(field.name)}: Bool { get() { match(p_${name}) { case ${enumCase(field.name)}(_) => true case _ => false } } }\n")

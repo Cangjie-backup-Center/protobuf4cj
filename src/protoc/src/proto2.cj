@@ -19,7 +19,7 @@ func getFieldVarDefine2(field: FieldDescriptorProto) {
 
     match {
         case field.label == LABEL_REPEATED => getFieldVarDefine(field)
-        case field.type_ == TYPE_MESSAGE => "private var p_${field.name}: PbMessage<${field.typeName}>"
+        case field.type_ == TYPE_MESSAGE => "private var p_${field.name}: ?${field.typeName}"
         case _ => "private var p_${field.name}: ?${typeConvert(field)}"
     }
 }
@@ -36,7 +36,7 @@ func getFieldVarDefault2(field: FieldDescriptorProto) {
 func getFieldVarInit2(field: FieldDescriptorProto) {
     match {
         case field.label == LABEL_REPEATED => getFieldVarInit(field)
-        case field.type_ == TYPE_MESSAGE => "p_${field.name} = PbMessage<${field.typeName}>(${field.propName})"
+        case field.type_ == TYPE_MESSAGE => "p_${field.name} = (${field.propName})"
         case field.hasDefaultValue => let pn = field.propName; "p_${field.name} = if (${pn} != ${field.defaultValue}) { ${pn} } else { None }"
         case _ => "p_${field.name} = ${field.propName}"
     }
@@ -173,39 +173,8 @@ func genCodeMessageFieldInit2(typeName: String, fields: RepeatedMessage<FieldDes
         append("        this.p_${name} = ${getMessagePropName(name)}\n")
     }
 
-    append("        m_init()\n")
     append("    }\n")
 
-    /* init from builder */
-    append("\n    public init(src: ${typeName}__Builder) {\n")
-    for (field in fields where !field.hasOneofIndex) {
-        append("        this.${getFieldVarInitSrc2(field)}\n")
-    }
-
-    for ((name, _) in helper.oneofDecl) {
-        append("        this.p_${name} = src.${getMessagePropName(name)}\n")
-    }
-
-    append("        m_init()\n")
-    append("    }\n")
-
-    /* m_init */
-    append("\n    private func m_init() {\n")
-
-    for (field in fields where !field.hasOneofIndex) {
-        if (field.label == LABEL_REPEATED) {
-            append("        m_init(${field.propName})\n")
-        } else if (field.type_ == TYPE_MESSAGE) {
-            append("        if (let Some(_v) <- p_${field.name}.data) { m_init(_v) }\n")
-        }
-    }
-
-    for ((name, _) in helper.oneofDecl) {
-        append("        m_init(${getMessagePropName(name)})\n")
-    }
-
-    append("        m_innerInit()\n")
-    append("    }\n")
 }
 
 /* message props define */
@@ -232,7 +201,7 @@ func genCodeMessageFieldProps2(typeName: String, fields: RepeatedMessage<FieldDe
     // oneof field props
     for ((name, ofields) in helper.oneofDecl) {
         append("\n")
-        append("    public mut prop ${getMessagePropName(name)}: ${typeName}_Oneof_${titleCase(name)} { get() { p_${name} } set(_v) { m_assign(p_${name}, _v); p_${name} = _v; markDirty() } }\n")
+        append("    public mut prop ${getMessagePropName(name)}: ${typeName}_Oneof_${titleCase(name)} { get() { p_${name} } set(_v) { p_${name} = _v; } }\n")
         for (field in ofields) {
             append("\n")
             append("    public prop has${titleCase(field.name)}: Bool { get() { match(p_${name}) { case ${enumCase(field.name)}(_) => true case _ => false } } }\n")
