@@ -5,6 +5,7 @@
 package protobuf
 
 internal import std.collection.*
+internal import std.sort.*
 
 public type Tag = UInt32
 public type WireNum = UInt8

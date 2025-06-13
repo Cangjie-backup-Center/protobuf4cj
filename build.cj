@@ -22,7 +22,7 @@ main(): Int64 {
         // case "pre-install" => stagePreInstall()
         // case "post-install" => stagePreInstall()
         // case "pre-build" => stagePreBuild()
-        case "post-build" => stagePostBuild()
+        // case "post-build" => stagePostBuild()
         // case "pre-clean" => stagePreClean()
         // case "post-clean" => stagePostClean()
         case _ => 0

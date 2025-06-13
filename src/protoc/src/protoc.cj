@@ -13,6 +13,7 @@ internal import google.protobuf.compiler.*
 internal import protobuf.*
 internal import std.collection.*
 internal import std.unicode.*
+internal import std.sort.*
 
 /**
  * The Function is cj_generator
@@ -38,7 +39,6 @@ public func cj_generator(input: Array<UInt8>): Array<UInt8> {
     let filePackage = HashMap<String, String>()
     // Processing files that require code generation
     for (desc in req.protoFile) {
-        eprintln("b64 protoFile: ${toBase64String(desc.pack())}")
         if(!desc.hasPackage){
             desc.package_ = "default"
         }
@@ -152,7 +152,7 @@ class GenCodeHelper {
 
         packages.add(pkgPrefix)
         for (pkg in deps) { packages.add(".${pkg}.") }
-        packages.sortBy { a, b => if (a == b) { Ordering.EQ } else if (a < b) { Ordering.GT } else { Ordering.LT } }
+        sort(packages, by:{ a, b => if (a == b) { Ordering.EQ } else if (a < b) { Ordering.GT } else { Ordering.LT } })
     }
 
     /* set enum/message type name */
@@ -271,7 +271,6 @@ func fileProcess(desc: FileDescriptorProto, deps: HashSet<String>, file: CodeGen
 
     // all message
     for (msg in desc.messageType) {
-        eprintln("b64 protoFile.messageType: ${toBase64String(msg.pack())}")
         genCodeMessage(msg, helper)
     }
 

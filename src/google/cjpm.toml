@@ -6,7 +6,7 @@
   description = "google.protobuf cj translation"
   link-option = ""
   name = "google"
-  output-type = "static"
+  output-type = "dynamic"
   override-compile-option = "-O2"
   src-dir = "src"
   target-dir = "../../target"
