@@ -678,7 +678,7 @@ func genCodeMessageBuilder(typeName: String, fields: RepeatedMessage<FieldDescri
 /* Schema */
 func genSchema(typeName: String, helper: GenCodeHelper){
     let info = helper.schemas[typeName]
-    helper.outbuf.append("\nlet ${typeName}Schema: DescMessage = messageDesc<${typeName}>(file_${info.file.shortName}, ${info.path}, ${info.paths})\n")
+    helper.outbuf.append("\npublic let ${typeName}Schema: DescMessage = messageDesc<${typeName}>(file_${info.file.shortName}, ${info.path}, ${info.paths})\n")
 }
 
 /* gen proto3 message codes */

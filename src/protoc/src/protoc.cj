@@ -314,7 +314,8 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
 
     // DescFile
     append("import protobuf.gen.*\n")
-    append('let file_${desc.shortName}: DescFile = fileDesc("${Base64Util.urlEncode(desc.pack())}")\n')
+    let dependencies = desc.dependency |> map{d=>"file_${d[..d.size-6]}"} |> collectString(delimiter: ",")
+    append('public let file_${desc.shortName}: DescFile = fileDesc("${Base64Util.urlEncode(desc.pack())}", [${dependencies}])\n')
 }
 
 func genCodeMessageExtension(typeName: String, extensions: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
