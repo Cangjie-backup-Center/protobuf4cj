@@ -1,0 +1,8 @@
+syntax = "proto3";
+option go_package = "protobuf/import;proto";
+package p0.p1;
+
+message CPU {
+  string Name = 1;
+  int64 Frequency = 2;
+}
