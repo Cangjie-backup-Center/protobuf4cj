@@ -11,8 +11,8 @@ func getFieldVarDefine(field: FieldDescriptorProto) {
         case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "public let ${field.propName}: ${field.typeName}"
         case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "public let ${field.propName}: ArrayList<${field.shortTypeName}>"
         case field.label == LABEL_REPEATED => "public let ${field.propName}: ArrayList<${typeConvert(field)}>"
-        case field.type_ == TYPE_MESSAGE => "private var p_${field.name}: ${field.shortTypeName}"
-        case _ => "private var p_${field.name}: ${typeConvert(field)}"
+        case field.type_ == TYPE_MESSAGE => "private var p_${field.name}: ?${field.shortTypeName}"
+        case _ => "private var p_${field.name}: ?${typeConvert(field)}"
     }
 }
 
@@ -296,7 +296,7 @@ func genCodeMessageFieldClass(typeName: String, fields: RepeatedMessage<FieldDes
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("public class ${typeName} {\n")
+    append("public class ${typeName} <: Message {\n")
 
     for (field in fields where !field.hasOneofIndex) {
         append("    ${getFieldVarDefine(field)}\n")
@@ -352,9 +352,9 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
 
         append("\n")
         if (field.type_ == TYPE_MESSAGE) {
-            append("    public mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); } }\n")
+            append("    public mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrThrow() } set(_v) { ${pName} = _v; } }\n")
         } else {
-            append("    public mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; } }\n")
+            append("    public mut prop ${name}: ${typeConvert(field)} { get() { ${pName}.getOrThrow() } set(_v) { ${pName} = _v; } }\n")
         }
     }
 
@@ -675,9 +675,17 @@ func genCodeMessageBuilder(typeName: String, fields: RepeatedMessage<FieldDescri
     append("}\n")
 }
 
+/* Schema */
+func genSchema(typeName: String, helper: GenCodeHelper){
+    let info = helper.schemas[typeName]
+    helper.outbuf.append("\nlet ${typeName}Schema: DescMessage = messageDesc<${typeName}>(file_${info.file.shortName}, ${info.path}, ${info.paths})\n")
+}
+
 /* gen proto3 message codes */
 func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
     let append: (String) -> Unit = helper.outbuf.append
+
+    genSchema(typeName,helper)
 
     // class and member variable define
     genCodeMessageFieldClass(typeName, fields, helper)

@@ -8,7 +8,7 @@
   name = "protoc"
   output-type = "executable"
   compile-option = ""
-  override-compile-option = "-O2 -Woff unused"
+  override-compile-option = " -Woff unused"
   src-dir = "src"
   target-dir = "../../target"
   version = "1.0.0"

@@ -136,6 +136,8 @@ class GenCodeHelper {
     /* all packages prefix */
     let packages = ArrayList<String>()
 
+    let schemas: HashMap<String, DescInfo> = HashMap()
+
     /* file level gencode context. */
     GenCodeHelper (package_: String, deps: HashSet<String>, fileName: String,
         let proto2: Bool
@@ -209,7 +211,7 @@ class GenCodeHelper {
 
         setFieldsTypeName(f.mapEntry)
 
-        let mapTypeName = if (f.mapEntry[1].type_ == TYPE_MESSAGE) { "MapMessage" } else { "MapField" }
+        let mapTypeName = if (f.mapEntry[1].type_ == TYPE_MESSAGE) { "MapMessage" } else { "HashMap" }
         "${mapTypeName}<${typeConvert(f.mapEntry[0])}, ${typeConvert(f.mapEntry[1])}>"
     }
 
@@ -270,7 +272,9 @@ func fileProcess(desc: FileDescriptorProto, deps: HashSet<String>, file: CodeGen
     genCodeHeader(desc, deps, helper)
 
     // all message
-    for (msg in desc.messageType) {
+    for (i in 0..desc.messageType.size) {
+        let msg = desc.messageType[i]
+        helper.schemas.add(helper.getNestedTypeName(msg.name), DescInfo(desc,msg,i,ArrayList<Int>()))
         genCodeMessage(msg, helper)
     }
 
@@ -307,6 +311,10 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
         append("import ${pkg} as pkg_${pkg.replace(".","_")}\n")
         append("import ${pkg}.*\n")
     }
+
+    // DescFile
+    append("import protobuf.gen.*\n")
+    append('let file_${desc.shortName}: DescFile = fileDesc("${Base64Util.urlEncode(desc.pack())}")\n')
 }
 
 func genCodeMessageExtension(typeName: String, extensions: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
@@ -317,12 +325,19 @@ func genCodeMessage(msg: DescriptorProto, helper: GenCodeHelper): Unit {
     let typeName = helper.getNestedTypeName(msg.name)
     let fields = msg.field
     let extensions = msg.extension
+    let descInfo = helper.schemas[typeName]
 
     // nested push
     helper.nestedPush(msg.name)
 
     // gen nested message
-    for (m in msg.nestedType) { genCodeMessage(m, helper) }
+    for (i in 0..msg.nestedType.size) {
+        let m = msg.nestedType[i]
+        let paths = ArrayList<Int64>(descInfo.paths)
+        paths.add(i)
+        helper.schemas.add(helper.getNestedTypeName(m.name),DescInfo(descInfo.file,m,descInfo.path,paths))
+        genCodeMessage(m, helper)
+    }
 
     // gen nested enum
     for (e in msg.enumType) { genCodeEnum(e, helper) }

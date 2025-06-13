@@ -1,6 +1,6 @@
 package protobuf.gen
 
-func fileDesc(b64: String, imports: Array<DescFile>): DescFile {
+public func fileDesc(b64: String, imports: Array<DescFile>): DescFile {
     let root = FileDescriptorProto.fromBytes(Base64Util.urlDecode2Byte(b64))
     //   root.messageType.forEach(restoreJsonNames) // TODO
     for (i in imports) {
