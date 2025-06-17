@@ -9,20 +9,20 @@ package protoc
 func getFieldVarDefine(field: FieldDescriptorProto) {
     match {
         case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "public let ${field.propName}: ${field.typeName}"
-        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "public let ${field.propName}: ArrayList<${field.shortTypeName}>"
-        case field.label == LABEL_REPEATED => "public let ${field.propName}: ArrayList<${typeConvert(field)}>"
-        case field.type_ == TYPE_MESSAGE => "private var p_${field.name}: ?${field.shortTypeName}"
-        case _ => "private var p_${field.name}: ?${typeConvert(field)}"
+        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "public let ${field.propName}: RepeatedWrapper<${field.shortTypeName}>"
+        case field.label == LABEL_REPEATED => "public let ${field.propName}: RepeatedWrapper<${typeConvert(field)}>"
+        case field.type_ == TYPE_MESSAGE => "public var ${field.name}: ${field.shortTypeName}"
+        case _ => "public var ${field.name}: ${typeConvert(field)}"
     }
 }
 
 /* field variable default */
 func getFieldVarDefault(field: FieldDescriptorProto) {
     match {
-        case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "Array<(${field.typeName[field.typeName.indexOf("<").getOrThrow() + 1 .. field.typeName.size - 1]})> = []"
+        case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "MapWrapper<${field.typeName[field.typeName.indexOf("<").getOrThrow() + 1 .. field.typeName.size - 1]}> = MapWrapper()"
         case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "Array<Bytes> = []"
-        case field.label == LABEL_REPEATED => "Array<${typeConvert(field)}> = []"
-        case field.type_ == TYPE_MESSAGE => "?${field.shortTypeName} = None"
+        case field.label == LABEL_REPEATED => "RepeatedWrapper<${typeConvert(field)}> = RepeatedWrapper()"
+        case field.type_ == TYPE_MESSAGE => "${field.shortTypeName} = ${field.shortTypeName}()"
         case _ => "${typeConvert(field)} = ${initValue(field)}"
     }
 }
@@ -31,12 +31,12 @@ func getFieldVarDefault(field: FieldDescriptorProto) {
 func getFieldVarInit(field: FieldDescriptorProto) {
     let name = field.propName
     match {
-        case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "${name} = ${field.typeName}(${name})"
-        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "${name} = ArrayList<${field.shortTypeName}>(${name})"
-        case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "${name} = ArrayList<Array<Byte>>(${name}.size) { _i => (${name}[_i]) }"
-        case field.label == LABEL_REPEATED => "${name} = ArrayList<${typeConvert(field)}>(${name})"
-        case field.type_ == TYPE_MESSAGE => "p_${field.name} = (${name})"
-        case _ => "p_${field.name} = ${name}"
+        case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "${name} = ${name}"
+        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "${name} = ${name}"
+        case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "${name} = ${name}"
+        case field.label == LABEL_REPEATED => "${name} = ${name}"
+        case field.type_ == TYPE_MESSAGE => "${field.name} = ${name}"
+        case _ => "${name} = ${name}"
     }
 }
 
@@ -303,7 +303,7 @@ func genCodeMessageFieldClass(typeName: String, fields: RepeatedMessage<FieldDes
     }
 
     for ((name, _) in helper.oneofDecl) {
-        append("    private var p_${name}: ${typeName}_Oneof_${titleCase(name)}\n")
+        append("    public var ${name}: ${typeName}_Oneof_${titleCase(name)}\n")
     }
 }
 
@@ -334,7 +334,7 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
     }
 
     for ((name, _) in helper.oneofDecl) {
-        append("        this.p_${name} = ${getMessagePropName(name)}\n")
+        append("        this.${name} = ${getMessagePropName(name)}\n")
     }
 
     append("    }\n")
@@ -681,6 +681,21 @@ func genSchema(typeName: String, helper: GenCodeHelper){
     helper.outbuf.append("\npublic let ${typeName}Schema: DescMessage = messageDesc<${typeName}>(file_${info.file.shortName}, ${info.path}, ${info.paths})\n")
 }
 
+/* String props Setter */
+func genStringFieldSetter(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
+    let append: (String) -> Unit = helper.outbuf.append
+
+    // normal field props
+    for (field in fields where !field.hasOneofIndex && field.label != LABEL_REPEATED) {
+        let name = field.propName
+
+        append("\n")
+        if (field.type_ == TYPE_STRING) {
+            append("    public func set${name.toAsciiTitle()}(v:String): Unit { this.${name} = v }\n")
+        }
+    }
+}
+
 /* gen proto3 message codes */
 func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
     let append: (String) -> Unit = helper.outbuf.append
@@ -693,8 +708,11 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     // init define
     genCodeMessageFieldInit(typeName, fields, helper)
 
+    // String props Setter
+    genStringFieldSetter(typeName, fields, helper)
+
     // props define
-    genCodeMessageFieldProps(typeName, fields, helper)
+    // genCodeMessageFieldProps(typeName, fields, helper)
 
     // func m_size
     // genCodeMessageFieldSize(fields, helper)
