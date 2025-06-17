@@ -10,39 +10,37 @@ public let file_computer: DescFile = fileDesc("Cg5jb21wdXRlci5wcm90bxICcDAaD2Nvb
 public let ComputerSchema: DescMessage = messageDesc<Computer>(file_computer, 0, [])
 
 public class Computer <: Message {
-    private var p_name: ?String
-    private var p_cpu: ?pkg_p0_p1.CPU
+    public var name: String
+    public var cpu: pkg_p0_p1.CPU
 
     public init(
         name!: String = "",
-        cpu!: ?pkg_p0_p1.CPU = None
+        cpu!: pkg_p0_p1.CPU = pkg_p0_p1.CPU()
     ) {
-        this.p_name = name
-        this.p_cpu = (cpu)
+        this.name = name
+        this.cpu = cpu
     }
 
-    public mut prop name: String { get() { p_name.getOrThrow() } set(_v) { p_name = _v; } }
+    public func setName(v:String): Unit { this.name = v }
 
-    public mut prop cpu: pkg_p0_p1.CPU { get() { p_cpu.getOrThrow() } set(_v) { p_cpu = _v; } }
 }
 
 public let CPUSchema: DescMessage = messageDesc<CPU>(file_computer, 1, [])
 
 public class CPU <: Message {
-    private var p_name: ?String
-    private var p_frequency: ?Int64
+    public var name: String
+    public var frequency: Int64
 
     public init(
         name!: String = "",
         frequency!: Int64 = 0
     ) {
-        this.p_name = name
-        this.p_frequency = frequency
+        this.name = name
+        this.frequency = frequency
     }
 
-    public mut prop name: String { get() { p_name.getOrThrow() } set(_v) { p_name = _v; } }
+    public func setName(v:String): Unit { this.name = v }
 
-    public mut prop frequency: Int64 { get() { p_frequency.getOrThrow() } set(_v) { p_frequency = _v; } }
 }
 
 public enum PhoneType <: Enum<PhoneType> {

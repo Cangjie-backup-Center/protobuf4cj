@@ -1,0 +1,29 @@
+package default
+
+import std.collection.*
+import protobuf.*
+import protobuf.gen.*
+public let file_e1: DescFile = fileDesc("CghlMS5wcm90bxIHZGVmYXVsdCJDCgdQZXJzb24xEhIKBG5hbWUYASABKAlSBG5hbWUSDgoCaWQYAiABKAVSAmlkEhQKBWVtYWlsGAMgASgJUgVlbWFpbErPAQoGEgQAAAYBCggKAQwSAwAAEgoKCgIEABIEAgAGAQoKCgMEAAESAwIIDwoLCgQEAAIAEgMDBBQKDAoFBAACAAUSAwMECgoMCgUEAAIAARIDAwsPCgwKBQQAAgADEgMDEhMKCwoEBAACARIDBAQRCgwKBQQAAgEFEgMEBAkKDAoFBAACAQESAwQKDAoMCgUEAAIBAxIDBA8QCgsKBAQAAgISAwUEFQoMCgUEAAICBRIDBQQKCgwKBQQAAgIBEgMFCxAKDAoFBAACAgMSAwUTFGIGcHJvdG8z", [])
+
+public let Person1Schema: DescMessage = messageDesc<Person1>(file_e1, 0, [])
+
+public class Person1 <: Message {
+    public var name: String
+    public var id: Int32
+    public var email: String
+
+    public init(
+        name!: String = "",
+        id!: Int32 = Int32(0),
+        email!: String = ""
+    ) {
+        this.name = name
+        this.id = id
+        this.email = email
+    }
+
+    public func setName(v:String): Unit { this.name = v }
+
+
+    public func setEmail(v:String): Unit { this.email = v }
+}

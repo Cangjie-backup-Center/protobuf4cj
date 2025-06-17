@@ -8,73 +8,63 @@ public let file_example: DescFile = fileDesc("Cg1leGFtcGxlLnByb3RvEgJwMCKbAgoGUG
 public let PersonSchema: DescMessage = messageDesc<Person>(file_example, 0, [])
 
 public class Person <: Message {
-    private var p_name: ?String
-    private var p_id: ?Int32
-    private var p_email: ?String
-    public let phones: ArrayList<Phone>
-    public let socialAccounts: ArrayList<SocialAccount>
-    public let associates: HashMap<String, String>
+    public var name: String
+    public var id: Int32
+    public var email: String
+    public let phones: RepeatedWrapper<Phone>
+    public let socialAccounts: RepeatedWrapper<SocialAccount>
+    public let associates: MapWrapper<String, String>
 
     public init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
-        phones!: Array<Phone> = [],
-        socialAccounts!: Array<SocialAccount> = [],
-        associates!: Array<(String, String)> = []
+        phones!: RepeatedWrapper<Phone> = RepeatedWrapper(),
+        socialAccounts!: RepeatedWrapper<SocialAccount> = RepeatedWrapper(),
+        associates!: MapWrapper<String, String> = MapWrapper()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
-        this.phones = ArrayList<Phone>(phones)
-        this.socialAccounts = ArrayList<SocialAccount>(socialAccounts)
-        this.associates = HashMap<String, String>(associates)
+        this.name = name
+        this.id = id
+        this.email = email
+        this.phones = phones
+        this.socialAccounts = socialAccounts
+        this.associates = associates
     }
 
-    public mut prop name: String { get() { p_name.getOrThrow() } set(_v) { p_name = _v; } }
+    public func setName(v:String): Unit { this.name = v }
 
-    public mut prop id: Int32 { get() { p_id.getOrThrow() } set(_v) { p_id = _v; } }
 
-    public mut prop email: String { get() { p_email.getOrThrow() } set(_v) { p_email = _v; } }
+    public func setEmail(v:String): Unit { this.email = v }
 }
 
 public let PhoneSchema: DescMessage = messageDesc<Phone>(file_example, 1, [])
 
 public class Phone <: Message {
-    private var p_phoneType: ?PhoneType0
-    private var p_phoneNumber: ?String
+    public var phoneType: PhoneType0
+    public var phoneNumber: String
 
     public init(
         phoneType!: PhoneType0 = PhoneType0.empty(),
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
 
-    public mut prop phoneType: PhoneType0 { get() { p_phoneType.getOrThrow() } set(_v) { p_phoneType = _v; } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber.getOrThrow() } set(_v) { p_phoneNumber = _v; } }
+    public func setPhonenumber(v:String): Unit { this.phoneNumber = v }
 }
 
 public let SocialAccountSchema: DescMessage = messageDesc<SocialAccount>(file_example, 2, [])
 
 public class SocialAccount <: Message {
-    private var p_account: SocialAccount_Oneof_Account
+    public var account: SocialAccount_Oneof_Account
 
     public init(
         account!: SocialAccount_Oneof_Account = SocialAccount_Oneof_Account.None
     ) {
-        this.p_account = account
+        this.account = account
     }
-
-    public mut prop account: SocialAccount_Oneof_Account { get() { p_account } set(_v) { p_account = _v; } }
-
-    public prop hasQq: Bool { get() { match(p_account) { case QQ(_) => true case _ => false } } }
-    public mut prop qq: String { get() { match (p_account) { case QQ(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) {  p_account = SocialAccount_Oneof_Account.QQ(_v);  } }
-
-    public prop hasWechat: Bool { get() { match(p_account) { case WECHAT(_) => true case _ => false } } }
-    public mut prop wechat: String { get() { match (p_account) { case WECHAT(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) {  p_account = SocialAccount_Oneof_Account.WECHAT(_v);  } }
 }
 
 public enum SocialAccount_Oneof_Account <: OneofGroup & Equatable<SocialAccount_Oneof_Account> {
@@ -181,12 +171,12 @@ public class Example {
 public let ASchema: DescMessage = messageDesc<A>(file_example, 4, [])
 
 public class A <: Message {
-    public let kind: ArrayList<Kind>
+    public let kind: RepeatedWrapper<Kind>
 
     public init(
-        kind!: Array<Kind> = []
+        kind!: RepeatedWrapper<Kind> = RepeatedWrapper()
     ) {
-        this.kind = ArrayList<Kind>(kind)
+        this.kind = kind
     }
 }
 

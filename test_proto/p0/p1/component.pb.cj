@@ -8,18 +8,17 @@ public let file_component: DescFile = fileDesc("Cg9jb21wb25lbnQucHJvdG8SBXAwLnAx
 public let CPUSchema: DescMessage = messageDesc<CPU>(file_component, 0, [])
 
 public class CPU <: Message {
-    private var p_name: ?String
-    private var p_frequency: ?Int64
+    public var name: String
+    public var frequency: Int64
 
     public init(
         name!: String = "",
         frequency!: Int64 = 0
     ) {
-        this.p_name = name
-        this.p_frequency = frequency
+        this.name = name
+        this.frequency = frequency
     }
 
-    public mut prop name: String { get() { p_name.getOrThrow() } set(_v) { p_name = _v; } }
+    public func setName(v:String): Unit { this.name = v }
 
-    public mut prop frequency: Int64 { get() { p_frequency.getOrThrow() } set(_v) { p_frequency = _v; } }
 }
