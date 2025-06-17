@@ -8,23 +8,22 @@ public let file_e1: DescFile = fileDesc("CghlMS5wcm90bxIHZGVmYXVsdCJDCgdQZXJzb24
 public let Person1Schema: DescMessage = messageDesc<Person1>(file_e1, 0, [])
 
 public class Person1 <: Message {
-    private var p_name: ?String
-    private var p_id: ?Int32
-    private var p_email: ?String
+    public var name: String
+    public var id: Int32
+    public var email: String
 
     public init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = ""
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
     }
 
-    public mut prop name: String { get() { p_name.getOrThrow() } set(_v) { p_name = _v; } }
+    public func setName(v:String): Unit { this.name = v }
 
-    public mut prop id: Int32 { get() { p_id.getOrThrow() } set(_v) { p_id = _v; } }
 
-    public mut prop email: String { get() { p_email.getOrThrow() } set(_v) { p_email = _v; } }
+    public func setEmail(v:String): Unit { this.email = v }
 }
