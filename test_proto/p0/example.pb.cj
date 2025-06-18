@@ -62,7 +62,7 @@ public let SocialAccountSchema: DescMessage = messageDesc<SocialAccount>(file_ex
 
 public class SocialAccount <: Message {
     public var account_: Any = ()
-    public var accountCase_: Int32 = -1
+    public var accountCase_: Int32 = 0
 
     public init() {
     }
@@ -75,10 +75,7 @@ public class SocialAccount <: Message {
             throw UnexpectedOneofException()
         }
     }
-    public func setQq(): Unit {
-        accountCase_ = 1
-        account_ = ()
-    }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
     public func hasWechat(): Bool { accountCase_ == 2 }
     public func getWechat(): String {
@@ -88,12 +85,9 @@ public class SocialAccount <: Message {
             throw UnexpectedOneofException()
         }
     }
-    public func setWechat(): Unit {
-        accountCase_ = 2
-        account_ = ()
-    }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    public func clearAccount(): Unit{ accountCase_=-1; account_=() }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     public static func empty(): SocialAccount { SocialAccount() }
 }
