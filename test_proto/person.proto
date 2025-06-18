@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package p0.p1;
+
+message Person {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated string phones = 4;
+    map<string, Person> relations = 5;
+    Kind kind = 6;
+    oneof others {
+        string o1 = 7;
+        int64 o2 = 8;
+    }
+}
+
+enum Kind {
+    A = 0;
+    B = 1;
+}
