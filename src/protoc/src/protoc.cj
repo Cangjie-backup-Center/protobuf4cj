@@ -211,7 +211,7 @@ class GenCodeHelper {
 
         setFieldsTypeName(f.mapEntry)
 
-        let mapTypeName = if (f.mapEntry[1].type_ == TYPE_MESSAGE) { "MapMessage" } else { "MapWrapper" }
+        let mapTypeName = "MapWrapper"
         "${mapTypeName}<${typeConvert(f.mapEntry[0])}, ${typeConvert(f.mapEntry[1])}>"
     }
 
