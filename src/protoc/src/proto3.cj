@@ -304,7 +304,7 @@ func genCodeMessageFieldClass(typeName: String, fields: RepeatedMessage<FieldDes
 
     for ((name, _) in helper.oneofDecl) {
         append("    public var ${name}_: Any = ()\n")
-        append("    public var ${name}Case_: Int32 = -1\n")
+        append("    public var ${name}Case_: Int32 = 0\n")
     }
 }
 
@@ -367,13 +367,10 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
             throw UnexpectedOneofException()
         }
     }
-    public func set${titleCase(field.name)}(): Unit {
-        ${name}Case_ = ${field.number}
-        ${name}_ = ()
-    }
+    public func set${titleCase(field.name)}(v: ${typeConvert(field)}): Unit { ${name}Case_ = ${field.number}; ${name}_ = v }
 """)
         }
-        append("\n    public func clear${titleCase(name)}(): Unit{ ${name}Case_=-1; ${name}_=() }\n")
+        append("\n    public func clear${titleCase(name)}(): Unit{ ${name}Case_=0; ${name}_=() }\n")
     }
 }
 
