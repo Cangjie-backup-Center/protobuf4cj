@@ -3,6 +3,7 @@ package p0
 import std.collection.*
 import protobuf.*
 import protobuf.gen.*
+
 public let file_e1: DescFile = fileDesc("CghlMS5wcm90bxIHZGVmYXVsdCJDCgdQZXJzb24xEhIKBG5hbWUYASABKAlSBG5hbWUSDgoCaWQYAiABKAVSAmlkEhQKBWVtYWlsGAMgASgJUgVlbWFpbErPAQoGEgQAAAYBCggKAQwSAwAAEgoKCgIEABIEAgAGAQoKCgMEAAESAwIIDwoLCgQEAAIAEgMDBBQKDAoFBAACAAUSAwMECgoMCgUEAAIAARIDAwsPCgwKBQQAAgADEgMDEhMKCwoEBAACARIDBAQRCgwKBQQAAgEFEgMEBAkKDAoFBAACAQESAwQKDAoMCgUEAAIBAxIDBA8QCgsKBAQAAgISAwUEFQoMCgUEAAICBRIDBQQKCgwKBQQAAgIBEgMFCxAKDAoFBAACAgMSAwUTFGIGcHJvdG8z", [])
 
 public let Person1Schema: DescMessage = messageDesc<Person1>(file_e1, 0, [])
@@ -22,8 +23,9 @@ public class Person1 <: Message {
         this.email = email
     }
 
-    public func setName(v:String): Unit { this.name = v }
+    public func set__name(v:String): Unit { this.name = v }
 
+    public func set__email(v:String): Unit { this.email = v }
 
-    public func setEmail(v:String): Unit { this.email = v }
+    public static func empty(): Person1 { Person1() }
 }

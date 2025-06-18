@@ -10,4 +10,6 @@ if [ $? -ne 0 ]; then
     exit 2
 fi
 
+sed '1s/.*/package p0/' test_proto/default/e1.pb.cj > test_proto/p0/e1.pb.cj
+
 (cd test_proto && cjpm test)

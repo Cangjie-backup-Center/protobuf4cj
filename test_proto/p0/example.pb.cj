@@ -3,6 +3,7 @@ package p0
 import std.collection.*
 import protobuf.*
 import protobuf.gen.*
+
 public let file_example: DescFile = fileDesc("Cg1leGFtcGxlLnByb3RvEgJwMCKbAgoGUGVyc29uEhIKBG5hbWUYASABKAlSBG5hbWUSDgoCaWQYAiABKAVSAmlkEhQKBWVtYWlsGAMgASgJUgVlbWFpbBIhCgZwaG9uZXMYBCADKAsyCS5wMC5QaG9uZVIGcGhvbmVzEjkKDnNvY2lhbEFjY291bnRzGAUgAygLMhEucDAuU29jaWFsQWNjb3VudFIOc29jaWFsQWNjb3VudHMSOgoKYXNzb2NpYXRlcxgGIAMoCzIaLnAwLlBlcnNvbi5Bc3NvY2lhdGVzRW50cnlSCmFzc29jaWF0ZXMaPQoPQXNzb2NpYXRlc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGAIgASgJUgV2YWx1ZToCOAEiVwoFUGhvbmUSLAoJcGhvbmVUeXBlGAEgASgOMg4ucDAuUGhvbmVUeXBlMFIJcGhvbmVUeXBlEiAKC3Bob25lTnVtYmVyGAIgASgJUgtwaG9uZU51bWJlciJGCg1Tb2NpYWxBY2NvdW50EhAKAnFxGAEgASgJSABSAnFxEhgKBndlY2hhdBgCIAEoCUgAUgZ3ZWNoYXRCCQoHYWNjb3VudCIYCgdFeGFtcGxlIg0KBEtpbmQSBQoBQRAAIiEKAUESHAoEa2luZBgBIAMoDjIILnAwLktpbmRSBGtpbmQqLwoKUGhvbmVUeXBlMBILCgdNT0JJTEUwEAASCQoFSE9NRTEQARIJCgVXT1JLMhACKg4KBEtpbmQSBgoCS0EQAErWCAoGEgQAACoBCggKAQwSAwAAEgoICgECEgMBAAsKCgoCBAASBAMACgEKCgoDBAABEgMDCA4KCwoEBAACABIDBAQUCgwKBQQAAgAFEgMEBAoKDAoFBAACAAESAwQLDwoMCgUEAAIAAxIDBBITCgsKBAQAAgESAwUEEQoMCgUEAAIBBRIDBQQJCgwKBQQAAgEBEgMFCgwKDAoFBAACAQMSAwUPEAoLCgQEAAICEgMGBBUKDAoFBAACAgUSAwYECgoMCgUEAAICARIDBgsQCgwKBQQAAgIDEgMGExQKCwoEBAACAxIDBwQeCgwKBQQAAgMEEgMHBAwKDAoFBAACAwYSAwcNEgoMCgUEAAIDARIDBxMZCgwKBQQAAgMDEgMHHB0KCwoEBAACBBIDCAQuCgwKBQQAAgQEEgMIBAwKDAoFBAACBAYSAwgNGgoMCgUEAAIEARIDCBspCgwKBQQAAgQDEgMILC0KCwoEBAACBRIDCQQnCgwKBQQAAgUGEgMJBBcKDAoFBAACBQESAwkYIgoMCgUEAAIFAxIDCSUmCgoKAgQBEgQMAA8BCgoKAwQBARIDDAgNCgsKBAQBAgASAw0EHQoMCgUEAQIABhIDDQQOCgwKBQQBAgABEgMNDxgKDAoFBAECAAMSAw0bHAoLCgQEAQIBEgMOBBsKDAoFBAECAQUSAw4ECgoMCgUEAQIBARIDDgsWCgwKBQQBAgEDEgMOGRoKCgoCBQASBBEAFQEKCgoDBQABEgMRBQ8KCwoEBQACABIDEgQQCgwKBQUAAgABEgMSBAsKDAoFBQACAAISAxIODwoLCgQFAAIBEgMTBA4KDAoFBQACAQESAxMECQoMCgUFAAIBAhIDEwwNCgsKBAUAAgISAxQEDgoMCgUFAAICARIDFAQJCgwKBQUAAgICEgMUDA0KCgoCBAISBBcAHAEKCgoDBAIBEgMXCBUKDAoEBAIIABIEGAQbBQoMCgUEAggAARIDGAoRCgsKBAQCAgASAxkIFgoMCgUEAgIABRIDGQgOCgwKBQQCAgABEgMZDxEKDAoFBAICAAMSAxkUFQoLCgQEAgIBEgMaCBoKDAoFBAICAQUSAxoIDgoMCgUEAgIBARIDGg8VCgwKBQQCAgEDEgMaGBkKCgoCBAMSBB8AIwEKCgoDBAMBEgMfCA8KDAoEBAMEABIEIAIiAwoMCgUEAwQAARIDIAcLCg0KBgQDBAACABIDIQQKCg4KBwQDBAACAAESAyEEBQoOCgcEAwQAAgACEgMhCAkKCgoCBAQSBCUAJwEKCgoDBAQBEgMlCAkKCwoEBAQCABIDJgQbCgwKBQQEAgAEEgMmBAwKDAoFBAQCAAYSAyYNEQoMCgUEBAIAARIDJhIWCgwKBQQEAgADEgMmGRoKCgoCBQESBCgAKgEKCgoDBQEBEgMoBQkKCwoEBQECABIDKQQLCgwKBQUBAgABEgMpBAYKDAoFBQECAAISAykJCmIGcHJvdG8z", [])
 
 public let PersonSchema: DescMessage = messageDesc<Person>(file_example, 0, [])
@@ -31,10 +32,11 @@ public class Person <: Message {
         this.associates = associates
     }
 
-    public func setName(v:String): Unit { this.name = v }
+    public func set__name(v:String): Unit { this.name = v }
 
+    public func set__email(v:String): Unit { this.email = v }
 
-    public func setEmail(v:String): Unit { this.email = v }
+    public static func empty(): Person { Person() }
 }
 
 public let PhoneSchema: DescMessage = messageDesc<Phone>(file_example, 1, [])
@@ -44,126 +46,60 @@ public class Phone <: Message {
     public var phoneNumber: String
 
     public init(
-        phoneType!: PhoneType0 = PhoneType0.empty(),
+        phoneType!: PhoneType0 = -1,
         phoneNumber!: String = ""
     ) {
         this.phoneType = phoneType
         this.phoneNumber = phoneNumber
     }
 
+    public func set__phoneNumber(v:String): Unit { this.phoneNumber = v }
 
-    public func setPhonenumber(v:String): Unit { this.phoneNumber = v }
+    public static func empty(): Phone { Phone() }
 }
 
 public let SocialAccountSchema: DescMessage = messageDesc<SocialAccount>(file_example, 2, [])
 
 public class SocialAccount <: Message {
-    public var account: SocialAccount_Oneof_Account
+    public var account_: Any = ()
+    public var accountCase_: Int32 = -1
 
-    public init(
-        account!: SocialAccount_Oneof_Account = SocialAccount_Oneof_Account.None
-    ) {
-        this.account = account
+    public init() {
     }
+
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
+        if (accountCase_ == 1 && account_ is String) {
+            (account_ as String).getOrThrow()
+        } else {
+            throw UnexpectedOneofException()
+        }
+    }
+    public func setQq(): Unit {
+        accountCase_ = 1
+        account_ = ()
+    }
+
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
+        if (accountCase_ == 2 && account_ is String) {
+            (account_ as String).getOrThrow()
+        } else {
+            throw UnexpectedOneofException()
+        }
+    }
+    public func setWechat(): Unit {
+        accountCase_ = 2
+        account_ = ()
+    }
+
+    public func clearAccount(): Unit{ accountCase_=-1; account_=() }
+
+    public static func empty(): SocialAccount { SocialAccount() }
 }
 
-public enum SocialAccount_Oneof_Account <: OneofGroup & Equatable<SocialAccount_Oneof_Account> {
-    QQ(String) | WECHAT(String) | None
-
-    public func clone(): SocialAccount_Oneof_Account {
-        match (this) {
-            case _ => this
-        }
-    }
-
-    public func mutableData(): ?MessageLite {
-        match (this) {
-            case _ => Option<MessageLite>.None
-        }
-    }
-
-    public func isEmpty(): Bool {
-        match (this) {
-            case None => true
-            case _ => false
-        }
-    }
-
-    public operator func !=(that: SocialAccount_Oneof_Account): Bool { !(this == that) }
-    public operator func ==(that: SocialAccount_Oneof_Account): Bool {
-        match ((this, that)) {
-            case (QQ(v1), QQ(v2)) => v1 == v2
-            case (WECHAT(v1), WECHAT(v2)) => v1 == v2
-            case (None, None) => true
-            case _ => false
-        }
-    }
-
-    public func toString() {
-        match (this) {
-            case QQ(v) => "\"${v}\""
-            case WECHAT(v) => "\"${v}\""
-            case None => ""
-        }
-    }
-
-    public func hashCode(): Int64 {
-        match (this) {
-            case QQ(v) => v.hashCode()
-            case WECHAT(v) => v.hashCode()
-            case None => 0
-        }
-    }
-
-    public func which() {
-        match (this) {
-            case QQ(_) => "qq"
-            case WECHAT(_) => "wechat"
-            case None => ""
-        }
-    }
-}
-
-public enum Example_Kind <: Enum<Example_Kind> {
-    A
-
-    public func value(): Int32 {
-        match(this) {
-            case A => 0
-        }
-    }
-
-    public func toString(): String {
-        match(this) {
-            case A => "A"
-        }
-    }
-
-    public operator func==(value: Example_Kind) {
-        match((this, value)) {
-            case (A, A) => true
-            case _ => false
-        }
-    }
-
-    public func isEmpty() { match (this) { case A => true case _ => false } }
-
-    public static func empty(): Example_Kind { A }
-
-    public static func parse(value: Int32): Example_Kind {
-        match(value) {
-            case 0 => A
-            case _ => throw InvalidEnumValueException("Example_Kind", value)
-        }
-    }
-
-    public static func parse(value: String): Example_Kind {
-        match(value) {
-            case "A" => A
-            case _ => throw UnmatchedEnumStringException("Example_Kind", value)
-        }
-    }
-}
+public type Example_Kind = Int32
+public const Example_Kind_A: Example_Kind = 0
 
 public class Example {
 }
@@ -178,96 +114,14 @@ public class A <: Message {
     ) {
         this.kind = kind
     }
+
+    public static func empty(): A { A() }
 }
 
-public enum PhoneType0 <: Enum<PhoneType0> {
-    MOBILE0 | HOME1 | WORK2
+public type PhoneType0 = Int32
+public const PhoneType0_MOBILE0: PhoneType0 = 0
+public const PhoneType0_HOME1: PhoneType0 = 1
+public const PhoneType0_WORK2: PhoneType0 = 2
 
-    public func value(): Int32 {
-        match(this) {
-            case MOBILE0 => 0
-            case HOME1 => 1
-            case WORK2 => 2
-        }
-    }
-
-    public func toString(): String {
-        match(this) {
-            case MOBILE0 => "MOBILE0"
-            case HOME1 => "HOME1"
-            case WORK2 => "WORK2"
-        }
-    }
-
-    public operator func==(value: PhoneType0) {
-        match((this, value)) {
-            case (MOBILE0, MOBILE0) => true
-            case (HOME1, HOME1) => true
-            case (WORK2, WORK2) => true
-            case _ => false
-        }
-    }
-
-    public func isEmpty() { match (this) { case MOBILE0 => true case _ => false } }
-
-    public static func empty(): PhoneType0 { MOBILE0 }
-
-    public static func parse(value: Int32): PhoneType0 {
-        match(value) {
-            case 0 => MOBILE0
-            case 1 => HOME1
-            case 2 => WORK2
-            case _ => throw InvalidEnumValueException("PhoneType0", value)
-        }
-    }
-
-    public static func parse(value: String): PhoneType0 {
-        match(value) {
-            case "MOBILE0" => MOBILE0
-            case "HOME1" => HOME1
-            case "WORK2" => WORK2
-            case _ => throw UnmatchedEnumStringException("PhoneType0", value)
-        }
-    }
-}
-
-public enum Kind <: Enum<Kind> {
-    KA
-
-    public func value(): Int32 {
-        match(this) {
-            case KA => 0
-        }
-    }
-
-    public func toString(): String {
-        match(this) {
-            case KA => "KA"
-        }
-    }
-
-    public operator func==(value: Kind) {
-        match((this, value)) {
-            case (KA, KA) => true
-            case _ => false
-        }
-    }
-
-    public func isEmpty() { match (this) { case KA => true case _ => false } }
-
-    public static func empty(): Kind { KA }
-
-    public static func parse(value: Int32): Kind {
-        match(value) {
-            case 0 => KA
-            case _ => throw InvalidEnumValueException("Kind", value)
-        }
-    }
-
-    public static func parse(value: String): Kind {
-        match(value) {
-            case "KA" => KA
-            case _ => throw UnmatchedEnumStringException("Kind", value)
-        }
-    }
-}
+public type Kind = Int32
+public const Kind_KA: Kind = 0
