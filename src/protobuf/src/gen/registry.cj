@@ -558,20 +558,19 @@ func newField(
 func findOneof(
     proto: FieldDescriptorProto,
     allOneofs: Array<DescOneof>
-): ?DescOneof { /* 
-  if (!unsafeIsSetExplicit(proto, "oneofIndex")) {
-    return None
-  }
-  if (proto.proto3Optional) {
-    return None
-  }
-  let oneof = allOneofs[proto.oneofIndex]
-  assert(
-    oneof,
-    'invalid FieldDescriptorProto: oneof #${proto.oneofIndex} for field #${proto.Int} not found',
-  )
-  return oneof */
-    return None // TODO
+): ?DescOneof {
+    if (!proto.hasOneofIndex) {
+        return None
+    }
+    if (proto.hasProto3Optional && proto.proto3Optional) {
+        return None
+    }
+    let oneof = allOneofs.get(Int64(proto.oneofIndex))
+    assert(
+        oneof.isSome(),
+        'invalid FieldDescriptorProto: oneof #${proto.oneofIndex} for field #${proto.number} not found',
+    )
+    return oneof
 }
 
 func makeTypeName<D>(

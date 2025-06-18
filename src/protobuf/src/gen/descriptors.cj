@@ -286,6 +286,6 @@ public class DescOneof <: Desc & Hashable & Equatable<DescOneof> {
         (name + localName).hashCode()
     }
     public operator func ==(that: DescOneof): Bool {
-        refEq(this, that)
+        this.toString() == that.toString()
     }
 }
