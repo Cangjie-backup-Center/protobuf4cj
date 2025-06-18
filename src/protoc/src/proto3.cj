@@ -303,7 +303,8 @@ func genCodeMessageFieldClass(typeName: String, fields: RepeatedMessage<FieldDes
     }
 
     for ((name, _) in helper.oneofDecl) {
-        append("    public var ${name}: ${typeName}_Oneof_${titleCase(name)}\n")
+        append("    public var ${name}_: Any = ()\n")
+        append("    public var ${name}Case_: Int32 = -1\n")
     }
 }
 
@@ -319,10 +320,10 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
         append("        ${field.propName}!: ${getFieldVarDefault(field)}")
     }
 
-    for ((name, _) in helper.oneofDecl) {
-        if (flag) { append(",\n") } else { flag = true; append("\n") }
-        append("        ${getMessagePropName(name)}!: ${typeName}_Oneof_${titleCase(name)} = ${typeName}_Oneof_${titleCase(name)}.None")
-    }
+    // for ((name, _) in helper.oneofDecl) {
+    //     if (flag) { append(",\n") } else { flag = true; append("\n") }
+    //     append("        ${getMessagePropName(name)}!: ${typeName}_Oneof_${titleCase(name)} = ${typeName}_Oneof_${titleCase(name)}.None")
+    // }
 
     if (flag) {
         append("\n    ")
@@ -333,9 +334,9 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
         append("        this.${getFieldVarInit(field)}\n")
     }
 
-    for ((name, _) in helper.oneofDecl) {
-        append("        this.${name} = ${getMessagePropName(name)}\n")
-    }
+    // for ((name, _) in helper.oneofDecl) {
+    //     append("        this.${name} = ${getMessagePropName(name)}\n")
+    // }
 
     append("    }\n")
 
@@ -348,25 +349,31 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
     // normal field props
     for (field in fields where !field.hasOneofIndex && field.label != LABEL_REPEATED) {
         let name = field.propName
-        let pName = "p_${field.name}"
-
-        append("\n")
-        if (field.type_ == TYPE_MESSAGE) {
-            append("    public mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrThrow() } set(_v) { ${pName} = _v; } }\n")
-        } else {
-            append("    public mut prop ${name}: ${typeConvert(field)} { get() { ${pName}.getOrThrow() } set(_v) { ${pName} = _v; } }\n")
+        if (field.type_ == TYPE_STRING) {
+            append("\n    public func set__${name}(v:String): Unit { this.${name} = v }\n")
         }
     }
 
     // oneof field props
     for ((name, ofields) in helper.oneofDecl) {
-        append("\n")
-        append("    public mut prop ${getMessagePropName(name)}: ${typeName}_Oneof_${titleCase(name)} { get() { p_${name} } set(_v) { p_${name} = _v; } }\n")
         for (field in ofields) {
-            append("\n")
-            append("    public prop has${titleCase(field.name)}: Bool { get() { match(p_${name}) { case ${enumCase(field.name)}(_) => true case _ => false } } }\n")
-            append("    public mut prop ${field.propName}: ${typeConvert(field)} { get() { ${getFieldOneofPropGetExpr(name, field)} } set(_v) { ${getFieldOneofPropSetExpr(typeName, name, field)} } }\n")
+            append("""
+
+    public func has${titleCase(field.name)}(): Bool { ${name}Case_ == ${field.number} }
+    public func get${titleCase(field.name)}(): ${typeConvert(field)} {
+        if (${name}Case_ == ${field.number} && ${name}_ is ${typeConvert(field)}) {
+            (${name}_ as ${typeConvert(field)}).getOrThrow()
+        } else {
+            throw UnexpectedOneofException()
         }
+    }
+    public func set${titleCase(field.name)}(): Unit {
+        ${name}Case_ = ${field.number}
+        ${name}_ = ()
+    }
+""")
+        }
+        append("\n    public func clear${titleCase(name)}(): Unit{ ${name}Case_=-1; ${name}_=() }\n")
     }
 }
 
@@ -681,21 +688,6 @@ func genSchema(typeName: String, helper: GenCodeHelper){
     helper.outbuf.append("\npublic let ${typeName}Schema: DescMessage = messageDesc<${typeName}>(file_${info.file.shortName}, ${info.path}, ${info.paths})\n")
 }
 
-/* String props Setter */
-func genStringFieldSetter(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    // normal field props
-    for (field in fields where !field.hasOneofIndex && field.label != LABEL_REPEATED) {
-        let name = field.propName
-
-        append("\n")
-        if (field.type_ == TYPE_STRING) {
-            append("    public func set${name.toAsciiTitle()}(v:String): Unit { this.${name} = v }\n")
-        }
-    }
-}
-
 /* gen proto3 message codes */
 func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
     let append: (String) -> Unit = helper.outbuf.append
@@ -708,11 +700,8 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     // init define
     genCodeMessageFieldInit(typeName, fields, helper)
 
-    // String props Setter
-    genStringFieldSetter(typeName, fields, helper)
-
     // props define
-    // genCodeMessageFieldProps(typeName, fields, helper)
+    genCodeMessageFieldProps(typeName, fields, helper)
 
     // func m_size
     // genCodeMessageFieldSize(fields, helper)
@@ -748,7 +737,7 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     // genCodeMessageFieldToString(fields, helper)
 
     // impl interface
-    // append(getImplIterfaceApi(typeName))
+    append(getImplIterfaceApi(typeName))
 
     // message end
     append("}\n")

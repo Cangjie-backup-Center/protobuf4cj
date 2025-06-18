@@ -280,7 +280,7 @@ func fileProcess(desc: FileDescriptorProto, deps: HashSet<String>, file: CodeGen
 
     // all enum
     for (e in desc.enumType) {
-        genCodeEnum(e, helper)
+        genCodeEnumSimple(e, helper)
     }
 
     // all service
@@ -315,7 +315,7 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
     // DescFile
     append("import protobuf.gen.*\n")
     let dependencies = desc.dependency |> map{d=>"file_${d[..d.size-6]}"} |> collectString(delimiter: ",")
-    append('public let file_${desc.shortName}: DescFile = fileDesc("${Base64Util.urlEncode(desc.pack())}", [${dependencies}])\n')
+    append('\npublic let file_${desc.shortName}: DescFile = fileDesc("${Base64Util.urlEncode(desc.pack())}", [${dependencies}])\n')
 }
 
 func genCodeMessageExtension(typeName: String, extensions: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
@@ -341,7 +341,7 @@ func genCodeMessage(msg: DescriptorProto, helper: GenCodeHelper): Unit {
     }
 
     // gen nested enum
-    for (e in msg.enumType) { genCodeEnum(e, helper) }
+    for (e in msg.enumType) { genCodeEnumSimple(e, helper) }
 
     // nested pop
     helper.nestedPop()
@@ -372,10 +372,18 @@ func genCodeMessage(msg: DescriptorProto, helper: GenCodeHelper): Unit {
     genCodeMessageExtension(typeName, extensions, helper)
 
     // oneof group enum
-    genCodeOneofGroup(typeName, helper)
+    // genCodeOneofGroup(typeName, helper)
 
     // todo extension range
     // todo reserved range
+}
+
+func genCodeEnumSimple(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
+    let typeName = helper.getNestedTypeName(e.name)
+    let values = e.value
+    let append: (String) -> Unit = helper.outbuf.append
+    append("\npublic type ${typeName} = Int32\n")
+    for (v in values) { append("public const ${typeName}_${getEnumItemName(v.name)}: ${typeName} = ${v.number}\n") }
 }
 
 func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
@@ -523,13 +531,7 @@ func getImplOneofGroupIsEmpty() {
 func getImplIterfaceApi(typeName: String) {
 """
 
-    public func packi(out: BytesWriter) { match (out) { case _x: SimpleWriter => pack(_x) case _ => pack(out) } }
-    public func unpacki(src: BytesReader) { match (src) { case _x: SimpleReader => unpack(_x) case _ => unpack(src) } }
-
-    public static func empty() { ${typeName}() }
-    public static func newBuilder() { ${typeName}__Builder() }
-    public static func fromBytes(src: Collection<Byte>) { let _x = ${typeName}(); _x.unpack(src); _x }
-    public static func fromBytes(src: BytesReader) { let _x = ${typeName}(); _x.unpack(src); _x }
+    public static func empty(): ${typeName} { ${typeName}() }
 """
 }
 
@@ -566,7 +568,7 @@ func initValue(field: FieldDescriptorProto) {
         case TYPE_UINT64 => "UInt64(0)"
         case TYPE_INT32 => "Int32(0)"
         case TYPE_UINT32 => "UInt32(0)"
-        case TYPE_ENUM => "${field.shortTypeName}.empty()"
+        case TYPE_ENUM => "-1"
         case TYPE_BOOL => "false"
         case TYPE_STRING => "\"\""
         case TYPE_MESSAGE => "${field.shortTypeName}()"
