@@ -211,7 +211,7 @@ class GenCodeHelper {
 
         setFieldsTypeName(f.mapEntry)
 
-        let mapTypeName = "MapWrapper"
+        let mapTypeName = "MapField"
         "${mapTypeName}<${typeConvert(f.mapEntry[0])}, ${typeConvert(f.mapEntry[1])}>"
     }
 
@@ -383,7 +383,7 @@ func genCodeEnumSimple(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     let values = e.value
     let append: (String) -> Unit = helper.outbuf.append
     append("\npublic type ${typeName} = Int32\n")
-    for (v in values) { append("public const ${typeName}_${getEnumItemName(v.name)}: ${typeName} = ${v.number}\n") }
+    for (v in values) { append("public const ${typeName}__${getEnumItemName(v.name)}: ${typeName} = ${v.number}\n") }
 }
 
 func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
@@ -531,7 +531,7 @@ func getImplOneofGroupIsEmpty() {
 func getImplIterfaceApi(typeName: String) {
 """
 
-    public static func empty(): ${typeName} { ${typeName}() }
+    public static func `empty`(): ${typeName} { ${typeName}() }
 """
 }
 
