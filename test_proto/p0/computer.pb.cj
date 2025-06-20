@@ -24,7 +24,7 @@ public class Computer <: Message {
 
     public func set__name(v:String): Unit { this.name = v }
 
-    public static func empty(): Computer { Computer() }
+    public static func `empty`(): Computer { Computer() }
 }
 
 public let CPUSchema: DescMessage = messageDesc<CPU>(file_computer, 1, [])
@@ -43,9 +43,9 @@ public class CPU <: Message {
 
     public func set__name(v:String): Unit { this.name = v }
 
-    public static func empty(): CPU { CPU() }
+    public static func `empty`(): CPU { CPU() }
 }
 
 public type PhoneType = Int32
-public const PhoneType_MOBILE: PhoneType = 0
-public const PhoneType_FIXED: PhoneType = 1
+public const PhoneType__MOBILE: PhoneType = 0
+public const PhoneType__FIXED: PhoneType = 1

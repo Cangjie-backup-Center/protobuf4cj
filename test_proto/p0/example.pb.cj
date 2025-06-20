@@ -12,17 +12,17 @@ public class Person <: Message {
     public var name: String
     public var id: Int32
     public var email: String
-    public let phones: RepeatedWrapper<Phone>
-    public let socialAccounts: RepeatedWrapper<SocialAccount>
-    public let associates: MapWrapper<String, String>
+    public let phones: RepeatedField<Phone>
+    public let socialAccounts: RepeatedField<SocialAccount>
+    public let associates: MapField<String, String>
 
     public init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
-        phones!: RepeatedWrapper<Phone> = RepeatedWrapper(),
-        socialAccounts!: RepeatedWrapper<SocialAccount> = RepeatedWrapper(),
-        associates!: MapWrapper<String, String> = MapWrapper()
+        phones!: RepeatedField<Phone> = RepeatedField(),
+        socialAccounts!: RepeatedField<SocialAccount> = RepeatedField(),
+        associates!: MapField<String, String> = MapField()
     ) {
         this.name = name
         this.id = id
@@ -36,7 +36,7 @@ public class Person <: Message {
 
     public func set__email(v:String): Unit { this.email = v }
 
-    public static func empty(): Person { Person() }
+    public static func `empty`(): Person { Person() }
 }
 
 public let PhoneSchema: DescMessage = messageDesc<Phone>(file_example, 1, [])
@@ -55,14 +55,14 @@ public class Phone <: Message {
 
     public func set__phoneNumber(v:String): Unit { this.phoneNumber = v }
 
-    public static func empty(): Phone { Phone() }
+    public static func `empty`(): Phone { Phone() }
 }
 
 public let SocialAccountSchema: DescMessage = messageDesc<SocialAccount>(file_example, 2, [])
 
 public class SocialAccount <: Message {
-    public var account_: Any = ()
-    public var accountCase_: Int32 = 0
+    private var account_: Any = ()
+    private var accountCase_: Int32 = 0
 
     public init() {
     }
@@ -87,13 +87,14 @@ public class SocialAccount <: Message {
     }
     public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
+    public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
-    public static func empty(): SocialAccount { SocialAccount() }
+    public static func `empty`(): SocialAccount { SocialAccount() }
 }
 
 public type Example_Kind = Int32
-public const Example_Kind_A: Example_Kind = 0
+public const Example_Kind__A: Example_Kind = 0
 
 public class Example {
 }
@@ -101,21 +102,21 @@ public class Example {
 public let ASchema: DescMessage = messageDesc<A>(file_example, 4, [])
 
 public class A <: Message {
-    public let kind: RepeatedWrapper<Kind>
+    public let kind: RepeatedField<Kind>
 
     public init(
-        kind!: RepeatedWrapper<Kind> = RepeatedWrapper()
+        kind!: RepeatedField<Kind> = RepeatedField()
     ) {
         this.kind = kind
     }
 
-    public static func empty(): A { A() }
+    public static func `empty`(): A { A() }
 }
 
 public type PhoneType0 = Int32
-public const PhoneType0_MOBILE0: PhoneType0 = 0
-public const PhoneType0_HOME1: PhoneType0 = 1
-public const PhoneType0_WORK2: PhoneType0 = 2
+public const PhoneType0__MOBILE0: PhoneType0 = 0
+public const PhoneType0__HOME1: PhoneType0 = 1
+public const PhoneType0__WORK2: PhoneType0 = 2
 
 public type Kind = Int32
-public const Kind_KA: Kind = 0
+public const Kind__KA: Kind = 0

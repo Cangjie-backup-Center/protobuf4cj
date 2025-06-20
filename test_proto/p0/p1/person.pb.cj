@@ -12,18 +12,18 @@ public class Person <: Message {
     public var name: String
     public var id: Int32
     public var email: String
-    public let phones: RepeatedWrapper<String>
-    public let relations: MapWrapper<String, Person>
+    public let phones: RepeatedField<String>
+    public let relations: MapField<String, Person>
     public var kind: Kind
-    public var others_: Any = ()
-    public var othersCase_: Int32 = 0
+    private var others_: Any = ()
+    private var othersCase_: Int32 = 0
 
     public init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
-        phones!: RepeatedWrapper<String> = RepeatedWrapper(),
-        relations!: MapWrapper<String, Person> = MapWrapper(),
+        phones!: RepeatedField<String> = RepeatedField(),
+        relations!: MapField<String, Person> = MapField(),
         kind!: Kind = -1
     ) {
         this.name = name
@@ -58,11 +58,12 @@ public class Person <: Message {
     }
     public func setO2(v: Int64): Unit { othersCase_ = 8; others_ = v }
 
+    public func isSetOthers(): Bool{ othersCase_!=0 }
     public func clearOthers(): Unit{ othersCase_=0; others_=() }
 
-    public static func empty(): Person { Person() }
+    public static func `empty`(): Person { Person() }
 }
 
 public type Kind = Int32
-public const Kind_A: Kind = 0
-public const Kind_B: Kind = 1
+public const Kind__A: Kind = 0
+public const Kind__B: Kind = 1

@@ -27,5 +27,5 @@ public class Person1 <: Message {
 
     public func set__email(v:String): Unit { this.email = v }
 
-    public static func empty(): Person1 { Person1() }
+    public static func `empty`(): Person1 { Person1() }
 }

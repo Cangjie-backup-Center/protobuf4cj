@@ -22,5 +22,5 @@ public class CPU <: Message {
 
     public func set__name(v:String): Unit { this.name = v }
 
-    public static func empty(): CPU { CPU() }
+    public static func `empty`(): CPU { CPU() }
 }
