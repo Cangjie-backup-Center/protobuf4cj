@@ -4,4 +4,4 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
-(cd test_proto && cjpm test)
+(cd test_proto && cjpm clean && cjpm test)

@@ -16,9 +16,9 @@ message Phone0000 {
 }
 
 enum PhoneType0000 {
-    MOBILE0 = 0;
-    HOME1 = 1;
-    WORK2 = 2;
+    MOBILE00000 = 0;
+    HOME10000 = 1;
+    WORK20000 = 2;
 }
 
 message SocialAccount0000 {
@@ -39,5 +39,5 @@ message A0000 {
     repeated Kind0000 kind = 1;
 }
 enum Kind0000 {
-    KA = 0;
+    KA0000 = 0;
 }

@@ -231,9 +231,9 @@ public class A0000 <: MessageLite & TypedMessage<A0000> {
 }
 
 public type PhoneType0000 = Int32
-public const PhoneType0000__MOBILE0: PhoneType0000 = 0
-public const PhoneType0000__HOME1: PhoneType0000 = 1
-public const PhoneType0000__WORK2: PhoneType0000 = 2
+public const PhoneType0000__MOBILE00000: PhoneType0000 = 0
+public const PhoneType0000__HOME10000: PhoneType0000 = 1
+public const PhoneType0000__WORK20000: PhoneType0000 = 2
 
 public type Kind0000 = Int32
-public const Kind0000__KA: Kind0000 = 0
+public const Kind0000__KA0000: Kind0000 = 0

@@ -1,0 +1,403 @@
+syntax = "proto3";
+package p0.big;
+
+message Person31 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone31 phones = 4;
+    repeated SocialAccount31 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone31 {
+    PhoneType31 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType31 {
+    MOBILE310 = 0;
+    HOME131 = 1;
+    WORK231 = 2;
+}
+
+message SocialAccount31 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example31 {
+  enum Kind31 {
+    A = 0;
+  }
+}
+
+message A31 {
+    repeated Kind31 kind = 1;
+}
+enum Kind31 {
+    KA31 = 0;
+}
+message Person32 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone32 phones = 4;
+    repeated SocialAccount32 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone32 {
+    PhoneType32 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType32 {
+    MOBILE320 = 0;
+    HOME132 = 1;
+    WORK232 = 2;
+}
+
+message SocialAccount32 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example32 {
+  enum Kind32 {
+    A = 0;
+  }
+}
+
+message A32 {
+    repeated Kind32 kind = 1;
+}
+enum Kind32 {
+    KA32 = 0;
+}
+message Person33 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone33 phones = 4;
+    repeated SocialAccount33 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone33 {
+    PhoneType33 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType33 {
+    MOBILE330 = 0;
+    HOME133 = 1;
+    WORK233 = 2;
+}
+
+message SocialAccount33 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example33 {
+  enum Kind33 {
+    A = 0;
+  }
+}
+
+message A33 {
+    repeated Kind33 kind = 1;
+}
+enum Kind33 {
+    KA33 = 0;
+}
+message Person34 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone34 phones = 4;
+    repeated SocialAccount34 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone34 {
+    PhoneType34 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType34 {
+    MOBILE340 = 0;
+    HOME134 = 1;
+    WORK234 = 2;
+}
+
+message SocialAccount34 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example34 {
+  enum Kind34 {
+    A = 0;
+  }
+}
+
+message A34 {
+    repeated Kind34 kind = 1;
+}
+enum Kind34 {
+    KA34 = 0;
+}
+message Person35 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone35 phones = 4;
+    repeated SocialAccount35 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone35 {
+    PhoneType35 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType35 {
+    MOBILE350 = 0;
+    HOME135 = 1;
+    WORK235 = 2;
+}
+
+message SocialAccount35 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example35 {
+  enum Kind35 {
+    A = 0;
+  }
+}
+
+message A35 {
+    repeated Kind35 kind = 1;
+}
+enum Kind35 {
+    KA35 = 0;
+}
+message Person36 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone36 phones = 4;
+    repeated SocialAccount36 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone36 {
+    PhoneType36 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType36 {
+    MOBILE360 = 0;
+    HOME136 = 1;
+    WORK236 = 2;
+}
+
+message SocialAccount36 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example36 {
+  enum Kind36 {
+    A = 0;
+  }
+}
+
+message A36 {
+    repeated Kind36 kind = 1;
+}
+enum Kind36 {
+    KA36 = 0;
+}
+message Person37 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone37 phones = 4;
+    repeated SocialAccount37 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone37 {
+    PhoneType37 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType37 {
+    MOBILE370 = 0;
+    HOME137 = 1;
+    WORK237 = 2;
+}
+
+message SocialAccount37 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example37 {
+  enum Kind37 {
+    A = 0;
+  }
+}
+
+message A37 {
+    repeated Kind37 kind = 1;
+}
+enum Kind37 {
+    KA37 = 0;
+}
+message Person38 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone38 phones = 4;
+    repeated SocialAccount38 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone38 {
+    PhoneType38 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType38 {
+    MOBILE380 = 0;
+    HOME138 = 1;
+    WORK238 = 2;
+}
+
+message SocialAccount38 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example38 {
+  enum Kind38 {
+    A = 0;
+  }
+}
+
+message A38 {
+    repeated Kind38 kind = 1;
+}
+enum Kind38 {
+    KA38 = 0;
+}
+message Person39 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone39 phones = 4;
+    repeated SocialAccount39 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone39 {
+    PhoneType39 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType39 {
+    MOBILE390 = 0;
+    HOME139 = 1;
+    WORK239 = 2;
+}
+
+message SocialAccount39 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example39 {
+  enum Kind39 {
+    A = 0;
+  }
+}
+
+message A39 {
+    repeated Kind39 kind = 1;
+}
+enum Kind39 {
+    KA39 = 0;
+}
+message Person310 {
+    string name = 1;
+    int32 id = 2;
+    string email = 3;
+    repeated Phone310 phones = 4;
+    repeated SocialAccount310 socialAccounts = 5;
+    map<string, string> associates = 6;
+}
+
+message Phone310 {
+    PhoneType310 phoneType = 1;
+    string phoneNumber = 2;
+}
+
+enum PhoneType310 {
+    MOBILE3100 = 0;
+    HOME1310 = 1;
+    WORK2310 = 2;
+}
+
+message SocialAccount310 {
+    oneof account {
+        string qq = 1;
+        string wechat = 2;
+    }
+}
+
+
+message Example310 {
+  enum Kind310 {
+    A = 0;
+  }
+}
+
+message A310 {
+    repeated Kind310 kind = 1;
+}
+enum Kind310 {
+    KA310 = 0;
+}
