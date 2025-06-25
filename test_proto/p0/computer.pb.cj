@@ -27,33 +27,6 @@ public class Computer <: MessageLite & TypedMessage<Computer> {
 
     public mut prop cpu: pkg_p0_p1.CPU { get() { p_cpu.getOrDefault(this) } set(_v) { p_cpu.set(this, _v); markDirty() } }
 
-    protected func m_size(): Int64 {
-        var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (let Some(_v) <- p_cpu.nonEmptyData()) { _x += 1 + binSize(_v) }
-        return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_cpu.isEmpty()
-    }
-
-    protected func m_clear(): Unit {
-        p_name = ""
-        p_cpu.removeFrom(this)
-    }
-
-    public func copyFrom(src: Computer): Computer {
-        p_name = src.p_name
-        p_cpu.copyFrom(this, src.p_cpu.data)
-        m_innerCopyFrom(src)
-        return this
-    }
-
-    public func clone(): Computer {
-        return Computer().copyFrom(this)
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -98,33 +71,6 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
 
     public mut prop frequency: Int64 { get() { p_frequency } set(_v) { p_frequency = _v; markDirty() } }
 
-    protected func m_size(): Int64 {
-        var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_frequency != 0) { _x += 1 + varintSize(p_frequency) }
-        return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_frequency == 0
-    }
-
-    protected func m_clear(): Unit {
-        p_name = ""
-        p_frequency = 0
-    }
-
-    public func copyFrom(src: CPU): CPU {
-        p_name = src.p_name
-        p_frequency = src.p_frequency
-        m_innerCopyFrom(src)
-        return this
-    }
-
-    public func clone(): CPU {
-        return CPU().copyFrom(this)
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -148,25 +94,6 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
     public static func fromBytes(src: BytesReader) { let _x = CPU(); _x.unpack(src); _x }
 }
 
-public enum PhoneType {
-    MOBILE | FIXED
-
-    public func value(): Int32 {
-        match(this) {
-            case MOBILE => 0
-            case FIXED => 1
-        }
-    }
-
-    public func isEmpty() { match (this) { case MOBILE => true case _ => false } }
-
-    public static func empty(): PhoneType { MOBILE }
-
-    public static func parse(value: Int32): PhoneType {
-        match(value) {
-            case 0 => MOBILE
-            case 1 => FIXED
-            case _ => throw InvalidEnumValueException("PhoneType", value)
-        }
-    }
-}
+public type PhoneType = Int32
+public const PhoneType__MOBILE: PhoneType = 0
+public const PhoneType__FIXED: PhoneType = 1

@@ -569,16 +569,16 @@ func genCodeMessageField2(typeName: String, fields: RepeatedMessage<FieldDescrip
     genCodeMessageFieldProps2(typeName, fields, helper)
 
     // func m_size
-    genCodeMessageFieldSize2(fields, helper)
+    // genCodeMessageFieldSize2(fields, helper)
 
     // func m_hashCode
     // genCodeMessageFieldHash2(fields, helper)
 
     // func m_isEmpty
-    genCodeMessageFieldIsEmpty2(fields, helper)
+    // genCodeMessageFieldIsEmpty2(fields, helper)
 
     // func m_clear
-    genCodeMessageFieldClear2(fields, helper)
+    // genCodeMessageFieldClear2(fields, helper)
 
     // operator == !=
     // genCodeMessageFieldEquat2(typeName, fields, helper)
@@ -587,10 +587,10 @@ func genCodeMessageField2(typeName: String, fields: RepeatedMessage<FieldDescrip
     // genCodeMessageFieldMergeFrom2(typeName, fields, helper)
 
     // func copyFrom
-    genCodeMessageFieldCopyFrom2(typeName, fields, helper)
+    // genCodeMessageFieldCopyFrom2(typeName, fields, helper)
 
     // func clone
-    genCodeMessageFieldClone(typeName, helper)
+    // genCodeMessageFieldClone(typeName, helper)
 
     // func unpack
     genCodeMessageFieldUnpack2(typeName, fields, helper)

@@ -29,36 +29,6 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
-    protected func m_size(): Int64 {
-        var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
-        return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty()
-    }
-
-    protected func m_clear(): Unit {
-        p_name = ""
-        p_id = 0
-        p_email = ""
-    }
-
-    public func copyFrom(src: Person1): Person1 {
-        p_name = src.p_name
-        p_id = src.p_id
-        p_email = src.p_email
-        m_innerCopyFrom(src)
-        return this
-    }
-
-    public func clone(): Person1 {
-        return Person1().copyFrom(this)
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()

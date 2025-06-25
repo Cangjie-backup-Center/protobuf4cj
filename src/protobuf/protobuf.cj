@@ -182,8 +182,8 @@ public interface Enum<E> <: Int32Enum where E <: Enum<E> {
 }
 
 public interface TypedMessage<M>  {
-    func clone(): M
-    func copyFrom(that: M): M
+    func clone(): M{throw Exception('slim')}
+    func copyFrom(that: M): M{throw Exception('slim')}
     // func mergeFrom(that: M): Unit
     static func empty(): M
     // static func fromBytes(src: Collection<Byte>): M

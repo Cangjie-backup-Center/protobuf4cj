@@ -24,33 +24,6 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
 
     public mut prop frequency: Int64 { get() { p_frequency } set(_v) { p_frequency = _v; markDirty() } }
 
-    protected func m_size(): Int64 {
-        var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_frequency != 0) { _x += 1 + varintSize(p_frequency) }
-        return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_frequency == 0
-    }
-
-    protected func m_clear(): Unit {
-        p_name = ""
-        p_frequency = 0
-    }
-
-    public func copyFrom(src: CPU): CPU {
-        p_name = src.p_name
-        p_frequency = src.p_frequency
-        m_innerCopyFrom(src)
-        return this
-    }
-
-    public func clone(): CPU {
-        return CPU().copyFrom(this)
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()

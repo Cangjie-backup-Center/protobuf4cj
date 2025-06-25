@@ -19,7 +19,7 @@ public abstract class MessageLite <: ToString {
     }
 
     /* message packed size */
-    protected func m_size(): Int64
+    protected open func m_size(): Int64{throw Exception('slim')}
     public prop size: Int64 { get() {
         if (m_cachedSize == -1) {
             var sum = m_size()
@@ -59,7 +59,7 @@ public abstract class MessageLite <: ToString {
      */
 
     /* message is empty */
-    protected func m_isEmpty(): Bool
+    protected open func m_isEmpty(): Bool{throw Exception('slim')}
     public func isEmpty(): Bool {
         if (m_cachedSize == 0) {
             return true
@@ -74,7 +74,7 @@ public abstract class MessageLite <: ToString {
     }
 
     /* message clear */
-    protected func m_clear(): Unit
+    protected open func m_clear(): Unit{throw Exception('slim')}
     public func clear() {
         if (m_cachedSize == 0) {
             return

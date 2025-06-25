@@ -41,46 +41,6 @@ public class Person <: MessageLite & TypedMessage<Person> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
-    protected func m_size(): Int64 {
-        var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
-        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
-        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
-        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
-        return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
-    protected func m_clear(): Unit {
-        p_name = ""
-        p_id = 0
-        p_email = ""
-        phones.clear()
-        socialAccounts.clear()
-        associates.clear()
-    }
-
-    public func copyFrom(src: Person): Person {
-        p_name = src.p_name
-        p_id = src.p_id
-        p_email = src.p_email
-        phones.copyFrom(src.phones)
-        socialAccounts.copyFrom(src.socialAccounts)
-        associates.copyFrom(src.associates)
-        m_innerCopyFrom(src)
-        return this
-    }
-
-    public func clone(): Person {
-        return Person().copyFrom(this)
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -117,7 +77,7 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: PhoneType0 = PhoneType0.empty(),
+        phoneType!: PhoneType0 = -1,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -133,38 +93,11 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
-    protected func m_size(): Int64 {
-        var _x = 0
-        if (!p_phoneType.isEmpty()) { _x += 1 + sintSize(p_phoneType.value()) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
-        return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_phoneType.isEmpty() && p_phoneNumber.isEmpty()
-    }
-
-    protected func m_clear(): Unit {
-        p_phoneType = PhoneType0.empty()
-        p_phoneNumber = ""
-    }
-
-    public func copyFrom(src: Phone): Phone {
-        p_phoneType = src.p_phoneType
-        p_phoneNumber = src.p_phoneNumber
-        m_innerCopyFrom(src)
-        return this
-    }
-
-    public func clone(): Phone {
-        return Phone().copyFrom(this)
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = PhoneType0.parse(src.parseInt32())
+                case 1 => p_phoneType = (src.parseInt32())
                 case 2 => p_phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
@@ -174,7 +107,7 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
 
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType.isEmpty()) { outappend(8); out.packVarint(p_phoneType.value()) }
+        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -184,62 +117,46 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
 }
 
 public class SocialAccount <: MessageLite & TypedMessage<SocialAccount> {
-    private var p_account: SocialAccount_Oneof_Account
+    private var account_: Any = ()
+    private var accountCase_: Int32 = 0
 
-    public init(
-        account!: SocialAccount_Oneof_Account = SocialAccount_Oneof_Account.None
-    ) {
-        this.p_account = account
+    public init() {
         m_init()
     }
 
     private func m_init() {
-        m_init(p_account)
         m_innerInit()
     }
 
-    public mut prop account: SocialAccount_Oneof_Account { get() { p_account } set(_v) { m_assign(p_account, _v); p_account = _v; markDirty() } }
-
-    public prop hasQq: Bool { get() { match(p_account) { case QQ(_) => true case _ => false } } }
-    public mut prop qq: String { get() { match (p_account) { case QQ(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) { m_assign(p_account); p_account = SocialAccount_Oneof_Account.QQ(_v); markDirty() } }
-
-    public prop hasWechat: Bool { get() { match(p_account) { case WECHAT(_) => true case _ => false } } }
-    public mut prop wechat: String { get() { match (p_account) { case WECHAT(_v) => _v case _ => throw UnexpectedOneofException() } } set(_v) { m_assign(p_account); p_account = SocialAccount_Oneof_Account.WECHAT(_v); markDirty() } }
-
-    protected func m_size(): Int64 {
-        var _x = 0
-        match (p_account) {
-            case QQ(_v) => _x += 1 + binSize(_v)
-            case WECHAT(_v) => _x += 1 + binSize(_v)
-            case _ => ()
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
+        if (accountCase_ == 1 && account_ is String) {
+            (account_ as String).getOrThrow()
+        } else {
+            throw UnexpectedOneofException()
         }
-        return _x
     }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    protected func m_isEmpty(): Bool {
-        p_account.isEmpty()
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
+        if (accountCase_ == 2 && account_ is String) {
+            (account_ as String).getOrThrow()
+        } else {
+            throw UnexpectedOneofException()
+        }
     }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    protected func m_clear(): Unit {
-        m_assign(p_account); p_account = None
-    }
-
-    public func copyFrom(src: SocialAccount): SocialAccount {
-        m_assign(p_account); p_account = m_init(src.p_account.clone())
-        m_innerCopyFrom(src)
-        return this
-    }
-
-    public func clone(): SocialAccount {
-        return SocialAccount().copyFrom(this)
-    }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => account = SocialAccount_Oneof_Account.QQ(src.parseString())
-                case 2 => account = SocialAccount_Oneof_Account.WECHAT(src.parseString())
+                case 1 => setQq(src.parseString())
+                case 2 => setWechat(src.parseString())
                 case _ => m_unknown(src, _x)
             }
         }
@@ -248,9 +165,9 @@ public class SocialAccount <: MessageLite & TypedMessage<SocialAccount> {
 
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        match (p_account) {
-            case QQ(_v) => outappend(10); out.packBin(_v)
-            case WECHAT(_v) => outappend(18); out.packBin(_v)
+        match (0) {
+            case _ where hasQq() => outappend(10); out.packBin(getQq())
+            case _ where hasWechat() => outappend(18); out.packBin(getWechat())
             case _ => ()
         }
         m_unknown(out)
@@ -260,57 +177,8 @@ public class SocialAccount <: MessageLite & TypedMessage<SocialAccount> {
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount(); _x.unpack(src); _x }
 }
 
-public enum SocialAccount_Oneof_Account <: OneofGroup {
-    QQ(String) | WECHAT(String) | None
-
-    public func clone(): SocialAccount_Oneof_Account {
-        match (this) {
-            case _ => this
-        }
-    }
-
-    public func mutableData(): ?MessageLite {
-        match (this) {
-            case _ => Option<MessageLite>.None
-        }
-    }
-
-    public func isEmpty(): Bool {
-        match (this) {
-            case None => true
-            case _ => false
-        }
-    }
-
-    public func which() {
-        match (this) {
-            case QQ(_) => "qq"
-            case WECHAT(_) => "wechat"
-            case None => ""
-        }
-    }
-}
-
-public enum Example_Kind {
-    A
-
-    public func value(): Int32 {
-        match(this) {
-            case A => 0
-        }
-    }
-
-    public func isEmpty() { match (this) { case A => true case _ => false } }
-
-    public static func empty(): Example_Kind { A }
-
-    public static func parse(value: Int32): Example_Kind {
-        match(value) {
-            case 0 => A
-            case _ => throw InvalidEnumValueException("Example_Kind", value)
-        }
-    }
-}
+public type Example_Kind = Int32
+public const Example_Kind__A: Example_Kind = 0
 
 public class Example <: MessageLite & TypedMessage<Example> {
     public init() { m_innerInit() }
@@ -341,35 +209,11 @@ public class A <: MessageLite & TypedMessage<A> {
         m_innerInit()
     }
 
-    protected func m_size(): Int64 {
-        var _x = 0
-        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i.value()) }; _x += 1 + varintSize(_s) + _s }
-        return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
-    }
-
-    protected func m_clear(): Unit {
-        kind.clear()
-    }
-
-    public func copyFrom(src: A): A {
-        kind.copyFrom(src.kind)
-        m_innerCopyFrom(src)
-        return this
-    }
-
-    public func clone(): A {
-        return A().copyFrom(this)
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, Kind.parse(_s.parseInt32())) } } else { s_add(kind, Kind.parse(src.parseInt32())) }
+                case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
             }
         }
@@ -378,7 +222,7 @@ public class A <: MessageLite & TypedMessage<A> {
 
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i.value()) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i.value()) } }
+        if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
         m_unknown(out)
     }
 
@@ -386,48 +230,10 @@ public class A <: MessageLite & TypedMessage<A> {
     public static func fromBytes(src: BytesReader) { let _x = A(); _x.unpack(src); _x }
 }
 
-public enum PhoneType0 {
-    MOBILE0 | HOME1 | WORK2
+public type PhoneType0 = Int32
+public const PhoneType0__MOBILE0: PhoneType0 = 0
+public const PhoneType0__HOME1: PhoneType0 = 1
+public const PhoneType0__WORK2: PhoneType0 = 2
 
-    public func value(): Int32 {
-        match(this) {
-            case MOBILE0 => 0
-            case HOME1 => 1
-            case WORK2 => 2
-        }
-    }
-
-    public func isEmpty() { match (this) { case MOBILE0 => true case _ => false } }
-
-    public static func empty(): PhoneType0 { MOBILE0 }
-
-    public static func parse(value: Int32): PhoneType0 {
-        match(value) {
-            case 0 => MOBILE0
-            case 1 => HOME1
-            case 2 => WORK2
-            case _ => throw InvalidEnumValueException("PhoneType0", value)
-        }
-    }
-}
-
-public enum Kind {
-    KA
-
-    public func value(): Int32 {
-        match(this) {
-            case KA => 0
-        }
-    }
-
-    public func isEmpty() { match (this) { case KA => true case _ => false } }
-
-    public static func empty(): Kind { KA }
-
-    public static func parse(value: Int32): Kind {
-        match(value) {
-            case 0 => KA
-            case _ => throw InvalidEnumValueException("Kind", value)
-        }
-    }
-}
+public type Kind = Int32
+public const Kind__KA: Kind = 0

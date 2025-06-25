@@ -275,7 +275,7 @@ func fileProcess(desc: FileDescriptorProto, deps: HashSet<String>, file: CodeGen
 
     // all enum
     for (e in desc.enumType) {
-        genCodeEnum(e, helper)
+        genCodeEnumSimple(e, helper)
     }
 
     // all service
@@ -324,7 +324,7 @@ func genCodeMessage(msg: DescriptorProto, helper: GenCodeHelper): Unit {
     for (m in msg.nestedType) { genCodeMessage(m, helper) }
 
     // gen nested enum
-    for (e in msg.enumType) { genCodeEnum(e, helper) }
+    for (e in msg.enumType) { genCodeEnumSimple(e, helper) }
 
     // nested pop
     helper.nestedPop()
@@ -355,10 +355,18 @@ func genCodeMessage(msg: DescriptorProto, helper: GenCodeHelper): Unit {
     genCodeMessageExtension(typeName, extensions, helper)
 
     // oneof group enum
-    genCodeOneofGroup(typeName, helper)
+    // genCodeOneofGroup(typeName, helper)
 
     // todo extension range
     // todo reserved range
+}
+
+func genCodeEnumSimple(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
+    let typeName = helper.getNestedTypeName(e.name)
+    let values = e.value
+    let append: (String) -> Unit = helper.outbuf.append
+    append("\npublic type ${typeName} = Int32\n")
+    for (v in values) { append("public const ${typeName}__${getEnumItemName(v.name)}: ${typeName} = ${v.number}\n") }
 }
 
 func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
@@ -463,14 +471,14 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
 
 /* oneof unpack expr */
 func getOneofFieldUnapckExpr(typeName: String, name: String, field: FieldDescriptorProto) {
-    "${getMessagePropName(name)} = ${typeName}_Oneof_${titleCase(name)}.${enumCase(field.name)}(" + match (field.type_) {
+    "set${titleCase(field.name)}(" + match (field.type_) {
         case TYPE_DOUBLE => "src.parseFloat64()"
         case TYPE_FLOAT => "src.parseFloat32()"
         case TYPE_INT64 => "src.parseInt64()"
         case TYPE_UINT64 => "src.parseUInt64()"
         case TYPE_INT32 => "src.parseInt32()"
         case TYPE_UINT32 => "src.parseUInt32()"
-        case TYPE_ENUM => "${field.shortTypeName}.parse(src.parseInt32())"
+        case TYPE_ENUM => "(src.parseInt32())"
         case TYPE_BOOL => "src.parseBool()"
         case TYPE_STRING => "src.parseString()"
         case TYPE_MESSAGE => "${field.shortTypeName}.fromBytes(subReader(src))"
@@ -540,7 +548,7 @@ func initValue(field: FieldDescriptorProto) {
         case TYPE_UINT64 => "UInt64(0)"
         case TYPE_INT32 => "Int32(0)"
         case TYPE_UINT32 => "UInt32(0)"
-        case TYPE_ENUM => "${field.shortTypeName}.empty()"
+        case TYPE_ENUM => "-1"
         case TYPE_BOOL => "false"
         case TYPE_STRING => "\"\""
         case TYPE_MESSAGE => "${field.shortTypeName}()"
@@ -569,7 +577,8 @@ func namedNoEmpty(name: String, field: FieldDescriptorProto) {
     match (field.type_) {
         case TYPE_DOUBLE | TYPE_FLOAT => "${name} != .0"
         case TYPE_BOOL => "${name}"
-        case TYPE_ENUM | TYPE_MESSAGE | TYPE_STRING | TYPE_BYTES => "!${name}.isEmpty()"
+        case TYPE_ENUM => "!${name}==-1"
+        case TYPE_MESSAGE | TYPE_STRING | TYPE_BYTES => "!${name}.isEmpty()"
         case _ => "${name} != 0"
     }
 }
@@ -582,7 +591,7 @@ func namedSize(name: String, field: FieldDescriptorProto) {
         case TYPE_FIXED32 | TYPE_SFIXED32 | TYPE_FLOAT => "4"
         case TYPE_BYTES | TYPE_STRING | TYPE_MESSAGE => "binSize(${name})"
         case TYPE_SINT32 | TYPE_SINT64 => "sintSize(${name})"
-        case TYPE_ENUM => "sintSize(${name}.value())"
+        case TYPE_ENUM => "sintSize(${name})"
         case _ => log(1.1,field.type_,name);"varintSize(${name})"
     }
 }
@@ -596,7 +605,7 @@ func namedPack(name: String, field: FieldDescriptorProto) {
         case TYPE_BYTES | TYPE_STRING => "${packTagOut(field.number, PREFIXED)}; out.packBin(${name})"
         case TYPE_MESSAGE => "${packTagOut(field.number, PREFIXED)}; out.packVarint(${name}.size); ${name}.pack(out)" /* for performance */
         case TYPE_SINT32 | TYPE_SINT64 => "${packTagOut(field.number, VARINT)}; out.packSInt(${name})"
-        case TYPE_ENUM => "${packTagOut(field.number, VARINT)}; out.packVarint(${name}.value())"
+        case TYPE_ENUM => "${packTagOut(field.number, VARINT)}; out.packVarint(${name})"
         case _ => "${packTagOut(field.number, VARINT)}; out.packVarint(${name})"
     }
 }
@@ -610,7 +619,7 @@ func namedParseSrc(name: String, src: String, field: FieldDescriptorProto) {
         case TYPE_UINT64 => " = ${src}.parseUInt64()"
         case TYPE_INT32 => " = ${src}.parseInt32()"
         case TYPE_UINT32 => " = ${src}.parseUInt32()"
-        case TYPE_ENUM => " = ${field.shortTypeName}.parse(${src}.parseInt32())"
+        case TYPE_ENUM => " = (${src}.parseInt32())"
         case TYPE_BOOL => " = ${src}.parseBool()"
         case TYPE_STRING => " = ${src}.parseString()"
         case TYPE_MESSAGE => ".unpack(subReader(${src}))"
