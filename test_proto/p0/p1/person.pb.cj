@@ -15,7 +15,7 @@ public class Person <: Message {
     public var email: String
     public let phones: RepeatedField<String>
     public let relations: MapField<String, Person>
-    public var kind: Kind
+    public var kind: Int32/*Kind*/
     private var others_: Any = ()
     private var othersCase_: Int32 = 0
 
@@ -25,7 +25,7 @@ public class Person <: Message {
         email!: String = "",
         phones!: RepeatedField<String> = RepeatedField(),
         relations!: MapField<String, Person> = MapField(),
-        kind!: Kind = -1
+        kind!: Int32/*Kind*/ = -1
     ) {
         this.name = name
         this.id = id
@@ -64,7 +64,11 @@ public class Person <: Message {
 
     public static func empty(): Person { Person() }
 }
+//@InteropV2[ArkTS]
+public func PersonUnpack(bytes: Array<Byte>): Person {
+    fromBinary<Person>(PersonSchema, bytes /*tomsg*/)
+}
 
 public type Kind = Int32
-public const Kind__A: Kind = 0
-public const Kind__B: Kind = 1
+public const Kind__A: Int32 = 0
+public const Kind__B: Int32 = 1

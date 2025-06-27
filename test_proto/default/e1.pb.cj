@@ -30,3 +30,7 @@ public class Person1 <: Message {
 
     public static func empty(): Person1 { Person1() }
 }
+//@InteropV2[ArkTS]
+public func Person1Unpack(bytes: Array<Byte>): Person1 {
+    fromBinary<Person1>(Person1Schema, bytes /*tomsg*/)
+}

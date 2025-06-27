@@ -690,6 +690,17 @@ func genSchema(typeName: String, helper: GenCodeHelper){
     helper.outbuf.append("\npublic let ${typeName}Schema: DescMessage = messageDesc<${typeName}>(file_${info.file.shortName}, ${info.path}, ${info.paths})\n")
 }
 
+/* Schema */
+func genMsgUnpack(typeName: String, helper: GenCodeHelper){
+    let info = helper.schemas[typeName]
+    helper.outbuf.append("""
+//@InteropV2[ArkTS]
+public func ${typeName}Unpack(bytes: Array<Byte>): ${typeName} {
+    fromBinary<${typeName}>(${typeName}Schema, bytes /*tomsg*/)
+}
+""")
+}
+
 /* gen proto3 message codes */
 func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
     let append: (String) -> Unit = helper.outbuf.append
@@ -743,6 +754,8 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
 
     // message end
     append("}\n")
+
+    genMsgUnpack(typeName, helper)
 
     // message builder
     // genCodeMessageBuilder(typeName, fields, helper)

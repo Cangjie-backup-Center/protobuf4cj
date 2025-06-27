@@ -25,3 +25,7 @@ public class CPU <: Message {
 
     public static func empty(): CPU { CPU() }
 }
+//@InteropV2[ArkTS]
+public func CPUUnpack(bytes: Array<Byte>): CPU {
+    fromBinary<CPU>(CPUSchema, bytes /*tomsg*/)
+}

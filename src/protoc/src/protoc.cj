@@ -383,7 +383,7 @@ func genCodeEnumSimple(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     let values = e.value
     let append: (String) -> Unit = helper.outbuf.append
     append("\npublic type ${typeName} = Int32\n")
-    for (v in values) { append("public const ${typeName}__${getEnumItemName(v.name)}: ${typeName} = ${v.number}\n") }
+    for (v in values) { append("public const ${typeName}__${getEnumItemName(v.name)}: Int32 = ${v.number}\n") }
 }
 
 func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
@@ -544,7 +544,7 @@ func typeConvert(field: FieldDescriptorProto) {
         case TYPE_UINT64 => "UInt64"
         case TYPE_INT32 => "Int32"
         case TYPE_UINT32 => "UInt32"
-        case TYPE_ENUM => "${field.shortTypeName}"
+        case TYPE_ENUM => "Int32/*${field.shortTypeName}*/"
         case TYPE_BOOL => "Bool"
         case TYPE_STRING => "String"
         case TYPE_MESSAGE => "${field.shortTypeName}"

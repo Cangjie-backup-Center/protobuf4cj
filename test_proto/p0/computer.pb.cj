@@ -27,6 +27,10 @@ public class Computer <: Message {
 
     public static func empty(): Computer { Computer() }
 }
+//@InteropV2[ArkTS]
+public func ComputerUnpack(bytes: Array<Byte>): Computer {
+    fromBinary<Computer>(ComputerSchema, bytes /*tomsg*/)
+}
 
 public let CPUSchema: DescMessage = messageDesc<CPU>(file_computer, 1, [])
 
@@ -47,7 +51,11 @@ public class CPU <: Message {
 
     public static func empty(): CPU { CPU() }
 }
+//@InteropV2[ArkTS]
+public func CPUUnpack(bytes: Array<Byte>): CPU {
+    fromBinary<CPU>(CPUSchema, bytes /*tomsg*/)
+}
 
 public type PhoneType = Int32
-public const PhoneType__MOBILE: PhoneType = 0
-public const PhoneType__FIXED: PhoneType = 1
+public const PhoneType__MOBILE: Int32 = 0
+public const PhoneType__FIXED: Int32 = 1

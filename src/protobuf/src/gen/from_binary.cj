@@ -1,10 +1,9 @@
 package protobuf.gen
 
-func fromBinary(
+public func fromBinary<T>(
     schema: DescMessage,
-    bytes: Array<Byte>,
-    options: ?BinaryReadOptions
-): DescMessage {
+    bytes: Array<Byte>
+): T {
     //   let msg = reflect(schema, undefined, false)
     //   readMessage(
     //     msg,
@@ -17,7 +16,7 @@ func fromBinary(
     throw Exception('TODO')
 }
 
-interface BinaryReadOptions {
+public interface BinaryReadOptions {
     /**
      * Retain unknown fields during parsing? The default behavior is to retain
      * unknown fields and include them in the serialized output.

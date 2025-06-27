@@ -39,16 +39,20 @@ public class Person <: Message {
 
     public static func empty(): Person { Person() }
 }
+//@InteropV2[ArkTS]
+public func PersonUnpack(bytes: Array<Byte>): Person {
+    fromBinary<Person>(PersonSchema, bytes /*tomsg*/)
+}
 
 public let PhoneSchema: DescMessage = messageDesc<Phone>(file_example, 1, [])
 
 //@InteropV2[ArkTS]
 public class Phone <: Message {
-    public var phoneType: PhoneType0
+    public var phoneType: Int32/*PhoneType0*/
     public var phoneNumber: String
 
     public init(
-        phoneType!: PhoneType0 = -1,
+        phoneType!: Int32/*PhoneType0*/ = -1,
         phoneNumber!: String = ""
     ) {
         this.phoneType = phoneType
@@ -58,6 +62,10 @@ public class Phone <: Message {
     public func set__phoneNumber(v:String): Unit { this.phoneNumber = v }
 
     public static func empty(): Phone { Phone() }
+}
+//@InteropV2[ArkTS]
+public func PhoneUnpack(bytes: Array<Byte>): Phone {
+    fromBinary<Phone>(PhoneSchema, bytes /*tomsg*/)
 }
 
 public let SocialAccountSchema: DescMessage = messageDesc<SocialAccount>(file_example, 2, [])
@@ -95,9 +103,13 @@ public class SocialAccount <: Message {
 
     public static func empty(): SocialAccount { SocialAccount() }
 }
+//@InteropV2[ArkTS]
+public func SocialAccountUnpack(bytes: Array<Byte>): SocialAccount {
+    fromBinary<SocialAccount>(SocialAccountSchema, bytes /*tomsg*/)
+}
 
 public type Example_Kind = Int32
-public const Example_Kind__A: Example_Kind = 0
+public const Example_Kind__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example <: Message {
@@ -108,21 +120,25 @@ public let ASchema: DescMessage = messageDesc<A>(file_example, 4, [])
 
 //@InteropV2[ArkTS]
 public class A <: Message {
-    public let kind: RepeatedField<Kind>
+    public let kind: RepeatedField<Int32/*Kind*/>
 
     public init(
-        kind!: RepeatedField<Kind> = RepeatedField()
+        kind!: RepeatedField<Int32/*Kind*/> = RepeatedField()
     ) {
         this.kind = kind
     }
 
     public static func empty(): A { A() }
 }
+//@InteropV2[ArkTS]
+public func AUnpack(bytes: Array<Byte>): A {
+    fromBinary<A>(ASchema, bytes /*tomsg*/)
+}
 
 public type PhoneType0 = Int32
-public const PhoneType0__MOBILE0: PhoneType0 = 0
-public const PhoneType0__HOME1: PhoneType0 = 1
-public const PhoneType0__WORK2: PhoneType0 = 2
+public const PhoneType0__MOBILE0: Int32 = 0
+public const PhoneType0__HOME1: Int32 = 1
+public const PhoneType0__WORK2: Int32 = 2
 
 public type Kind = Int32
-public const Kind__KA: Kind = 0
+public const Kind__KA: Int32 = 0
