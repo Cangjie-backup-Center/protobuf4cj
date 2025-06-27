@@ -8,6 +8,7 @@ public let file_example: DescFile = fileDesc("Cg1leGFtcGxlLnByb3RvEgJwMCKbAgoGUG
 
 public let PersonSchema: DescMessage = messageDesc<Person>(file_example, 0, [])
 
+//@InteropV2[ArkTS]
 public class Person <: Message {
     public var name: String
     public var id: Int32
@@ -36,11 +37,12 @@ public class Person <: Message {
 
     public func set__email(v:String): Unit { this.email = v }
 
-    public static func `empty`(): Person { Person() }
+    public static func empty(): Person { Person() }
 }
 
 public let PhoneSchema: DescMessage = messageDesc<Phone>(file_example, 1, [])
 
+//@InteropV2[ArkTS]
 public class Phone <: Message {
     public var phoneType: PhoneType0
     public var phoneNumber: String
@@ -55,11 +57,12 @@ public class Phone <: Message {
 
     public func set__phoneNumber(v:String): Unit { this.phoneNumber = v }
 
-    public static func `empty`(): Phone { Phone() }
+    public static func empty(): Phone { Phone() }
 }
 
 public let SocialAccountSchema: DescMessage = messageDesc<SocialAccount>(file_example, 2, [])
 
+//@InteropV2[ArkTS]
 public class SocialAccount <: Message {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -90,17 +93,20 @@ public class SocialAccount <: Message {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
-    public static func `empty`(): SocialAccount { SocialAccount() }
+    public static func empty(): SocialAccount { SocialAccount() }
 }
 
 public type Example_Kind = Int32
 public const Example_Kind__A: Example_Kind = 0
 
-public class Example {
+//@InteropV2[ArkTS]
+public class Example <: Message {
+    public init(){}
 }
 
 public let ASchema: DescMessage = messageDesc<A>(file_example, 4, [])
 
+//@InteropV2[ArkTS]
 public class A <: Message {
     public let kind: RepeatedField<Kind>
 
@@ -110,7 +116,7 @@ public class A <: Message {
         this.kind = kind
     }
 
-    public static func `empty`(): A { A() }
+    public static func empty(): A { A() }
 }
 
 public type PhoneType0 = Int32

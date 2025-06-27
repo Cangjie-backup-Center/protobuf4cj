@@ -8,6 +8,7 @@ public let file_component: DescFile = fileDesc("Cg9jb21wb25lbnQucHJvdG8SBXAwLnAx
 
 public let CPUSchema: DescMessage = messageDesc<CPU>(file_component, 0, [])
 
+//@InteropV2[ArkTS]
 public class CPU <: Message {
     public var name: String
     public var frequency: Int64
@@ -22,5 +23,5 @@ public class CPU <: Message {
 
     public func set__name(v:String): Unit { this.name = v }
 
-    public static func `empty`(): CPU { CPU() }
+    public static func empty(): CPU { CPU() }
 }

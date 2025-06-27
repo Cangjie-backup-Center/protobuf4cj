@@ -8,6 +8,7 @@ public let file_e1: DescFile = fileDesc("CghlMS5wcm90bxIHZGVmYXVsdCJDCgdQZXJzb24
 
 public let Person1Schema: DescMessage = messageDesc<Person1>(file_e1, 0, [])
 
+//@InteropV2[ArkTS]
 public class Person1 <: Message {
     public var name: String
     public var id: Int32
@@ -27,5 +28,5 @@ public class Person1 <: Message {
 
     public func set__email(v:String): Unit { this.email = v }
 
-    public static func `empty`(): Person1 { Person1() }
+    public static func empty(): Person1 { Person1() }
 }

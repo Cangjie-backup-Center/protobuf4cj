@@ -8,6 +8,7 @@ public let file_person: DescFile = fileDesc("CgxwZXJzb24ucHJvdG8SBXAwLnAxIrICCgZ
 
 public let PersonSchema: DescMessage = messageDesc<Person>(file_person, 0, [])
 
+//@InteropV2[ArkTS]
 public class Person <: Message {
     public var name: String
     public var id: Int32
@@ -61,7 +62,7 @@ public class Person <: Message {
     public func isSetOthers(): Bool{ othersCase_!=0 }
     public func clearOthers(): Unit{ othersCase_=0; others_=() }
 
-    public static func `empty`(): Person { Person() }
+    public static func empty(): Person { Person() }
 }
 
 public type Kind = Int32

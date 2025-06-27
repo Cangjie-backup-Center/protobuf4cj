@@ -296,6 +296,7 @@ func genCodeMessageFieldClass(typeName: String, fields: RepeatedMessage<FieldDes
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
+    append("//@InteropV2[ArkTS]\n")
     append("public class ${typeName} <: Message {\n")
 
     for (field in fields where !field.hasOneofIndex) {

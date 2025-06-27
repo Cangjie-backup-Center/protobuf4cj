@@ -531,7 +531,7 @@ func getImplOneofGroupIsEmpty() {
 func getImplIterfaceApi(typeName: String) {
 """
 
-    public static func `empty`(): ${typeName} { ${typeName}() }
+    public static func empty(): ${typeName} { ${typeName}() }
 """
 }
 
@@ -655,7 +655,9 @@ func namedParseSrc(name: String, src: String, field: FieldDescriptorProto) {
 func getImplEmptyMessage(typeName: String) {
 """
 
-public class ${typeName} {
+//@InteropV2[ArkTS]
+public class ${typeName} <: Message {
+    public init(){}
 }
 """
 }

@@ -10,6 +10,7 @@ public let file_computer: DescFile = fileDesc("Cg5jb21wdXRlci5wcm90bxICcDAaD2Nvb
 
 public let ComputerSchema: DescMessage = messageDesc<Computer>(file_computer, 0, [])
 
+//@InteropV2[ArkTS]
 public class Computer <: Message {
     public var name: String
     public var cpu: pkg_p0_p1.CPU
@@ -24,11 +25,12 @@ public class Computer <: Message {
 
     public func set__name(v:String): Unit { this.name = v }
 
-    public static func `empty`(): Computer { Computer() }
+    public static func empty(): Computer { Computer() }
 }
 
 public let CPUSchema: DescMessage = messageDesc<CPU>(file_computer, 1, [])
 
+//@InteropV2[ArkTS]
 public class CPU <: Message {
     public var name: String
     public var frequency: Int64
@@ -43,7 +45,7 @@ public class CPU <: Message {
 
     public func set__name(v:String): Unit { this.name = v }
 
-    public static func `empty`(): CPU { CPU() }
+    public static func empty(): CPU { CPU() }
 }
 
 public type PhoneType = Int32
