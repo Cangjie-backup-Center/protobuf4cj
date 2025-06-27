@@ -511,7 +511,9 @@ func getImplIterfaceApi(typeName: String) {
 """
 
     public static func empty() { ${typeName}() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = ${typeName}(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 """
 }
 
@@ -592,7 +594,7 @@ func namedSize(name: String, field: FieldDescriptorProto) {
         case TYPE_BYTES | TYPE_STRING | TYPE_MESSAGE => "binSize(${name})"
         case TYPE_SINT32 | TYPE_SINT64 => "sintSize(${name})"
         case TYPE_ENUM => "sintSize(${name})"
-        case _ => log(1.1,field.type_,name);"varintSize(${name})"
+        case _ => "varintSize(${name})"
     }
 }
 
@@ -638,18 +640,21 @@ func namedParseSrc(name: String, src: String, field: FieldDescriptorProto) {
 func getImplEmptyMessage(typeName: String) {
 """
 
+//@InteropV2[ArkTS]
 public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: ${typeName}): ${typeName} { m_innerCopyFrom(src); return this }
-    public func clone(): ${typeName} { return ${typeName}().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { ${typeName}() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = ${typeName}(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 """
 }

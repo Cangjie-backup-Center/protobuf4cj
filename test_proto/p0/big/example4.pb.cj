@@ -3,6 +3,7 @@ package p0.big
 import std.collection.*
 import protobuf.*
 
+//@InteropV2[ArkTS]
 public class Person41 <: MessageLite & TypedMessage<Person41> {
     private var p_name: String
     private var p_id: Int32
@@ -28,6 +29,7 @@ public class Person41 <: MessageLite & TypedMessage<Person41> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -41,6 +43,19 @@ public class Person41 <: MessageLite & TypedMessage<Person41> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -57,6 +72,8 @@ public class Person41 <: MessageLite & TypedMessage<Person41> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -69,9 +86,12 @@ public class Person41 <: MessageLite & TypedMessage<Person41> {
     }
 
     public static func empty() { Person41() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person41(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone41 <: MessageLite & TypedMessage<Phone41> {
     private var p_phoneType: PhoneType41
     private var p_phoneNumber: String
@@ -85,6 +105,7 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -93,6 +114,15 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -105,6 +135,8 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -113,9 +145,12 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> {
     }
 
     public static func empty() { Phone41() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone41(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -124,6 +159,7 @@ public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -151,6 +187,18 @@ public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -163,6 +211,8 @@ public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -174,26 +224,32 @@ public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> {
     }
 
     public static func empty() { SocialAccount41() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount41(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example41_Kind41 = Int32
 public const Example41_Kind41__A: Example41_Kind41 = 0
 
+//@InteropV2[ArkTS]
 public class Example41 <: MessageLite & TypedMessage<Example41> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example41): Example41 { m_innerCopyFrom(src); return this }
-    public func clone(): Example41 { return Example41().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example41() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example41(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A41 <: MessageLite & TypedMessage<A41> {
     public let kind: RepeatedField<Kind41>
 
@@ -204,11 +260,20 @@ public class A41 <: MessageLite & TypedMessage<A41> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -220,6 +285,8 @@ public class A41 <: MessageLite & TypedMessage<A41> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -227,9 +294,12 @@ public class A41 <: MessageLite & TypedMessage<A41> {
     }
 
     public static func empty() { A41() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A41(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person42 <: MessageLite & TypedMessage<Person42> {
     private var p_name: String
     private var p_id: Int32
@@ -255,6 +325,7 @@ public class Person42 <: MessageLite & TypedMessage<Person42> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -268,6 +339,19 @@ public class Person42 <: MessageLite & TypedMessage<Person42> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -284,6 +368,8 @@ public class Person42 <: MessageLite & TypedMessage<Person42> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -296,9 +382,12 @@ public class Person42 <: MessageLite & TypedMessage<Person42> {
     }
 
     public static func empty() { Person42() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person42(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone42 <: MessageLite & TypedMessage<Phone42> {
     private var p_phoneType: PhoneType42
     private var p_phoneNumber: String
@@ -312,6 +401,7 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -320,6 +410,15 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -332,6 +431,8 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -340,9 +441,12 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> {
     }
 
     public static func empty() { Phone42() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone42(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -351,6 +455,7 @@ public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -378,6 +483,18 @@ public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -390,6 +507,8 @@ public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -401,26 +520,32 @@ public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> {
     }
 
     public static func empty() { SocialAccount42() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount42(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example42_Kind42 = Int32
 public const Example42_Kind42__A: Example42_Kind42 = 0
 
+//@InteropV2[ArkTS]
 public class Example42 <: MessageLite & TypedMessage<Example42> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example42): Example42 { m_innerCopyFrom(src); return this }
-    public func clone(): Example42 { return Example42().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example42() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example42(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A42 <: MessageLite & TypedMessage<A42> {
     public let kind: RepeatedField<Kind42>
 
@@ -431,11 +556,20 @@ public class A42 <: MessageLite & TypedMessage<A42> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -447,6 +581,8 @@ public class A42 <: MessageLite & TypedMessage<A42> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -454,9 +590,12 @@ public class A42 <: MessageLite & TypedMessage<A42> {
     }
 
     public static func empty() { A42() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A42(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person43 <: MessageLite & TypedMessage<Person43> {
     private var p_name: String
     private var p_id: Int32
@@ -482,6 +621,7 @@ public class Person43 <: MessageLite & TypedMessage<Person43> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -495,6 +635,19 @@ public class Person43 <: MessageLite & TypedMessage<Person43> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -511,6 +664,8 @@ public class Person43 <: MessageLite & TypedMessage<Person43> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -523,9 +678,12 @@ public class Person43 <: MessageLite & TypedMessage<Person43> {
     }
 
     public static func empty() { Person43() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person43(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone43 <: MessageLite & TypedMessage<Phone43> {
     private var p_phoneType: PhoneType43
     private var p_phoneNumber: String
@@ -539,6 +697,7 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -547,6 +706,15 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -559,6 +727,8 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -567,9 +737,12 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> {
     }
 
     public static func empty() { Phone43() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone43(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -578,6 +751,7 @@ public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -605,6 +779,18 @@ public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -617,6 +803,8 @@ public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -628,26 +816,32 @@ public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> {
     }
 
     public static func empty() { SocialAccount43() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount43(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example43_Kind43 = Int32
 public const Example43_Kind43__A: Example43_Kind43 = 0
 
+//@InteropV2[ArkTS]
 public class Example43 <: MessageLite & TypedMessage<Example43> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example43): Example43 { m_innerCopyFrom(src); return this }
-    public func clone(): Example43 { return Example43().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example43() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example43(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A43 <: MessageLite & TypedMessage<A43> {
     public let kind: RepeatedField<Kind43>
 
@@ -658,11 +852,20 @@ public class A43 <: MessageLite & TypedMessage<A43> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -674,6 +877,8 @@ public class A43 <: MessageLite & TypedMessage<A43> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -681,9 +886,12 @@ public class A43 <: MessageLite & TypedMessage<A43> {
     }
 
     public static func empty() { A43() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A43(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person44 <: MessageLite & TypedMessage<Person44> {
     private var p_name: String
     private var p_id: Int32
@@ -709,6 +917,7 @@ public class Person44 <: MessageLite & TypedMessage<Person44> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -722,6 +931,19 @@ public class Person44 <: MessageLite & TypedMessage<Person44> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -738,6 +960,8 @@ public class Person44 <: MessageLite & TypedMessage<Person44> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -750,9 +974,12 @@ public class Person44 <: MessageLite & TypedMessage<Person44> {
     }
 
     public static func empty() { Person44() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person44(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone44 <: MessageLite & TypedMessage<Phone44> {
     private var p_phoneType: PhoneType44
     private var p_phoneNumber: String
@@ -766,6 +993,7 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -774,6 +1002,15 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -786,6 +1023,8 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -794,9 +1033,12 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> {
     }
 
     public static func empty() { Phone44() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone44(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -805,6 +1047,7 @@ public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -832,6 +1075,18 @@ public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -844,6 +1099,8 @@ public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -855,26 +1112,32 @@ public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> {
     }
 
     public static func empty() { SocialAccount44() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount44(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example44_Kind44 = Int32
 public const Example44_Kind44__A: Example44_Kind44 = 0
 
+//@InteropV2[ArkTS]
 public class Example44 <: MessageLite & TypedMessage<Example44> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example44): Example44 { m_innerCopyFrom(src); return this }
-    public func clone(): Example44 { return Example44().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example44() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example44(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A44 <: MessageLite & TypedMessage<A44> {
     public let kind: RepeatedField<Kind44>
 
@@ -885,11 +1148,20 @@ public class A44 <: MessageLite & TypedMessage<A44> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -901,6 +1173,8 @@ public class A44 <: MessageLite & TypedMessage<A44> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -908,9 +1182,12 @@ public class A44 <: MessageLite & TypedMessage<A44> {
     }
 
     public static func empty() { A44() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A44(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person45 <: MessageLite & TypedMessage<Person45> {
     private var p_name: String
     private var p_id: Int32
@@ -936,6 +1213,7 @@ public class Person45 <: MessageLite & TypedMessage<Person45> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -949,6 +1227,19 @@ public class Person45 <: MessageLite & TypedMessage<Person45> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -965,6 +1256,8 @@ public class Person45 <: MessageLite & TypedMessage<Person45> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -977,9 +1270,12 @@ public class Person45 <: MessageLite & TypedMessage<Person45> {
     }
 
     public static func empty() { Person45() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person45(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone45 <: MessageLite & TypedMessage<Phone45> {
     private var p_phoneType: PhoneType45
     private var p_phoneNumber: String
@@ -993,6 +1289,7 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1001,6 +1298,15 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1013,6 +1319,8 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -1021,9 +1329,12 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> {
     }
 
     public static func empty() { Phone45() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone45(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -1032,6 +1343,7 @@ public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1059,6 +1371,18 @@ public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1071,6 +1395,8 @@ public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -1082,26 +1408,32 @@ public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> {
     }
 
     public static func empty() { SocialAccount45() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount45(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example45_Kind45 = Int32
 public const Example45_Kind45__A: Example45_Kind45 = 0
 
+//@InteropV2[ArkTS]
 public class Example45 <: MessageLite & TypedMessage<Example45> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example45): Example45 { m_innerCopyFrom(src); return this }
-    public func clone(): Example45 { return Example45().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example45() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example45(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A45 <: MessageLite & TypedMessage<A45> {
     public let kind: RepeatedField<Kind45>
 
@@ -1112,11 +1444,20 @@ public class A45 <: MessageLite & TypedMessage<A45> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1128,6 +1469,8 @@ public class A45 <: MessageLite & TypedMessage<A45> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -1135,9 +1478,12 @@ public class A45 <: MessageLite & TypedMessage<A45> {
     }
 
     public static func empty() { A45() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A45(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person46 <: MessageLite & TypedMessage<Person46> {
     private var p_name: String
     private var p_id: Int32
@@ -1163,6 +1509,7 @@ public class Person46 <: MessageLite & TypedMessage<Person46> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -1176,6 +1523,19 @@ public class Person46 <: MessageLite & TypedMessage<Person46> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1192,6 +1552,8 @@ public class Person46 <: MessageLite & TypedMessage<Person46> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -1204,9 +1566,12 @@ public class Person46 <: MessageLite & TypedMessage<Person46> {
     }
 
     public static func empty() { Person46() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person46(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone46 <: MessageLite & TypedMessage<Phone46> {
     private var p_phoneType: PhoneType46
     private var p_phoneNumber: String
@@ -1220,6 +1585,7 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1228,6 +1594,15 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1240,6 +1615,8 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -1248,9 +1625,12 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> {
     }
 
     public static func empty() { Phone46() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone46(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -1259,6 +1639,7 @@ public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1286,6 +1667,18 @@ public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1298,6 +1691,8 @@ public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -1309,26 +1704,32 @@ public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> {
     }
 
     public static func empty() { SocialAccount46() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount46(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example46_Kind46 = Int32
 public const Example46_Kind46__A: Example46_Kind46 = 0
 
+//@InteropV2[ArkTS]
 public class Example46 <: MessageLite & TypedMessage<Example46> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example46): Example46 { m_innerCopyFrom(src); return this }
-    public func clone(): Example46 { return Example46().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example46() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example46(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A46 <: MessageLite & TypedMessage<A46> {
     public let kind: RepeatedField<Kind46>
 
@@ -1339,11 +1740,20 @@ public class A46 <: MessageLite & TypedMessage<A46> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1355,6 +1765,8 @@ public class A46 <: MessageLite & TypedMessage<A46> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -1362,9 +1774,12 @@ public class A46 <: MessageLite & TypedMessage<A46> {
     }
 
     public static func empty() { A46() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A46(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person47 <: MessageLite & TypedMessage<Person47> {
     private var p_name: String
     private var p_id: Int32
@@ -1390,6 +1805,7 @@ public class Person47 <: MessageLite & TypedMessage<Person47> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -1403,6 +1819,19 @@ public class Person47 <: MessageLite & TypedMessage<Person47> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1419,6 +1848,8 @@ public class Person47 <: MessageLite & TypedMessage<Person47> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -1431,9 +1862,12 @@ public class Person47 <: MessageLite & TypedMessage<Person47> {
     }
 
     public static func empty() { Person47() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person47(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone47 <: MessageLite & TypedMessage<Phone47> {
     private var p_phoneType: PhoneType47
     private var p_phoneNumber: String
@@ -1447,6 +1881,7 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1455,6 +1890,15 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1467,6 +1911,8 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -1475,9 +1921,12 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> {
     }
 
     public static func empty() { Phone47() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone47(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -1486,6 +1935,7 @@ public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1513,6 +1963,18 @@ public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1525,6 +1987,8 @@ public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -1536,26 +2000,32 @@ public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> {
     }
 
     public static func empty() { SocialAccount47() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount47(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example47_Kind47 = Int32
 public const Example47_Kind47__A: Example47_Kind47 = 0
 
+//@InteropV2[ArkTS]
 public class Example47 <: MessageLite & TypedMessage<Example47> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example47): Example47 { m_innerCopyFrom(src); return this }
-    public func clone(): Example47 { return Example47().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example47() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example47(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A47 <: MessageLite & TypedMessage<A47> {
     public let kind: RepeatedField<Kind47>
 
@@ -1566,11 +2036,20 @@ public class A47 <: MessageLite & TypedMessage<A47> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1582,6 +2061,8 @@ public class A47 <: MessageLite & TypedMessage<A47> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -1589,9 +2070,12 @@ public class A47 <: MessageLite & TypedMessage<A47> {
     }
 
     public static func empty() { A47() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A47(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person48 <: MessageLite & TypedMessage<Person48> {
     private var p_name: String
     private var p_id: Int32
@@ -1617,6 +2101,7 @@ public class Person48 <: MessageLite & TypedMessage<Person48> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -1630,6 +2115,19 @@ public class Person48 <: MessageLite & TypedMessage<Person48> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1646,6 +2144,8 @@ public class Person48 <: MessageLite & TypedMessage<Person48> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -1658,9 +2158,12 @@ public class Person48 <: MessageLite & TypedMessage<Person48> {
     }
 
     public static func empty() { Person48() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person48(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone48 <: MessageLite & TypedMessage<Phone48> {
     private var p_phoneType: PhoneType48
     private var p_phoneNumber: String
@@ -1674,6 +2177,7 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1682,6 +2186,15 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1694,6 +2207,8 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -1702,9 +2217,12 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> {
     }
 
     public static func empty() { Phone48() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone48(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -1713,6 +2231,7 @@ public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1740,6 +2259,18 @@ public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1752,6 +2283,8 @@ public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -1763,26 +2296,32 @@ public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> {
     }
 
     public static func empty() { SocialAccount48() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount48(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example48_Kind48 = Int32
 public const Example48_Kind48__A: Example48_Kind48 = 0
 
+//@InteropV2[ArkTS]
 public class Example48 <: MessageLite & TypedMessage<Example48> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example48): Example48 { m_innerCopyFrom(src); return this }
-    public func clone(): Example48 { return Example48().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example48() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example48(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A48 <: MessageLite & TypedMessage<A48> {
     public let kind: RepeatedField<Kind48>
 
@@ -1793,11 +2332,20 @@ public class A48 <: MessageLite & TypedMessage<A48> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1809,6 +2357,8 @@ public class A48 <: MessageLite & TypedMessage<A48> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -1816,9 +2366,12 @@ public class A48 <: MessageLite & TypedMessage<A48> {
     }
 
     public static func empty() { A48() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A48(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person49 <: MessageLite & TypedMessage<Person49> {
     private var p_name: String
     private var p_id: Int32
@@ -1844,6 +2397,7 @@ public class Person49 <: MessageLite & TypedMessage<Person49> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -1857,6 +2411,19 @@ public class Person49 <: MessageLite & TypedMessage<Person49> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1873,6 +2440,8 @@ public class Person49 <: MessageLite & TypedMessage<Person49> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -1885,9 +2454,12 @@ public class Person49 <: MessageLite & TypedMessage<Person49> {
     }
 
     public static func empty() { Person49() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person49(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone49 <: MessageLite & TypedMessage<Phone49> {
     private var p_phoneType: PhoneType49
     private var p_phoneNumber: String
@@ -1901,6 +2473,7 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1909,6 +2482,15 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1921,6 +2503,8 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -1929,9 +2513,12 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> {
     }
 
     public static func empty() { Phone49() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone49(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -1940,6 +2527,7 @@ public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -1967,6 +2555,18 @@ public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1979,6 +2579,8 @@ public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -1990,26 +2592,32 @@ public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> {
     }
 
     public static func empty() { SocialAccount49() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount49(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example49_Kind49 = Int32
 public const Example49_Kind49__A: Example49_Kind49 = 0
 
+//@InteropV2[ArkTS]
 public class Example49 <: MessageLite & TypedMessage<Example49> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example49): Example49 { m_innerCopyFrom(src); return this }
-    public func clone(): Example49 { return Example49().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example49() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example49(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A49 <: MessageLite & TypedMessage<A49> {
     public let kind: RepeatedField<Kind49>
 
@@ -2020,11 +2628,20 @@ public class A49 <: MessageLite & TypedMessage<A49> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2036,6 +2653,8 @@ public class A49 <: MessageLite & TypedMessage<A49> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -2043,9 +2662,12 @@ public class A49 <: MessageLite & TypedMessage<A49> {
     }
 
     public static func empty() { A49() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A49(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Person410 <: MessageLite & TypedMessage<Person410> {
     private var p_name: String
     private var p_id: Int32
@@ -2071,6 +2693,7 @@ public class Person410 <: MessageLite & TypedMessage<Person410> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(phones)
         m_init(socialAccounts)
@@ -2084,6 +2707,19 @@ public class Person410 <: MessageLite & TypedMessage<Person410> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
+        if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
+        if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2100,6 +2736,8 @@ public class Person410 <: MessageLite & TypedMessage<Person410> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -2112,9 +2750,12 @@ public class Person410 <: MessageLite & TypedMessage<Person410> {
     }
 
     public static func empty() { Person410() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person410(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class Phone410 <: MessageLite & TypedMessage<Phone410> {
     private var p_phoneType: PhoneType410
     private var p_phoneNumber: String
@@ -2128,6 +2769,7 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -2136,6 +2778,15 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> {
 
     public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2148,6 +2799,8 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
@@ -2156,9 +2809,12 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> {
     }
 
     public static func empty() { Phone410() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Phone410(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> {
     private var account_: Any = ()
     private var accountCase_: Int32 = 0
@@ -2167,6 +2823,7 @@ public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -2194,6 +2851,18 @@ public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> {
     public func isSetAccount(): Bool{ accountCase_!=0 }
     public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        match (accountCase_) {
+            case 1 => let _v= getQq();_x += 1 + binSize(_v)
+            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+            case _ => ()
+        }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2206,6 +2875,8 @@ public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         match (0) {
@@ -2217,26 +2888,32 @@ public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> {
     }
 
     public static func empty() { SocialAccount410() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = SocialAccount410(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type Example410_Kind410 = Int32
 public const Example410_Kind410__A: Example410_Kind410 = 0
 
+//@InteropV2[ArkTS]
 public class Example410 <: MessageLite & TypedMessage<Example410> {
     public init() { m_innerInit() }
+    //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
-    protected func m_isEmpty(): Bool { true }
-    protected func m_clear(): Unit { }
-    public func copyFrom(src: Example410): Example410 { m_innerCopyFrom(src); return this }
-    public func clone(): Example410 { return Example410().copyFrom(this) }
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
+    public func pack(): Array<Byte> { super.pack() }
 
     public static func empty() { Example410() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let m = Example410(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
+//@InteropV2[ArkTS]
 public class A410 <: MessageLite & TypedMessage<A410> {
     public let kind: RepeatedField<Kind410>
 
@@ -2247,11 +2924,20 @@ public class A410 <: MessageLite & TypedMessage<A410> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_init(kind)
         m_innerInit()
     }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2263,6 +2949,8 @@ public class A410 <: MessageLite & TypedMessage<A410> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!kind.isEmpty()) { outappend(10); var _s = 0; for (_i in kind) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in kind) { out.packVarint(_i) } }
@@ -2270,7 +2958,9 @@ public class A410 <: MessageLite & TypedMessage<A410> {
     }
 
     public static func empty() { A410() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = A410(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
 
 public type PhoneType41 = Int32

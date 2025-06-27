@@ -300,7 +300,7 @@ func genCodeMessageFieldClass(typeName: String, fields: RepeatedMessage<FieldDes
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {\n")
+    append("//@InteropV2[ArkTS]\npublic class ${typeName} <: MessageLite & TypedMessage<${typeName}> {\n")
 
     for (field in fields where !field.hasOneofIndex) {
         append("    ${getFieldVarDefine(field)}\n")
@@ -359,6 +359,7 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
     // append("    }\n")
 
     /* m_init */
+    append("\n    //@InteropV2[ArkTS,Invisible]")
     append("\n    private func m_init() {\n")
 
     for (field in fields where !field.hasOneofIndex) {
@@ -423,6 +424,7 @@ func genCodeMessageFieldSize(fields: RepeatedMessage<FieldDescriptorProto>, help
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
+    append("    //@InteropV2[ArkTS,Invisible]\n")
     append("    protected func m_size(): Int64 {\n")
     append("        var _x = 0\n")
 
@@ -433,9 +435,9 @@ func genCodeMessageFieldSize(fields: RepeatedMessage<FieldDescriptorProto>, help
 
     /* oneof fields size */
     for ((name, ofields) in helper.oneofDecl) {
-        append("        match (p_${name}) {\n")
+        append("        match (${name}Case_) {\n")
         for (field in ofields) {
-            append("            case ${enumCase(field.name)}(_v) => _x += ${tagSize(UInt32(field.number))} + ${namedSize("_v", field)}\n")
+            append("            case ${field.number} => let _v= get${titleCase(field.name)}();_x += ${tagSize(UInt32(field.number))} + ${namedSize("_v", field)}\n")
         }
         append("            case _ => ()\n        }\n")
     }
@@ -623,6 +625,7 @@ func genCodeMessageFieldUnpack(typeName: String, fields: RepeatedMessage<FieldDe
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
+    append("    //@InteropV2[ArkTS,Invisible]\n")
     append("    public func unpack(src: BytesReader): Unit {\n")
     append("        while (!src.isEmpty()) {\n")
     append("            let _x = src.parseTag()\n")
@@ -650,6 +653,8 @@ func genCodeMessageFieldPack(fields: RepeatedMessage<FieldDescriptorProto>, help
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
+    append("    public func pack(): Array<Byte> {super.pack()}\n")
+    append("    //@InteropV2[ArkTS,Invisible]\n")
     append("    public func pack(out: BytesWriter): Unit {\n")
 
     append("        let outappend=out.append\n")
@@ -738,7 +743,7 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     genCodeMessageFieldProps(typeName, fields, helper)
 
     // func m_size
-    // genCodeMessageFieldSize(fields, helper)
+    genCodeMessageFieldSize(fields, helper)
 
     // func m_hashCode
     // genCodeMessageFieldHash(fields, helper)

@@ -114,7 +114,7 @@ public abstract class MessageLite <: ToString {
     public func unpack(src: BytesSlice): Unit { unpack(SimpleReader(src)) }
 
     /* pack message to bytes */
-    public func pack(): Bytes {
+    public open func pack(): Bytes {
         let out = SimpleWriter(size)
         pack(out)
 

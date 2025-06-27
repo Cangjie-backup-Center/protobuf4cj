@@ -3,6 +3,7 @@ package default
 import std.collection.*
 import protobuf.*
 
+//@InteropV2[ArkTS]
 public class Person1 <: MessageLite & TypedMessage<Person1> {
     private var p_name: String
     private var p_id: Int32
@@ -19,6 +20,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
         m_init()
     }
 
+    //@InteropV2[ArkTS,Invisible]
     private func m_init() {
         m_innerInit()
     }
@@ -29,6 +31,16 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
 
     public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
+        if (p_id != 0) { _x += 1 + varintSize(p_id) }
+        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        return _x
+    }
+
+    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -42,6 +54,8 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
         markDirty()
     }
 
+    public func pack(): Array<Byte> {super.pack()}
+    //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
@@ -51,5 +65,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
     }
 
     public static func empty() { Person1() }
+    //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader) { let _x = Person1(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
 }
