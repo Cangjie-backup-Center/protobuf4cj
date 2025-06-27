@@ -20,7 +20,7 @@ public class Computer <: MessageLite & TypedMessage<Computer> {
     }
 
     //@InteropV2[ArkTS,Invisible]
-    private func m_init() {
+    private func m_init():Unit {
         if (let Some(_v) <- p_cpu.data) { m_init(_v) }
         m_innerInit()
     }
@@ -59,10 +59,9 @@ public class Computer <: MessageLite & TypedMessage<Computer> {
         m_unknown(out)
     }
 
-    public static func empty() { Computer() }
     //@InteropV2[ArkTS,Invisible]
-    public static func fromBytes(src: BytesReader) { let _x = Computer(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
+    public static func fromBytes(src: BytesReader):Computer { let _x = Computer(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Computer { fromBytes(SimpleReader(src)) }
 }
 
 //@InteropV2[ArkTS]
@@ -80,7 +79,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
     }
 
     //@InteropV2[ArkTS,Invisible]
-    private func m_init() {
+    private func m_init():Unit {
         m_innerInit()
     }
 
@@ -118,10 +117,9 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
         m_unknown(out)
     }
 
-    public static func empty() { CPU() }
     //@InteropV2[ArkTS,Invisible]
-    public static func fromBytes(src: BytesReader) { let _x = CPU(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
+    public static func fromBytes(src: BytesReader):CPU { let _x = CPU(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):CPU { fromBytes(SimpleReader(src)) }
 }
 
 public type PhoneType = Int32

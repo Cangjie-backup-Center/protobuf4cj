@@ -18,7 +18,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
     }
 
     //@InteropV2[ArkTS,Invisible]
-    private func m_init() {
+    private func m_init():Unit {
         m_innerInit()
     }
 
@@ -56,8 +56,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
         m_unknown(out)
     }
 
-    public static func empty() { CPU() }
     //@InteropV2[ArkTS,Invisible]
-    public static func fromBytes(src: BytesReader) { let _x = CPU(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
+    public static func fromBytes(src: BytesReader):CPU { let _x = CPU(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):CPU { fromBytes(SimpleReader(src)) }
 }

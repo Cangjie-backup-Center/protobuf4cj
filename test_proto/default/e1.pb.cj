@@ -21,7 +21,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
     }
 
     //@InteropV2[ArkTS,Invisible]
-    private func m_init() {
+    private func m_init():Unit {
         m_innerInit()
     }
 
@@ -64,8 +64,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
         m_unknown(out)
     }
 
-    public static func empty() { Person1() }
     //@InteropV2[ArkTS,Invisible]
-    public static func fromBytes(src: BytesReader) { let _x = Person1(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
+    public static func fromBytes(src: BytesReader):Person1 { let _x = Person1(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person1 { fromBytes(SimpleReader(src)) }
 }

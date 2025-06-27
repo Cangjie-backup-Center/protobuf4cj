@@ -190,7 +190,7 @@ func genCodeMessageFieldInit2(typeName: String, fields: RepeatedMessage<FieldDes
     // append("    }\n")
 
     /* m_init */
-    append("\n    private func m_init() {\n")
+    append("\n    private func m_init():Unit {\n")
 
     for (field in fields where !field.hasOneofIndex) {
         if (field.label == LABEL_REPEATED) {

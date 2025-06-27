@@ -360,7 +360,7 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
 
     /* m_init */
     append("\n    //@InteropV2[ArkTS,Invisible]")
-    append("\n    private func m_init() {\n")
+    append("\n    private func m_init():Unit {\n")
 
     for (field in fields where !field.hasOneofIndex) {
         if (field.label == LABEL_REPEATED) {

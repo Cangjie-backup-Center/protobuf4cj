@@ -510,10 +510,9 @@ func getImplOneofGroupIsEmpty() {
 func getImplIterfaceApi(typeName: String) {
 """
 
-    public static func empty() { ${typeName}() }
     //@InteropV2[ArkTS,Invisible]
-    public static func fromBytes(src: BytesReader) { let _x = ${typeName}(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
+    public static func fromBytes(src: BytesReader):${typeName} { let _x = ${typeName}(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):${typeName} { fromBytes(SimpleReader(src)) }
 """
 }
 
@@ -526,7 +525,7 @@ func typeConvert(field: FieldDescriptorProto) {
         case TYPE_UINT64 => "UInt64"
         case TYPE_INT32 => "Int32"
         case TYPE_UINT32 => "UInt32"
-        case TYPE_ENUM => "${field.shortTypeName}"
+        case TYPE_ENUM => "Int32/*${field.shortTypeName}*/"
         case TYPE_BOOL => "Bool"
         case TYPE_STRING => "String"
         case TYPE_MESSAGE => "${field.shortTypeName}"
@@ -651,10 +650,9 @@ public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
     public func pack(): Array<Byte> { super.pack() }
 
-    public static func empty() { ${typeName}() }
     //@InteropV2[ArkTS,Invisible]
-    public static func fromBytes(src: BytesReader) { let m = ${typeName}(); m.unpack(src); m }
-    public static func fromBytes(src: Array<Byte>) { fromBytes(SimpleReader(src)) }
+    public static func fromBytes(src: BytesReader):${typeName} { let m = ${typeName}(); m.unpack(src); m }
+    public static func fromBytes(src: Array<Byte>):${typeName} { fromBytes(SimpleReader(src)) }
 }
 """
 }
