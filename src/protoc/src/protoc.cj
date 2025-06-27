@@ -314,8 +314,8 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
 
     // DescFile
     append("import protobuf.gen.*\n")
-    let dependencies = desc.dependency |> map{d=>"file_${d[..d.size-6]}"} |> collectString(delimiter: ",")
-    append('\npublic let file_${desc.shortName}: DescFile = fileDesc("${Base64Util.urlEncode(desc.pack())}", [${dependencies}])\n')
+    let dependencies = desc.dependency |> map{d=>"file_${fileMsgName(d)}"} |> collectString(delimiter: ",")
+    append('\npublic let file_${fileMsgName(desc.name)}: DescFile = fileDesc("${Base64Util.urlEncode(desc.pack())}", [${dependencies}])\n')
 }
 
 func genCodeMessageExtension(typeName: String, extensions: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
@@ -383,7 +383,10 @@ func genCodeEnumSimple(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     let values = e.value
     let append: (String) -> Unit = helper.outbuf.append
     append("\npublic type ${typeName} = Int32\n")
-    for (v in values) { append("public const ${typeName}__${getEnumItemName(v.name)}: Int32 = ${v.number}\n") }
+    for (v in values) { append("""
+//@InteropV2[ArkTS] //enum value
+public const ${typeName}__${getEnumItemName(v.name)}: Int32 = ${v.number}
+""") }
 }
 
 func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {

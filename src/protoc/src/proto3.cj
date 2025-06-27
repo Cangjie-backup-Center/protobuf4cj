@@ -607,26 +607,12 @@ func genCodeMessageFieldUnpack(typeName: String, fields: RepeatedMessage<FieldDe
 }
 
 /* message pack */
-func genCodeMessageFieldPack(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("    public func pack<T>(out: T): Unit where T <: BytesWriter {\n")
-
-    for (field in fields where !field.hasOneofIndex) {
-        append("        if (${getFieldNoEmptyExpr(field)}) { ${getFieldPackExpr(field)} }\n")
+func genCodeMessageFieldPack(typeName: String, helper: GenCodeHelper): Unit {
+    helper.outbuf.append("""
+    public func pack(): Array<Byte>{
+        toBinary<${typeName}>(${typeName}Schema, this)
     }
-
-    for ((name, ofields) in helper.oneofDecl) {
-        append("        match (p_${name}) {\n")
-        for (field in ofields) {
-            append("            case ${enumCase(field.name)}(_v) => ${namedPack("_v", field)}\n")
-        }
-        append("            case _ => ()\n")
-        append("        }\n")
-    }
-    append("        m_unknown(out)\n")
-    append("    }\n")
+""")
 }
 
 /* message toString */
@@ -687,7 +673,7 @@ func genCodeMessageBuilder(typeName: String, fields: RepeatedMessage<FieldDescri
 /* Schema */
 func genSchema(typeName: String, helper: GenCodeHelper){
     let info = helper.schemas[typeName]
-    helper.outbuf.append("\npublic let ${typeName}Schema: DescMessage = messageDesc<${typeName}>(file_${info.file.shortName}, ${info.path}, ${info.paths})\n")
+    helper.outbuf.append("\npublic let ${typeName}Schema: DescMessage = messageDesc<${typeName}>(file_${fileMsgName(info.file.name)}, ${info.path}, ${info.paths})\n")
 }
 
 /* Schema */
@@ -744,7 +730,7 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     // genCodeMessageFieldUnpack(typeName, fields, helper)
 
     // func pack
-    // genCodeMessageFieldPack(fields, helper)
+    genCodeMessageFieldPack(typeName, helper)
 
     // func toString
     // genCodeMessageFieldToString(fields, helper)
