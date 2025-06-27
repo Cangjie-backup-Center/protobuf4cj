@@ -227,7 +227,8 @@ public class SocialAccount <: MessageLite & TypedMessage<SocialAccount> {
 }
 
 public type Example_Kind = Int32
-public const Example_Kind__A: Example_Kind = 0
+//@InteropV2[ArkTS] //enum value
+public const Example_Kind__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example <: MessageLite & TypedMessage<Example> {
@@ -295,9 +296,13 @@ public class A <: MessageLite & TypedMessage<A> {
 }
 
 public type PhoneType0 = Int32
-public const PhoneType0__MOBILE0: PhoneType0 = 0
-public const PhoneType0__HOME1: PhoneType0 = 1
-public const PhoneType0__WORK2: PhoneType0 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType0__MOBILE0: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType0__HOME1: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType0__WORK2: Int32 = 2
 
 public type Kind = Int32
-public const Kind__KA: Kind = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind__KA: Int32 = 0

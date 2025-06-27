@@ -366,7 +366,7 @@ func genCodeEnumSimple(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     let values = e.value
     let append: (String) -> Unit = helper.outbuf.append
     append("\npublic type ${typeName} = Int32\n")
-    for (v in values) { append("public const ${typeName}__${getEnumItemName(v.name)}: ${typeName} = ${v.number}\n") }
+    for (v in values) { append("//@InteropV2[ArkTS] //enum value\npublic const ${typeName}__${getEnumItemName(v.name)}: Int32 = ${v.number}\n") }
 }
 
 func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {

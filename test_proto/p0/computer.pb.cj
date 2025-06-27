@@ -123,5 +123,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
 }
 
 public type PhoneType = Int32
-public const PhoneType__MOBILE: PhoneType = 0
-public const PhoneType__FIXED: PhoneType = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType__MOBILE: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType__FIXED: Int32 = 1

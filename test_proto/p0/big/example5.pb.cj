@@ -227,7 +227,8 @@ public class SocialAccount51 <: MessageLite & TypedMessage<SocialAccount51> {
 }
 
 public type Example51_Kind51 = Int32
-public const Example51_Kind51__A: Example51_Kind51 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example51_Kind51__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example51 <: MessageLite & TypedMessage<Example51> {
@@ -518,7 +519,8 @@ public class SocialAccount52 <: MessageLite & TypedMessage<SocialAccount52> {
 }
 
 public type Example52_Kind52 = Int32
-public const Example52_Kind52__A: Example52_Kind52 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example52_Kind52__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example52 <: MessageLite & TypedMessage<Example52> {
@@ -809,7 +811,8 @@ public class SocialAccount53 <: MessageLite & TypedMessage<SocialAccount53> {
 }
 
 public type Example53_Kind53 = Int32
-public const Example53_Kind53__A: Example53_Kind53 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example53_Kind53__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example53 <: MessageLite & TypedMessage<Example53> {
@@ -1100,7 +1103,8 @@ public class SocialAccount54 <: MessageLite & TypedMessage<SocialAccount54> {
 }
 
 public type Example54_Kind54 = Int32
-public const Example54_Kind54__A: Example54_Kind54 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example54_Kind54__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example54 <: MessageLite & TypedMessage<Example54> {
@@ -1391,7 +1395,8 @@ public class SocialAccount55 <: MessageLite & TypedMessage<SocialAccount55> {
 }
 
 public type Example55_Kind55 = Int32
-public const Example55_Kind55__A: Example55_Kind55 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example55_Kind55__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example55 <: MessageLite & TypedMessage<Example55> {
@@ -1682,7 +1687,8 @@ public class SocialAccount56 <: MessageLite & TypedMessage<SocialAccount56> {
 }
 
 public type Example56_Kind56 = Int32
-public const Example56_Kind56__A: Example56_Kind56 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example56_Kind56__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example56 <: MessageLite & TypedMessage<Example56> {
@@ -1973,7 +1979,8 @@ public class SocialAccount57 <: MessageLite & TypedMessage<SocialAccount57> {
 }
 
 public type Example57_Kind57 = Int32
-public const Example57_Kind57__A: Example57_Kind57 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example57_Kind57__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example57 <: MessageLite & TypedMessage<Example57> {
@@ -2264,7 +2271,8 @@ public class SocialAccount58 <: MessageLite & TypedMessage<SocialAccount58> {
 }
 
 public type Example58_Kind58 = Int32
-public const Example58_Kind58__A: Example58_Kind58 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example58_Kind58__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example58 <: MessageLite & TypedMessage<Example58> {
@@ -2555,7 +2563,8 @@ public class SocialAccount59 <: MessageLite & TypedMessage<SocialAccount59> {
 }
 
 public type Example59_Kind59 = Int32
-public const Example59_Kind59__A: Example59_Kind59 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example59_Kind59__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example59 <: MessageLite & TypedMessage<Example59> {
@@ -2846,7 +2855,8 @@ public class SocialAccount510 <: MessageLite & TypedMessage<SocialAccount510> {
 }
 
 public type Example510_Kind510 = Int32
-public const Example510_Kind510__A: Example510_Kind510 = 0
+//@InteropV2[ArkTS] //enum value
+public const Example510_Kind510__A: Int32 = 0
 
 //@InteropV2[ArkTS]
 public class Example510 <: MessageLite & TypedMessage<Example510> {
@@ -2914,81 +2924,121 @@ public class A510 <: MessageLite & TypedMessage<A510> {
 }
 
 public type PhoneType51 = Int32
-public const PhoneType51__MOBILE510: PhoneType51 = 0
-public const PhoneType51__HOME151: PhoneType51 = 1
-public const PhoneType51__WORK251: PhoneType51 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType51__MOBILE510: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType51__HOME151: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType51__WORK251: Int32 = 2
 
 public type Kind51 = Int32
-public const Kind51__KA51: Kind51 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind51__KA51: Int32 = 0
 
 public type PhoneType52 = Int32
-public const PhoneType52__MOBILE520: PhoneType52 = 0
-public const PhoneType52__HOME152: PhoneType52 = 1
-public const PhoneType52__WORK252: PhoneType52 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType52__MOBILE520: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType52__HOME152: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType52__WORK252: Int32 = 2
 
 public type Kind52 = Int32
-public const Kind52__KA52: Kind52 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind52__KA52: Int32 = 0
 
 public type PhoneType53 = Int32
-public const PhoneType53__MOBILE530: PhoneType53 = 0
-public const PhoneType53__HOME153: PhoneType53 = 1
-public const PhoneType53__WORK253: PhoneType53 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType53__MOBILE530: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType53__HOME153: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType53__WORK253: Int32 = 2
 
 public type Kind53 = Int32
-public const Kind53__KA53: Kind53 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind53__KA53: Int32 = 0
 
 public type PhoneType54 = Int32
-public const PhoneType54__MOBILE540: PhoneType54 = 0
-public const PhoneType54__HOME154: PhoneType54 = 1
-public const PhoneType54__WORK254: PhoneType54 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType54__MOBILE540: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType54__HOME154: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType54__WORK254: Int32 = 2
 
 public type Kind54 = Int32
-public const Kind54__KA54: Kind54 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind54__KA54: Int32 = 0
 
 public type PhoneType55 = Int32
-public const PhoneType55__MOBILE550: PhoneType55 = 0
-public const PhoneType55__HOME155: PhoneType55 = 1
-public const PhoneType55__WORK255: PhoneType55 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType55__MOBILE550: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType55__HOME155: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType55__WORK255: Int32 = 2
 
 public type Kind55 = Int32
-public const Kind55__KA55: Kind55 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind55__KA55: Int32 = 0
 
 public type PhoneType56 = Int32
-public const PhoneType56__MOBILE560: PhoneType56 = 0
-public const PhoneType56__HOME156: PhoneType56 = 1
-public const PhoneType56__WORK256: PhoneType56 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType56__MOBILE560: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType56__HOME156: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType56__WORK256: Int32 = 2
 
 public type Kind56 = Int32
-public const Kind56__KA56: Kind56 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind56__KA56: Int32 = 0
 
 public type PhoneType57 = Int32
-public const PhoneType57__MOBILE570: PhoneType57 = 0
-public const PhoneType57__HOME157: PhoneType57 = 1
-public const PhoneType57__WORK257: PhoneType57 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType57__MOBILE570: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType57__HOME157: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType57__WORK257: Int32 = 2
 
 public type Kind57 = Int32
-public const Kind57__KA57: Kind57 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind57__KA57: Int32 = 0
 
 public type PhoneType58 = Int32
-public const PhoneType58__MOBILE580: PhoneType58 = 0
-public const PhoneType58__HOME158: PhoneType58 = 1
-public const PhoneType58__WORK258: PhoneType58 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType58__MOBILE580: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType58__HOME158: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType58__WORK258: Int32 = 2
 
 public type Kind58 = Int32
-public const Kind58__KA58: Kind58 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind58__KA58: Int32 = 0
 
 public type PhoneType59 = Int32
-public const PhoneType59__MOBILE590: PhoneType59 = 0
-public const PhoneType59__HOME159: PhoneType59 = 1
-public const PhoneType59__WORK259: PhoneType59 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType59__MOBILE590: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType59__HOME159: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType59__WORK259: Int32 = 2
 
 public type Kind59 = Int32
-public const Kind59__KA59: Kind59 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind59__KA59: Int32 = 0
 
 public type PhoneType510 = Int32
-public const PhoneType510__MOBILE5100: PhoneType510 = 0
-public const PhoneType510__HOME1510: PhoneType510 = 1
-public const PhoneType510__WORK2510: PhoneType510 = 2
+//@InteropV2[ArkTS] //enum value
+public const PhoneType510__MOBILE5100: Int32 = 0
+//@InteropV2[ArkTS] //enum value
+public const PhoneType510__HOME1510: Int32 = 1
+//@InteropV2[ArkTS] //enum value
+public const PhoneType510__WORK2510: Int32 = 2
 
 public type Kind510 = Int32
-public const Kind510__KA510: Kind510 = 0
+//@InteropV2[ArkTS] //enum value
+public const Kind510__KA510: Int32 = 0
