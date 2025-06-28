@@ -66,5 +66,6 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person1 { let _x = Person1(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>):Person1 { fromBytes(SimpleReader(src)) }
 }
+//@InteropV2[ArkTS]
+public func Person1Unpack(src: Array<Byte>):Person1 { Person1.fromBytes(SimpleReader(src)) }

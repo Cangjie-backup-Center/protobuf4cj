@@ -781,6 +781,11 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     // message end
     append("}\n")
 
+    append("""
+//@InteropV2[ArkTS]
+public func ${typeName}Unpack(src: Array<Byte>):${typeName} { ${typeName}.fromBytes(SimpleReader(src)) }
+""")
+
     // message builder
     // genCodeMessageBuilder(typeName, fields, helper)
 }

@@ -87,8 +87,9 @@ public class Person0000 <: MessageLite & TypedMessage<Person0000> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person0000 { let _x = Person0000(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>):Person0000 { fromBytes(SimpleReader(src)) }
 }
+//@InteropV2[ArkTS]
+public func Person0000Unpack(src: Array<Byte>):Person0000 { Person0000.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone0000 <: MessageLite & TypedMessage<Phone0000> {
@@ -145,8 +146,9 @@ public class Phone0000 <: MessageLite & TypedMessage<Phone0000> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone0000 { let _x = Phone0000(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>):Phone0000 { fromBytes(SimpleReader(src)) }
 }
+//@InteropV2[ArkTS]
+public func Phone0000Unpack(src: Array<Byte>):Phone0000 { Phone0000.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount0000 <: MessageLite & TypedMessage<SocialAccount0000> {
@@ -223,8 +225,9 @@ public class SocialAccount0000 <: MessageLite & TypedMessage<SocialAccount0000> 
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount0000 { let _x = SocialAccount0000(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>):SocialAccount0000 { fromBytes(SimpleReader(src)) }
 }
+//@InteropV2[ArkTS]
+public func SocialAccount0000Unpack(src: Array<Byte>):SocialAccount0000 { SocialAccount0000.fromBytes(SimpleReader(src)) }
 
 public type Example0000_Kind0000 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -292,8 +295,9 @@ public class A0000 <: MessageLite & TypedMessage<A0000> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A0000 { let _x = A0000(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>):A0000 { fromBytes(SimpleReader(src)) }
 }
+//@InteropV2[ArkTS]
+public func A0000Unpack(src: Array<Byte>):A0000 { A0000.fromBytes(SimpleReader(src)) }
 
 public type PhoneType0000 = Int32
 //@InteropV2[ArkTS] //enum value
