@@ -512,6 +512,7 @@ func getImplIterfaceApi(typeName: String) {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):${typeName} { let _x = ${typeName}(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):${typeName} { fromBytes(SimpleReader(src)) }
 """
 }
 

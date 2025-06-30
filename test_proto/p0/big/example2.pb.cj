@@ -55,6 +55,7 @@ public class Person21 <: MessageLite & TypedMessage<Person21> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -87,9 +88,8 @@ public class Person21 <: MessageLite & TypedMessage<Person21> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person21 { let _x = Person21(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person21 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person21Unpack(src: Array<Byte>):Person21 { Person21.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone21 <: MessageLite & TypedMessage<Phone21> {
@@ -122,6 +122,7 @@ public class Phone21 <: MessageLite & TypedMessage<Phone21> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -146,9 +147,8 @@ public class Phone21 <: MessageLite & TypedMessage<Phone21> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone21 { let _x = Phone21(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone21 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone21Unpack(src: Array<Byte>):Phone21 { Phone21.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount21 <: MessageLite & TypedMessage<SocialAccount21> {
@@ -198,6 +198,7 @@ public class SocialAccount21 <: MessageLite & TypedMessage<SocialAccount21> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -225,9 +226,8 @@ public class SocialAccount21 <: MessageLite & TypedMessage<SocialAccount21> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount21 { let _x = SocialAccount21(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount21 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount21Unpack(src: Array<Byte>):SocialAccount21 { SocialAccount21.fromBytes(SimpleReader(src)) }
 
 public type Example21_Kind21 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -273,6 +273,7 @@ public class A21 <: MessageLite & TypedMessage<A21> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -295,9 +296,8 @@ public class A21 <: MessageLite & TypedMessage<A21> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A21 { let _x = A21(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A21 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A21Unpack(src: Array<Byte>):A21 { A21.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person22 <: MessageLite & TypedMessage<Person22> {
@@ -351,6 +351,7 @@ public class Person22 <: MessageLite & TypedMessage<Person22> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -383,9 +384,8 @@ public class Person22 <: MessageLite & TypedMessage<Person22> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person22 { let _x = Person22(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person22 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person22Unpack(src: Array<Byte>):Person22 { Person22.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone22 <: MessageLite & TypedMessage<Phone22> {
@@ -418,6 +418,7 @@ public class Phone22 <: MessageLite & TypedMessage<Phone22> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -442,9 +443,8 @@ public class Phone22 <: MessageLite & TypedMessage<Phone22> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone22 { let _x = Phone22(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone22 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone22Unpack(src: Array<Byte>):Phone22 { Phone22.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount22 <: MessageLite & TypedMessage<SocialAccount22> {
@@ -494,6 +494,7 @@ public class SocialAccount22 <: MessageLite & TypedMessage<SocialAccount22> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -521,9 +522,8 @@ public class SocialAccount22 <: MessageLite & TypedMessage<SocialAccount22> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount22 { let _x = SocialAccount22(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount22 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount22Unpack(src: Array<Byte>):SocialAccount22 { SocialAccount22.fromBytes(SimpleReader(src)) }
 
 public type Example22_Kind22 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -569,6 +569,7 @@ public class A22 <: MessageLite & TypedMessage<A22> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -591,9 +592,8 @@ public class A22 <: MessageLite & TypedMessage<A22> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A22 { let _x = A22(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A22 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A22Unpack(src: Array<Byte>):A22 { A22.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person23 <: MessageLite & TypedMessage<Person23> {
@@ -647,6 +647,7 @@ public class Person23 <: MessageLite & TypedMessage<Person23> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -679,9 +680,8 @@ public class Person23 <: MessageLite & TypedMessage<Person23> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person23 { let _x = Person23(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person23 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person23Unpack(src: Array<Byte>):Person23 { Person23.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone23 <: MessageLite & TypedMessage<Phone23> {
@@ -714,6 +714,7 @@ public class Phone23 <: MessageLite & TypedMessage<Phone23> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -738,9 +739,8 @@ public class Phone23 <: MessageLite & TypedMessage<Phone23> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone23 { let _x = Phone23(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone23 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone23Unpack(src: Array<Byte>):Phone23 { Phone23.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount23 <: MessageLite & TypedMessage<SocialAccount23> {
@@ -790,6 +790,7 @@ public class SocialAccount23 <: MessageLite & TypedMessage<SocialAccount23> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -817,9 +818,8 @@ public class SocialAccount23 <: MessageLite & TypedMessage<SocialAccount23> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount23 { let _x = SocialAccount23(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount23 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount23Unpack(src: Array<Byte>):SocialAccount23 { SocialAccount23.fromBytes(SimpleReader(src)) }
 
 public type Example23_Kind23 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -865,6 +865,7 @@ public class A23 <: MessageLite & TypedMessage<A23> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -887,9 +888,8 @@ public class A23 <: MessageLite & TypedMessage<A23> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A23 { let _x = A23(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A23 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A23Unpack(src: Array<Byte>):A23 { A23.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person24 <: MessageLite & TypedMessage<Person24> {
@@ -943,6 +943,7 @@ public class Person24 <: MessageLite & TypedMessage<Person24> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -975,9 +976,8 @@ public class Person24 <: MessageLite & TypedMessage<Person24> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person24 { let _x = Person24(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person24 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person24Unpack(src: Array<Byte>):Person24 { Person24.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone24 <: MessageLite & TypedMessage<Phone24> {
@@ -1010,6 +1010,7 @@ public class Phone24 <: MessageLite & TypedMessage<Phone24> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1034,9 +1035,8 @@ public class Phone24 <: MessageLite & TypedMessage<Phone24> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone24 { let _x = Phone24(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone24 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone24Unpack(src: Array<Byte>):Phone24 { Phone24.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount24 <: MessageLite & TypedMessage<SocialAccount24> {
@@ -1086,6 +1086,7 @@ public class SocialAccount24 <: MessageLite & TypedMessage<SocialAccount24> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1113,9 +1114,8 @@ public class SocialAccount24 <: MessageLite & TypedMessage<SocialAccount24> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount24 { let _x = SocialAccount24(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount24 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount24Unpack(src: Array<Byte>):SocialAccount24 { SocialAccount24.fromBytes(SimpleReader(src)) }
 
 public type Example24_Kind24 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -1161,6 +1161,7 @@ public class A24 <: MessageLite & TypedMessage<A24> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1183,9 +1184,8 @@ public class A24 <: MessageLite & TypedMessage<A24> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A24 { let _x = A24(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A24 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A24Unpack(src: Array<Byte>):A24 { A24.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person25 <: MessageLite & TypedMessage<Person25> {
@@ -1239,6 +1239,7 @@ public class Person25 <: MessageLite & TypedMessage<Person25> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1271,9 +1272,8 @@ public class Person25 <: MessageLite & TypedMessage<Person25> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person25 { let _x = Person25(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person25 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person25Unpack(src: Array<Byte>):Person25 { Person25.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone25 <: MessageLite & TypedMessage<Phone25> {
@@ -1306,6 +1306,7 @@ public class Phone25 <: MessageLite & TypedMessage<Phone25> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1330,9 +1331,8 @@ public class Phone25 <: MessageLite & TypedMessage<Phone25> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone25 { let _x = Phone25(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone25 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone25Unpack(src: Array<Byte>):Phone25 { Phone25.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount25 <: MessageLite & TypedMessage<SocialAccount25> {
@@ -1382,6 +1382,7 @@ public class SocialAccount25 <: MessageLite & TypedMessage<SocialAccount25> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1409,9 +1410,8 @@ public class SocialAccount25 <: MessageLite & TypedMessage<SocialAccount25> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount25 { let _x = SocialAccount25(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount25 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount25Unpack(src: Array<Byte>):SocialAccount25 { SocialAccount25.fromBytes(SimpleReader(src)) }
 
 public type Example25_Kind25 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -1457,6 +1457,7 @@ public class A25 <: MessageLite & TypedMessage<A25> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1479,9 +1480,8 @@ public class A25 <: MessageLite & TypedMessage<A25> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A25 { let _x = A25(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A25 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A25Unpack(src: Array<Byte>):A25 { A25.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person26 <: MessageLite & TypedMessage<Person26> {
@@ -1535,6 +1535,7 @@ public class Person26 <: MessageLite & TypedMessage<Person26> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1567,9 +1568,8 @@ public class Person26 <: MessageLite & TypedMessage<Person26> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person26 { let _x = Person26(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person26 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person26Unpack(src: Array<Byte>):Person26 { Person26.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone26 <: MessageLite & TypedMessage<Phone26> {
@@ -1602,6 +1602,7 @@ public class Phone26 <: MessageLite & TypedMessage<Phone26> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1626,9 +1627,8 @@ public class Phone26 <: MessageLite & TypedMessage<Phone26> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone26 { let _x = Phone26(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone26 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone26Unpack(src: Array<Byte>):Phone26 { Phone26.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount26 <: MessageLite & TypedMessage<SocialAccount26> {
@@ -1678,6 +1678,7 @@ public class SocialAccount26 <: MessageLite & TypedMessage<SocialAccount26> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1705,9 +1706,8 @@ public class SocialAccount26 <: MessageLite & TypedMessage<SocialAccount26> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount26 { let _x = SocialAccount26(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount26 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount26Unpack(src: Array<Byte>):SocialAccount26 { SocialAccount26.fromBytes(SimpleReader(src)) }
 
 public type Example26_Kind26 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -1753,6 +1753,7 @@ public class A26 <: MessageLite & TypedMessage<A26> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1775,9 +1776,8 @@ public class A26 <: MessageLite & TypedMessage<A26> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A26 { let _x = A26(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A26 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A26Unpack(src: Array<Byte>):A26 { A26.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person27 <: MessageLite & TypedMessage<Person27> {
@@ -1831,6 +1831,7 @@ public class Person27 <: MessageLite & TypedMessage<Person27> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1863,9 +1864,8 @@ public class Person27 <: MessageLite & TypedMessage<Person27> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person27 { let _x = Person27(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person27 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person27Unpack(src: Array<Byte>):Person27 { Person27.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone27 <: MessageLite & TypedMessage<Phone27> {
@@ -1898,6 +1898,7 @@ public class Phone27 <: MessageLite & TypedMessage<Phone27> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -1922,9 +1923,8 @@ public class Phone27 <: MessageLite & TypedMessage<Phone27> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone27 { let _x = Phone27(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone27 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone27Unpack(src: Array<Byte>):Phone27 { Phone27.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount27 <: MessageLite & TypedMessage<SocialAccount27> {
@@ -1974,6 +1974,7 @@ public class SocialAccount27 <: MessageLite & TypedMessage<SocialAccount27> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2001,9 +2002,8 @@ public class SocialAccount27 <: MessageLite & TypedMessage<SocialAccount27> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount27 { let _x = SocialAccount27(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount27 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount27Unpack(src: Array<Byte>):SocialAccount27 { SocialAccount27.fromBytes(SimpleReader(src)) }
 
 public type Example27_Kind27 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -2049,6 +2049,7 @@ public class A27 <: MessageLite & TypedMessage<A27> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2071,9 +2072,8 @@ public class A27 <: MessageLite & TypedMessage<A27> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A27 { let _x = A27(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A27 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A27Unpack(src: Array<Byte>):A27 { A27.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person28 <: MessageLite & TypedMessage<Person28> {
@@ -2127,6 +2127,7 @@ public class Person28 <: MessageLite & TypedMessage<Person28> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2159,9 +2160,8 @@ public class Person28 <: MessageLite & TypedMessage<Person28> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person28 { let _x = Person28(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person28 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person28Unpack(src: Array<Byte>):Person28 { Person28.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone28 <: MessageLite & TypedMessage<Phone28> {
@@ -2194,6 +2194,7 @@ public class Phone28 <: MessageLite & TypedMessage<Phone28> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2218,9 +2219,8 @@ public class Phone28 <: MessageLite & TypedMessage<Phone28> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone28 { let _x = Phone28(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone28 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone28Unpack(src: Array<Byte>):Phone28 { Phone28.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount28 <: MessageLite & TypedMessage<SocialAccount28> {
@@ -2270,6 +2270,7 @@ public class SocialAccount28 <: MessageLite & TypedMessage<SocialAccount28> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2297,9 +2298,8 @@ public class SocialAccount28 <: MessageLite & TypedMessage<SocialAccount28> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount28 { let _x = SocialAccount28(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount28 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount28Unpack(src: Array<Byte>):SocialAccount28 { SocialAccount28.fromBytes(SimpleReader(src)) }
 
 public type Example28_Kind28 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -2345,6 +2345,7 @@ public class A28 <: MessageLite & TypedMessage<A28> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2367,9 +2368,8 @@ public class A28 <: MessageLite & TypedMessage<A28> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A28 { let _x = A28(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A28 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A28Unpack(src: Array<Byte>):A28 { A28.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person29 <: MessageLite & TypedMessage<Person29> {
@@ -2423,6 +2423,7 @@ public class Person29 <: MessageLite & TypedMessage<Person29> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2455,9 +2456,8 @@ public class Person29 <: MessageLite & TypedMessage<Person29> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person29 { let _x = Person29(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person29 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person29Unpack(src: Array<Byte>):Person29 { Person29.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone29 <: MessageLite & TypedMessage<Phone29> {
@@ -2490,6 +2490,7 @@ public class Phone29 <: MessageLite & TypedMessage<Phone29> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2514,9 +2515,8 @@ public class Phone29 <: MessageLite & TypedMessage<Phone29> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone29 { let _x = Phone29(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone29 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone29Unpack(src: Array<Byte>):Phone29 { Phone29.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount29 <: MessageLite & TypedMessage<SocialAccount29> {
@@ -2566,6 +2566,7 @@ public class SocialAccount29 <: MessageLite & TypedMessage<SocialAccount29> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2593,9 +2594,8 @@ public class SocialAccount29 <: MessageLite & TypedMessage<SocialAccount29> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount29 { let _x = SocialAccount29(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount29 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount29Unpack(src: Array<Byte>):SocialAccount29 { SocialAccount29.fromBytes(SimpleReader(src)) }
 
 public type Example29_Kind29 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -2641,6 +2641,7 @@ public class A29 <: MessageLite & TypedMessage<A29> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2663,9 +2664,8 @@ public class A29 <: MessageLite & TypedMessage<A29> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A29 { let _x = A29(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A29 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A29Unpack(src: Array<Byte>):A29 { A29.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Person210 <: MessageLite & TypedMessage<Person210> {
@@ -2719,6 +2719,7 @@ public class Person210 <: MessageLite & TypedMessage<Person210> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2751,9 +2752,8 @@ public class Person210 <: MessageLite & TypedMessage<Person210> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person210 { let _x = Person210(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Person210 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Person210Unpack(src: Array<Byte>):Person210 { Person210.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class Phone210 <: MessageLite & TypedMessage<Phone210> {
@@ -2786,6 +2786,7 @@ public class Phone210 <: MessageLite & TypedMessage<Phone210> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2810,9 +2811,8 @@ public class Phone210 <: MessageLite & TypedMessage<Phone210> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone210 { let _x = Phone210(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):Phone210 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func Phone210Unpack(src: Array<Byte>):Phone210 { Phone210.fromBytes(SimpleReader(src)) }
 
 //@InteropV2[ArkTS]
 public class SocialAccount210 <: MessageLite & TypedMessage<SocialAccount210> {
@@ -2862,6 +2862,7 @@ public class SocialAccount210 <: MessageLite & TypedMessage<SocialAccount210> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2889,9 +2890,8 @@ public class SocialAccount210 <: MessageLite & TypedMessage<SocialAccount210> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount210 { let _x = SocialAccount210(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):SocialAccount210 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func SocialAccount210Unpack(src: Array<Byte>):SocialAccount210 { SocialAccount210.fromBytes(SimpleReader(src)) }
 
 public type Example210_Kind210 = Int32
 //@InteropV2[ArkTS] //enum value
@@ -2937,6 +2937,7 @@ public class A210 <: MessageLite & TypedMessage<A210> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -2959,9 +2960,8 @@ public class A210 <: MessageLite & TypedMessage<A210> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A210 { let _x = A210(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):A210 { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func A210Unpack(src: Array<Byte>):A210 { A210.fromBytes(SimpleReader(src)) }
 
 public type PhoneType21 = Int32
 //@InteropV2[ArkTS] //enum value

@@ -34,6 +34,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
         return _x
     }
 
+    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -58,6 +59,5 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):CPU { let _x = CPU(); _x.unpack(src); _x }
+    public static func fromBytes(src: Array<Byte>):CPU { fromBytes(SimpleReader(src)) }
 }
-//@InteropV2[ArkTS]
-public func CPUUnpack(src: Array<Byte>):CPU { CPU.fromBytes(SimpleReader(src)) }
