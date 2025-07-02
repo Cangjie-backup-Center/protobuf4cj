@@ -8,7 +8,7 @@
   name = "protobuf"
   output-type = "static"
   override-compile-option = "-O2 --int-overflow=wrapping"
-  src-dir = "."
+  src-dir = ""
   target-dir = "../../target"
   version = "1.0.0"
   package-configuration = {}
