@@ -25,11 +25,11 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -55,7 +55,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
         markDirty()
     }
 
-    public func pack(): Array<Byte> {super.pack()}
+    public func packData(): Array<Byte> {super.pack()}
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
@@ -67,5 +67,4 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person1 { let _x = Person1(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>):Person1 { fromBytes(SimpleReader(src)) }
 }

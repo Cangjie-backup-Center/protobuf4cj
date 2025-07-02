@@ -365,8 +365,8 @@ func genCodeEnumSimple(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
     let typeName = helper.getNestedTypeName(e.name)
     let values = e.value
     let append: (String) -> Unit = helper.outbuf.append
-    append("\npublic type ${typeName} = Int32\n")
-    for (v in values) { append("//@InteropV2[ArkTS] //enum value\npublic const ${typeName}__${getEnumItemName(v.name)}: Int32 = ${v.number}\n") }
+    append("\nprivate type ${typeName} = Int32\n")
+    for (v in values) { append("//@InteropV2[ArkTS] //enum value\nprivate const ${typeName}__${getEnumItemName(v.name)}: Int32 = ${v.number}\n") }
 }
 
 func genCodeEnum(e: EnumDescriptorProto, helper: GenCodeHelper): Unit {
@@ -512,7 +512,6 @@ func getImplIterfaceApi(typeName: String) {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):${typeName} { let _x = ${typeName}(); _x.unpack(src); _x }
-    public static func fromBytes(src: Array<Byte>):${typeName} { fromBytes(SimpleReader(src)) }
 """
 }
 

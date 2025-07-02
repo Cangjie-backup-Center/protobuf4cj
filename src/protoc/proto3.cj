@@ -19,7 +19,7 @@ func getFieldVarDefine(field: FieldDescriptorProto) {
 /* field variable default */
 func getFieldVarDefault(field: FieldDescriptorProto) {
     match {
-        case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "Array<(${field.typeName[field.typeName.indexOf("<").getOrThrow() + 1 .. field.typeName.size - 1]})> = []"
+        case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "MapField<${field.typeName[field.typeName.indexOf("<").getOrThrow() + 1 .. field.typeName.size - 1]}> = MapField()"
         case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "Array<Bytes> = []"
         case field.label == LABEL_REPEATED => "Array<${typeConvert(field)}> = []"
         case field.type_ == TYPE_MESSAGE => "?${field.shortTypeName} = None"
@@ -389,9 +389,9 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
 
         append("\n")
         if (field.type_ == TYPE_MESSAGE) {
-            append("    public mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); markDirty() } }\n")
+            append("    private mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); markDirty() } }\n")
         } else {
-            append("    public mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; markDirty() } }\n")
+            append("    private mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; markDirty() } }\n")
         }
     }
 
@@ -400,21 +400,21 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
         for (field in ofields) {
             append("""
 
-    public func has${titleCase(field.name)}(): Bool { ${name}Case_ == ${field.number} }
-    public func get${titleCase(field.name)}(): ${typeConvert(field)} {
+    private func has${titleCase(field.name)}(): Bool { ${name}Case_ == ${field.number} }
+    private func get${titleCase(field.name)}(): ${typeConvert(field)} {
         if (${name}Case_ == ${field.number} && ${name}_ is ${typeConvert(field)}) {
             (${name}_ as ${typeConvert(field)}).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    public func set${titleCase(field.name)}(v: ${typeConvert(field)}): Unit { ${name}Case_ = ${field.number}; ${name}_ = v }
+    private func set${titleCase(field.name)}(v: ${typeConvert(field)}): Unit { ${name}Case_ = ${field.number}; ${name}_ = v }
 """)
         }
         append("""
 
-    public func isSet${titleCase(name)}(): Bool{ ${name}Case_!=0 }
-    public func clear${titleCase(name)}(): Unit{ ${name}Case_=0; ${name}_=() }
+    private func isSet${titleCase(name)}(): Bool{ ${name}Case_!=0 }
+    private func clear${titleCase(name)}(): Unit{ ${name}Case_=0; ${name}_=() }
 """)
     }
 }
@@ -654,7 +654,7 @@ func genCodeMessageFieldPack(fields: RepeatedMessage<FieldDescriptorProto>, help
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("    public func pack(): Array<Byte> {super.pack()}\n")
+    append("    public func packData(): Array<Byte> {super.pack()}\n")
     append("    //@InteropV2[ArkTS,Invisible]\n")
     append("    public func pack(out: BytesWriter): Unit {\n")
 
