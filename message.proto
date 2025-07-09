@@ -1,0 +1,18 @@
+syntax = "proto2";
+
+message Leaf {
+    optional double value1 = 1;
+    optional int32 value2 = 2;
+    optional bool value3 = 3;
+    optional string value4 = 4;
+
+    repeated double value5 = 5;
+    repeated int32 value6 = 6;
+    repeated bool value7 = 7;
+    repeated string value8 = 8;
+}
+
+message Node {
+  optional Leaf leaf = 1;
+  repeated Node children = 2;
+}

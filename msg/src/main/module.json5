@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "msg",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}
