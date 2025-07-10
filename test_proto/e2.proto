@@ -1,0 +1,19 @@
+syntax = "proto3";
+package p0;
+
+message Example2 {
+  string field1 = 1;
+  enum Enum1 {
+    UNKNOWN_E1 = 0;
+    E1_KIND1 = 1;
+    E1_KIND2 = 2;
+  }
+  Enum1 field2 = 2;
+  uint64 field3 = 3 [deprecated = true];
+  enum Enum2 {
+    UNKNOWN_E2 = 0;
+    E2_KIND1 = 1;
+    E2_KIND2 = 2;
+  }
+  map<uint64, Enum2> field4 = 4;
+}

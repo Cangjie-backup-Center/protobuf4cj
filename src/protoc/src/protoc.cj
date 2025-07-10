@@ -548,7 +548,7 @@ func initValue(field: FieldDescriptorProto) {
         case TYPE_UINT64 => "UInt64(0)"
         case TYPE_INT32 => "Int32(0)"
         case TYPE_UINT32 => "UInt32(0)"
-        case TYPE_ENUM => "-1"
+        case TYPE_ENUM => "-1i32"
         case TYPE_BOOL => "false"
         case TYPE_STRING => "\"\""
         case TYPE_MESSAGE => "${field.shortTypeName}()"

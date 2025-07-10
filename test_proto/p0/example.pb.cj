@@ -96,7 +96,7 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType0*/ = -1,
+        phoneType!: Int32/*PhoneType0*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType

@@ -96,7 +96,7 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType41*/ = -1,
+        phoneType!: Int32/*PhoneType41*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -388,7 +388,7 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType42*/ = -1,
+        phoneType!: Int32/*PhoneType42*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -680,7 +680,7 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType43*/ = -1,
+        phoneType!: Int32/*PhoneType43*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -972,7 +972,7 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType44*/ = -1,
+        phoneType!: Int32/*PhoneType44*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -1264,7 +1264,7 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType45*/ = -1,
+        phoneType!: Int32/*PhoneType45*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -1556,7 +1556,7 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType46*/ = -1,
+        phoneType!: Int32/*PhoneType46*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -1848,7 +1848,7 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType47*/ = -1,
+        phoneType!: Int32/*PhoneType47*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -2140,7 +2140,7 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType48*/ = -1,
+        phoneType!: Int32/*PhoneType48*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -2432,7 +2432,7 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType49*/ = -1,
+        phoneType!: Int32/*PhoneType49*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -2724,7 +2724,7 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> {
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType410*/ = -1,
+        phoneType!: Int32/*PhoneType410*/ = -1i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
