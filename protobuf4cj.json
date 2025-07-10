@@ -1,0 +1,46 @@
+{
+    "name": "@cangjie-tpc/protobuf",
+    "version": "file:entry/har/protobufcj.har",
+    "imports": [
+        "import { Node, Leaf, newNode, newLeaf } from '@cangjie-tpc/protobuf';"
+    ],
+    "description": "benchmark @cangjie-tpc/protobuf",
+    "use_cases": {
+        "create_proto_object": {
+            "actions[0].function": "newLeaf",
+            "actions[0].return.leaf": "Leaf",
+            "actions[9].function": "newNode",
+            "actions[9].return.node": "Node",
+            "prepend_code_segments": [
+                "const multiPushVal = <T>(iter: number, obj: (v:T)=>void, val: T) => { for (let i = 0; i < iter; i++) { obj(val); } };",
+                "const multiPushNode = (iter: number, obj: (v:Node)=>void) => { for (let i = 0; i < iter; i++) { let nodeTemp = newNode(); obj(nodeTemp); } };"
+            ]
+        },
+        "serialize_proto_object": {
+            "pre_iteration_actions[0].function": "newLeaf",
+            "pre_iteration_actions[0].return.leaf": "Leaf",
+            "pre_iteration_actions[9].function": "newNode",
+            "pre_iteration_actions[9].return.node": "Node",
+            "actions[0].parent": "node",
+            "actions[0].function": "encode",
+            "prepend_code_segments": [
+                "const multiPushVal = <T>(iter: number, obj: (v:T)=>void, val: T) => { for (let i = 0; i < iter; i++) { obj(val); } };",
+                "const multiPushNode = (iter: number, obj: (v:Node)=>void) => { for (let i = 0; i < iter; i++) { let nodeTemp = newNode(); obj(nodeTemp); } };"
+            ]
+        },
+        "deserialize_proto_object": {
+            "pre_iteration_actions[0].function": "newLeaf",
+            "pre_iteration_actions[0].return.leaf": "Leaf",
+            "pre_iteration_actions[9].function": "newNode",
+            "pre_iteration_actions[9].return.node": "Node",
+            "pre_iteration_actions[12].parent": "node",
+            "pre_iteration_actions[12].function": "encode",
+            "actions[0].function": "newNode",
+            "actions[0].return.node2": "Node",
+            "prepend_code_segments": [
+                "const multiPushVal = <T>(iter: number, obj: (v:T)=>void, val: T) => { for (let i = 0; i < iter; i++) { obj(val); } };",
+                "const multiPushNode = (iter: number, obj: (v:Node)=>void) => { for (let i = 0; i < iter; i++) { let nodeTemp = newNode(); obj(nodeTemp); } };"
+            ]
+        }
+    }
+}

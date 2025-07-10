@@ -1,6 +1,6 @@
 {
   "module": {
-    "name": "msg",
+    "name": "protobufcj",
     "type": "har",
     "deviceTypes": [
       "default"

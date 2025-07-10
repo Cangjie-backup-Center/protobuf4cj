@@ -39,8 +39,8 @@
       ]
     },
     {
-      "name": "msg",
-      "srcPath": "./msg",
+      "name": "protobufcj",
+      "srcPath": "./protobufcj"
     }
   ]
 }

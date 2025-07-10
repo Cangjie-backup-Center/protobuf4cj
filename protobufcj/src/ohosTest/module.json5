@@ -1,6 +1,6 @@
 {
   "module": {
-    "name": "msg_test",
+    "name": "protobufcj_test",
     "type": "feature",
     "deviceTypes": [
       "default"
