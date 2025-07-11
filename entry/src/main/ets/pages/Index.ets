@@ -1,4 +1,4 @@
-import { MainPage } from 'msg/src/main/ets/components/MainPage'
+import { MainPage } from '@cangjie-tpc/protobuf'
 
 @Entry
 @Component

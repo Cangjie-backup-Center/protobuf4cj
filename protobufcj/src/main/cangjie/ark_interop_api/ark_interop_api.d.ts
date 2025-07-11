@@ -16,6 +16,6 @@ export declare class LeafProxy {
 }
 
 export declare interface CustomLib {
-    LeafProxy: {new (src: ArrayBuffer): LeafProxy}
-    NodeProxy: {new (src: ArrayBuffer): NodeProxy}
+    LeafProxy: {new (src: ArrayBuffer | undefined): LeafProxy}
+    NodeProxy: {new (src: ArrayBuffer | undefined): NodeProxy}
 }

@@ -6,7 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "msg": "file:../msg"
+    "@cangjie-tpc/protobuf": "file:../protobufcj"
   },
   "devDependencies": {},
   "dynamicDependencies": {}

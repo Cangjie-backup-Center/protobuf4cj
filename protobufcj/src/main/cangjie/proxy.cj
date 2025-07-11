@@ -10,8 +10,15 @@ import ohos.hilog.Hilog
 public class LeafProxy {
     var instance: Leaf
 
-    public init(src: Array<Byte>) {
-        instance = Leaf.fromBytes(src)
+    public init(src: Option<Array<Byte>>) {
+        instance = if (let Some(src) <- src) {
+            Leaf.fromBytes(src)
+        } else {
+            Leaf.empty()
+        }
+    }
+    init(src: Leaf) {
+        instance = src
     }
 
     public mut prop value1: Float64 {
@@ -63,23 +70,18 @@ public class LeafProxy {
 @Interop[ArkTS]
 public class NodeProxy {
     var instance: Node
-    var _leaf: ?LeafProxy
-    public init(src: Array<Byte>) {
-        instance = Node.fromBytes(src)
-        _leaf = if (instance.hasLeaf) {
-            let lp = LeafProxy()
-            lp.instance = instance.leaf
-            lp
+    public init(src: Option<Array<Byte>>) {
+        instance = if (let Some(src) <- src) {
+            Node.fromBytes(src)
         } else {
-            None
+            Node.empty()
         }
     }
     public mut prop leaf: LeafProxy {
         get() {
-            _leaf.getOrThrow()
+            LeafProxy(instance.leaf)
         }
         set(_v) {
-            _leaf = _v
             instance.leaf = _v.instance
         }
     }
