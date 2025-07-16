@@ -22,7 +22,7 @@ func getFieldVarDefault(field: FieldDescriptorProto) {
         case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "MapField<${field.typeName[field.typeName.indexOf("<").getOrThrow() + 1 .. field.typeName.size - 1]}> = MapField()"
         case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "Array<Bytes> = []"
         case field.label == LABEL_REPEATED => "Array<${typeConvert(field)}> = []"
-        case field.type_ == TYPE_MESSAGE => "?${field.shortTypeName} = None"
+        case field.type_ == TYPE_MESSAGE => "Option<${field.shortTypeName}> = None"
         case _ => "${typeConvert(field)} = ${initValue(field)}"
     }
 }

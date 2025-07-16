@@ -12,7 +12,7 @@ public class Computer <: MessageLite & TypedMessage<Computer> {
 
     public init(
         name!: String = "",
-        cpu!: ?pkg_p0_p1.CPU = None
+        cpu!: Option<pkg_p0_p1.CPU> = None
     ) {
         this.p_name = name
         this.p_cpu = PbMessage<pkg_p0_p1.CPU>(cpu)
