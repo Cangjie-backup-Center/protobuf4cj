@@ -25,11 +25,11 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {

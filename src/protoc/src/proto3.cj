@@ -389,9 +389,9 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
 
         append("\n")
         if (field.type_ == TYPE_MESSAGE) {
-            append("    private mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); markDirty() } }\n")
+            append("    public mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); markDirty() } }\n")
         } else {
-            append("    private mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; markDirty() } }\n")
+            append("    public mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; markDirty() } }\n")
         }
     }
 
@@ -400,21 +400,21 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
         for (field in ofields) {
             append("""
 
-    private func has${titleCase(field.name)}(): Bool { ${name}Case_ == ${field.number} }
-    private func get${titleCase(field.name)}(): ${typeConvert(field)} {
+    public func has${titleCase(field.name)}(): Bool { ${name}Case_ == ${field.number} }
+    public func get${titleCase(field.name)}(): ${typeConvert(field)} {
         if (${name}Case_ == ${field.number} && ${name}_ is ${typeConvert(field)}) {
             (${name}_ as ${typeConvert(field)}).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func set${titleCase(field.name)}(v: ${typeConvert(field)}): Unit { ${name}Case_ = ${field.number}; ${name}_ = v }
+    public func set${titleCase(field.name)}(v: ${typeConvert(field)}): Unit { ${name}Case_ = ${field.number}; ${name}_ = v }
 """)
         }
         append("""
 
-    private func isSet${titleCase(name)}(): Bool{ ${name}Case_!=0 }
-    private func clear${titleCase(name)}(): Unit{ ${name}Case_=0; ${name}_=() }
+    public func isSet${titleCase(name)}(): Bool{ ${name}Case_!=0 }
+    public func clear${titleCase(name)}(): Unit{ ${name}Case_=0; ${name}_=() }
 """)
     }
 }

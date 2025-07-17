@@ -37,11 +37,11 @@ public class Person11 <: MessageLite & TypedMessage<Person11> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -109,9 +109,9 @@ public class Phone11 <: MessageLite & TypedMessage<Phone11> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType11*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType11*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -162,28 +162,28 @@ public class SocialAccount11 <: MessageLite & TypedMessage<SocialAccount11> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -329,11 +329,11 @@ public class Person12 <: MessageLite & TypedMessage<Person12> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -401,9 +401,9 @@ public class Phone12 <: MessageLite & TypedMessage<Phone12> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType12*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType12*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -454,28 +454,28 @@ public class SocialAccount12 <: MessageLite & TypedMessage<SocialAccount12> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -621,11 +621,11 @@ public class Person13 <: MessageLite & TypedMessage<Person13> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -693,9 +693,9 @@ public class Phone13 <: MessageLite & TypedMessage<Phone13> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType13*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType13*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -746,28 +746,28 @@ public class SocialAccount13 <: MessageLite & TypedMessage<SocialAccount13> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -913,11 +913,11 @@ public class Person14 <: MessageLite & TypedMessage<Person14> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -985,9 +985,9 @@ public class Phone14 <: MessageLite & TypedMessage<Phone14> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType14*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType14*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1038,28 +1038,28 @@ public class SocialAccount14 <: MessageLite & TypedMessage<SocialAccount14> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1205,11 +1205,11 @@ public class Person15 <: MessageLite & TypedMessage<Person15> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1277,9 +1277,9 @@ public class Phone15 <: MessageLite & TypedMessage<Phone15> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType15*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType15*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1330,28 +1330,28 @@ public class SocialAccount15 <: MessageLite & TypedMessage<SocialAccount15> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1497,11 +1497,11 @@ public class Person16 <: MessageLite & TypedMessage<Person16> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1569,9 +1569,9 @@ public class Phone16 <: MessageLite & TypedMessage<Phone16> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType16*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType16*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1622,28 +1622,28 @@ public class SocialAccount16 <: MessageLite & TypedMessage<SocialAccount16> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1789,11 +1789,11 @@ public class Person17 <: MessageLite & TypedMessage<Person17> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1861,9 +1861,9 @@ public class Phone17 <: MessageLite & TypedMessage<Phone17> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType17*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType17*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1914,28 +1914,28 @@ public class SocialAccount17 <: MessageLite & TypedMessage<SocialAccount17> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2081,11 +2081,11 @@ public class Person18 <: MessageLite & TypedMessage<Person18> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2153,9 +2153,9 @@ public class Phone18 <: MessageLite & TypedMessage<Phone18> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType18*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType18*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2206,28 +2206,28 @@ public class SocialAccount18 <: MessageLite & TypedMessage<SocialAccount18> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2373,11 +2373,11 @@ public class Person19 <: MessageLite & TypedMessage<Person19> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2445,9 +2445,9 @@ public class Phone19 <: MessageLite & TypedMessage<Phone19> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType19*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType19*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2498,28 +2498,28 @@ public class SocialAccount19 <: MessageLite & TypedMessage<SocialAccount19> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2665,11 +2665,11 @@ public class Person110 <: MessageLite & TypedMessage<Person110> {
         m_innerInit()
     }
 
-    private mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    private mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    private mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2737,9 +2737,9 @@ public class Phone110 <: MessageLite & TypedMessage<Phone110> {
         m_innerInit()
     }
 
-    private mut prop phoneType: Int32/*PhoneType110*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    public mut prop phoneType: Int32/*PhoneType110*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    private mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2790,28 +2790,28 @@ public class SocialAccount110 <: MessageLite & TypedMessage<SocialAccount110> {
         m_innerInit()
     }
 
-    private func hasQq(): Bool { accountCase_ == 1 }
-    private func getQq(): String {
+    public func hasQq(): Bool { accountCase_ == 1 }
+    public func getQq(): String {
         if (accountCase_ == 1 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
+    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
 
-    private func hasWechat(): Bool { accountCase_ == 2 }
-    private func getWechat(): String {
+    public func hasWechat(): Bool { accountCase_ == 2 }
+    public func getWechat(): String {
         if (accountCase_ == 2 && account_ is String) {
             (account_ as String).getOrThrow()
         } else {
             throw UnexpectedOneofException()
         }
     }
-    private func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
+    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
 
-    private func isSetAccount(): Bool{ accountCase_!=0 }
-    private func clearAccount(): Unit{ accountCase_=0; account_=() }
+    public func isSetAccount(): Bool{ accountCase_!=0 }
+    public func clearAccount(): Unit{ accountCase_=0; account_=() }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
