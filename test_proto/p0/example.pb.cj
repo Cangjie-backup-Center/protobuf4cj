@@ -55,7 +55,7 @@ public class Person <: MessageLite & TypedMessage<Person> {
         return _x
     }
 
-    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
+    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -121,7 +121,7 @@ public class Phone <: MessageLite & TypedMessage<Phone> {
         return _x
     }
 
-    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
+    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -196,7 +196,7 @@ public class SocialAccount <: MessageLite & TypedMessage<SocialAccount> {
         return _x
     }
 
-    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
+    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
@@ -270,7 +270,7 @@ public class A <: MessageLite & TypedMessage<A> {
         return _x
     }
 
-    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
+    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {

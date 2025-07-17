@@ -625,7 +625,7 @@ func genCodeMessageFieldUnpack(typeName: String, fields: RepeatedMessage<FieldDe
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}\n")
+    append("    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}\n")
     append("    //@InteropV2[ArkTS,Invisible]\n")
     append("    public func unpack(src: BytesReader): Unit {\n")
     append("        while (!src.isEmpty()) {\n")

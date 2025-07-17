@@ -40,7 +40,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
         return _x
     }
 
-    public func unpack(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
+    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
     //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
