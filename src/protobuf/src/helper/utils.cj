@@ -56,7 +56,6 @@ func convert2Tokens<T>(exprs: ArrayList<T>, delimiter!: TokenKind = TokenKind.NL
 }
 
 func getTypeOfDecl(decl: Decl): TypeNode {
-    let fd = FuncDecl()
     match (decl) {
         case v: VarDecl => v.declType
         case v: PropDecl => v.declType
@@ -66,6 +65,7 @@ func getTypeOfDecl(decl: Decl): TypeNode {
         case v: EnumDecl => RefType(Tokens(v.identifier))
         case v: InterfaceDecl => RefType(Tokens(v.identifier))
         case v: TypeAliasDecl => RefType(Tokens(v.identifier))
+        case v: FuncParam => v.paramType
         case _ => throw Exception("Unsupported declaration type: " + decl.toTokens().toString())
     }
 }
@@ -212,7 +212,7 @@ func getPackageName(attr: Tokens): String {
 
 func isUnSupportedDecl(decl: Decl): Bool {
     if (let Some(fd) <- (decl as FuncDecl)) {
-        fd.funcParams.size > 0 || fd.keyword.kind == TokenKind.INIT
+        fd.keyword.kind == TokenKind.INIT
     } else {
         false
     }

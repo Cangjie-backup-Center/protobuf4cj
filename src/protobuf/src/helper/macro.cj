@@ -231,13 +231,35 @@ func genProcessJsValue(fieldIdent: Token, declTy: TypeNode): Decl {
 func genAddMemberExpr4FuncDecl(fd: FuncDecl, outerDeclIdent: Token): (Expr, Decl) {
     let funcIdent = fd.identifier
     let funcWrapperIdent = Token(TokenKind.IDENTIFIER, "`${fd.identifier.value}_wrapper`")
+    let (args, argIdents) = processFuncArgs(fd)
     let funcWrapper = FuncDecl(quote(private static func $(funcWrapperIdent)(context: JSContext, callInfo: JSCallInfo): JSValue {
         let clazz = getClazz<$(outerDeclIdent)>(context, callInfo)
-        let RET = clazz.$(funcIdent)()
+        $(args)
+        let RET = clazz.$(funcIdent)($(argIdents))
         RET.toJSValue(context)
     }))
     let funcName = Token(TokenKind.STRING_LITERAL, fd.identifier.value)
     (CallExpr(quote(clazz.addMethod($(funcName), context.function($(funcWrapperIdent))))), funcWrapper)
+}
+
+func processFuncArgs(fd: FuncDecl): (Tokens, Tokens) {
+    if (fd.funcParams.size == 0) {
+        (Tokens(), Tokens())
+    } else {
+        let args = Tokens()
+        let argIdents = Tokens()
+        for ((i, param) in enumerate(fd.funcParams)) {
+            let argTy = getTypeOfDecl(param)
+            let argIdent = Token(TokenKind.IDENTIFIER, "arg${i}")
+            args.append(quote(let $(argIdent) = $(argTy).fromJSValue(callInfo[$(i)])))
+            args.append(Token(TokenKind.NL))
+            argIdents.append(argIdent)
+            argIdents.append(Token(TokenKind.COMMA))
+        }
+        args.remove(args.size - 1) // Remove the last newline
+        argIdents.remove(argIdents.size - 1) // Remove the last comma
+        (args, argIdents)
+    }
 }
 
 func genFromJSValue(cd: ClassDecl): FuncDecl {
