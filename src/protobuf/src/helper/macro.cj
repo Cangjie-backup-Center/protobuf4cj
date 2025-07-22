@@ -160,7 +160,7 @@ func genAddMemberExpr4PropDecl(pd: PropDecl, outerDeclIdent: Token): (Expr, Decl
 func genGetter(decl: Decl, outerDeclIdent: Token): (Expr, Decl) {
     let RET = genProcessCjValue(decl.identifier, getTypeOfDecl(decl))
     let getterIdent = Token(TokenKind.IDENTIFIER, "`${decl.identifier.value}_getter`")
-    let getter = FuncDecl(quote(private static func $(getterIdent)(context: JSContext, callInfo: JSCallInfo) => {
+    let getter = FuncDecl(quote(private static func $(getterIdent)(context: JSContext, callInfo: JSCallInfo): JSValue {
         let clazz = getClazz<$(outerDeclIdent)>(context, callInfo)
         $(RET)
         RET.toJSValue(context)
@@ -199,7 +199,7 @@ func genSetter(decl: Decl, outerDeclIdent: Token): (Expr, Decl) {
     let fieldIdent = decl.identifier
     let value = genProcessJsValue(fieldIdent, getTypeOfDecl(decl))
     let setterIdent = Token(TokenKind.IDENTIFIER, "`${decl.identifier.value}_setter`")
-    let setter = FuncDecl(quote(private static func $(setterIdent)(context: JSContext, callInfo: JSCallInfo) {
+    let setter = FuncDecl(quote(private static func $(setterIdent)(context: JSContext, callInfo: JSCallInfo): JSValue {
         let clazz = getClazz<$(outerDeclIdent)>(context, callInfo)
         $(value)
         clazz.$(fieldIdent) = value
@@ -231,7 +231,7 @@ func genProcessJsValue(fieldIdent: Token, declTy: TypeNode): Decl {
 func genAddMemberExpr4FuncDecl(fd: FuncDecl, outerDeclIdent: Token): (Expr, Decl) {
     let funcIdent = fd.identifier
     let funcWrapperIdent = Token(TokenKind.IDENTIFIER, "`${fd.identifier.value}_wrapper`")
-    let funcWrapper = FuncDecl(quote(private static func $(funcWrapperIdent)(context: JSContext, callInfo: JSCallInfo) {
+    let funcWrapper = FuncDecl(quote(private static func $(funcWrapperIdent)(context: JSContext, callInfo: JSCallInfo): JSValue {
         let clazz = getClazz<$(outerDeclIdent)>(context, callInfo)
         let RET = clazz.$(funcIdent)()
         RET.toJSValue(context)
