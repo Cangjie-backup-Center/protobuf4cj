@@ -640,7 +640,7 @@ func namedParseSrc(name: String, src: String, field: FieldDescriptorProto) {
 func getImplEmptyMessage(typeName: String) {
 """
 
-//@InteropV2[ArkTS]
+@PbMessage
 public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]

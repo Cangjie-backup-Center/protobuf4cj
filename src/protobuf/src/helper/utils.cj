@@ -165,6 +165,16 @@ func isProtoMapTypeWithNonStringKeys(tyNode: TypeNode): Bool {
     }
 }
 
+// Check if a type node is a map type with bytes values in Protobuf
+func isProtoMapTypeWithBytesValues(tyNode: TypeNode): Bool {
+    if (isProtoMapType(tyNode)) {
+        let rt = tyNode.asRefType()
+        isProtoBytesType(rt.typeArguments[1])
+    } else {
+        false
+    }
+}
+
 func getEleTypeIdentOfArray(tyNode: TypeNode): Token {
     if (let Some(rt) <- (tyNode as RefType) && rt.typeArguments.size == 1) {
         getTypeIdentFromTypeNode(rt.typeArguments[0])
@@ -202,7 +212,15 @@ func getPackageName(attr: Tokens): String {
 
 func isUnSupportedDecl(decl: Decl): Bool {
     if (let Some(fd) <- (decl as FuncDecl)) {
-        fd.funcParams.size > 0
+        fd.funcParams.size > 0 || fd.keyword.kind == TokenKind.INIT
+    } else {
+        false
+    }
+}
+
+func inBlackList(decl: Decl): Bool {
+    if (let Some(fd) <- (decl as FuncDecl)) {
+        fd.funcParams.size == 0 && fd.identifier.value == "pack"
     } else {
         false
     }

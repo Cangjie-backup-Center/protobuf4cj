@@ -17,11 +17,13 @@ public macro PbMessageImpl(attr: Tokens, input: Tokens): Tokens {
     }
     setAccessModifier(cd, TokenKind.INTERNAL)
     addUpperBound(cd, getRefType("JSInteropType<${cd.identifier.value}>"), isClass: false)
-    let sinit = genStaticInit(cd)
+    let customClass = genCustomClass()
+    let (sinit, decls) = genStaticInit(cd)
     let fromJSValue = genFromJSValue(cd)
     let toJSValue = genToJSValue(cd)
     let toArkTsType = genToArkTsType()
-    cd.body.decls.add(all: [sinit, fromJSValue, toJSValue, toArkTsType])
+    cd.body.decls.add(all: [customClass, sinit, fromJSValue, toJSValue, toArkTsType])
+    cd.body.decls.add(all: decls)
     if (let Some(decls) <- genUtilFuncs(pkgName)) {
         let ret = convert2Tokens(decls)
         ret.append(cd.toTokens())
@@ -37,6 +39,10 @@ public macro PbEnum(input: Tokens): Tokens {
 
 public macro PbEnumValue(input: Tokens): Tokens {
     input
+}
+
+func genCustomClass(): Decl {
+    VarDecl(quote(private var customClass: Option<JSClass> = None))
 }
 
 func genUtilFuncs(pkgName: String): ?Decls {
@@ -62,18 +68,19 @@ func genUtilFuncs(pkgName: String): ?Decls {
     }
 }
 
-func genStaticInit(cd: ClassDecl): FuncDecl {
+func genStaticInit(cd: ClassDecl): (FuncDecl, Decls) {
     let clazzIdentLit = Token(TokenKind.STRING_LITERAL, cd.identifier.value)
     let jsCtor = genJsCtor(cd)
-    let exprs = genAddMemberExprs(cd)
+    let (exprs, decls) = genAddMemberExprs(cd)
     let exprsTokens = convert2Tokens(exprs)
-    FuncDecl(quote(static init() {
+    let fd =FuncDecl(quote(static init() {
         JSModule.registerClass($(clazzIdentLit)) { context =>
-            let clazz = context.clazz() $(jsCtor)
+            let clazz = context.clazz($(jsCtor))
             $(exprsTokens)
             clazz
         }
     }))
+    (fd, decls)
 }
 
 func genJsCtor(cd: ClassDecl): LambdaExpr {
@@ -87,11 +94,12 @@ func genJsCtor(cd: ClassDecl): LambdaExpr {
     }))
 }
 
-func genAddMemberExprs(cd: ClassDecl): Exprs {
-    cd.body.decls |> filter { decl: Decl =>
+func genAddMemberExprs(cd: ClassDecl): (Exprs, Decls) {
+    let decls = Decls()
+    let exprs = cd.body.decls |> filter { decl: Decl =>
         if (!decl.hasModifier(TokenKind.PUBLIC)) {
             false
-        } else if (isUnSupportedDecl(decl)) {
+        } else if (isUnSupportedDecl(decl) || inBlackList(decl)) {
             false
         } else {
             true
@@ -99,49 +107,65 @@ func genAddMemberExprs(cd: ClassDecl): Exprs {
     } |> map<Decl, Expr> { decl: Decl =>
         setAccessModifier(decl, TokenKind.PRIVATE)
         if (let Some(vd) <- (decl as VarDecl)) {
-            genAddMemberExpr4VarDecl(vd, cd.identifier)
+            let (expr, decls_) = genAddMemberExpr4VarDecl(vd, cd.identifier)
+            decls.add(all: decls_)
+            expr
         } else if (let Some(pd) <- (decl as PropDecl)) {
-            genAddMemberExpr4PropDecl(pd, cd.identifier)
+            let (expr, decls_) = genAddMemberExpr4PropDecl(pd, cd.identifier)
+            decls.add(all: decls_)
+            expr
         } else if (let Some(fd) <- (decl as FuncDecl)) {
-            genAddMemberExpr4FuncDecl(fd, cd.identifier)
+            let (expr, decl) = genAddMemberExpr4FuncDecl(fd, cd.identifier)
+            decls.add(decl)
+            expr
         } else {
             throw Exception("Unsupported declaration type in PbMessage: " + decl.toTokens().toString())
         }
     } |> collectArrayList
+    (exprs, decls)
 }
 
-func genAddMemberExpr4VarDecl(vd: VarDecl, outerDeclIdent: Token): Expr {
-    let isLet = vd.hasModifier(TokenKind.LET)
+func genAddMemberExpr4VarDecl(vd: VarDecl, outerDeclIdent: Token): (Expr, Decls) {
+    let isLet = vd.keyword.kind == TokenKind.LET
     let varName = Token(TokenKind.STRING_LITERAL, vd.identifier.value)
-    let getter = genGetter(vd, outerDeclIdent)
-    CallExpr(if (isLet) {
-        quote(clazz.addAccessor($(varName), getter: $(getter)))
+    let (getterArg, getter) = genGetter(vd, outerDeclIdent)
+    let decls = Decls(2)
+    decls.add(getter)
+    let ce = CallExpr(if (isLet) {
+        quote(clazz.addAccessor($(varName), getter: $(getterArg)))
     } else {
-        let setter = genSetter(vd, outerDeclIdent)
-        quote(clazz.addAccessor($(varName), getter: $(getter), setter: $(setter)))
+        let (setterArg, setter) = genSetter(vd, outerDeclIdent)
+        decls.add(setter)
+        quote(clazz.addAccessor($(varName), getter: $(getterArg), setter: $(setterArg)))
     })
+    (ce, decls)
 }
 
-func genAddMemberExpr4PropDecl(pd: PropDecl, outerDeclIdent: Token): Expr {
+func genAddMemberExpr4PropDecl(pd: PropDecl, outerDeclIdent: Token): (Expr, Decls) {
     let isMut = pd.hasModifier(TokenKind.MUT)
     let varName = Token(TokenKind.STRING_LITERAL, pd.identifier.value)
-    let getter = genGetter(pd, outerDeclIdent)
-    CallExpr(if (isMut) {
-        let setter = genSetter(pd, outerDeclIdent)
-        quote(clazz.addAccessor($(varName), getter: $(getter), setter: $(setter)))
+    let (getterArg, getter) = genGetter(pd, outerDeclIdent)
+    let decls = Decls(2)
+    decls.add(getter)
+    let ce = CallExpr(if (isMut) {
+        let (setterArg, setter) = genSetter(pd, outerDeclIdent)
+        decls.add(setter)
+        quote(clazz.addAccessor($(varName), getter: $(getterArg), setter: $(setterArg)))
     } else {
-        quote(clazz.addAccessor($(varName), getter: $(getter)))
+        quote(clazz.addAccessor($(varName), getter: $(getterArg)))
     })
+    (ce, decls)
 }
 
-func genGetter(decl: Decl, outerDeclIdent: Token): Expr {
-    let fieldIdent = decl.identifier
-    let RET = genProcessCjValue(fieldIdent, getTypeOfDecl(decl))
-    TrailingClosureExpr(quote(context.function() { context: JSContext, callInfo: JSCallInfo =>
+func genGetter(decl: Decl, outerDeclIdent: Token): (Expr, Decl) {
+    let RET = genProcessCjValue(decl.identifier, getTypeOfDecl(decl))
+    let getterIdent = Token(TokenKind.IDENTIFIER, "`${decl.identifier.value}_getter`")
+    let getter = FuncDecl(quote(private static func $(getterIdent)(context: JSContext, callInfo: JSCallInfo) => {
         let clazz = getClazz<$(outerDeclIdent)>(context, callInfo)
         $(RET)
         RET.toJSValue(context)
     }))
+    (CallExpr(quote(context.function($(getterIdent)))), getter)
 }
 
 func genProcessCjValue(fieldIdent: Token, declTy: TypeNode): Decl {
@@ -149,29 +173,39 @@ func genProcessCjValue(fieldIdent: Token, declTy: TypeNode): Decl {
         quote(let RET = clazz.$(fieldIdent))
     } else if (isProtoBytesType(declTy)) {
         quote(let RET = clazz.$(fieldIdent).toArray())
-    } else if (isProtoRepeatedScalarType(declTy)) {
+    } else if (isProtoRepeatedScalarType(declTy) || isProtoRepeatedMessageType(declTy)) {
         let eleTypeIdent = getEleTypeIdentOfArray(declTy)
         quote(let RET = JSArrayEx<$(eleTypeIdent)>(clazz.$(fieldIdent).toArray())})
     } else if (isProtoMapTypeWithStringKeys(declTy)) {
-        let (_, vTypeIdent) = getKVTypeIdentOfMap(declTy)
-        quote(let RET = JSHashMapEx<String, $(vTypeIdent)>(clazz.$(fieldIdent).toHashMap()))
+        if (isProtoMapTypeWithBytesValues(declTy)) {
+            quote(let RET = JSHashMapEx<String, Bytes>(clazz.$(fieldIdent).toHashMap() |> map { item => (item[0], item[1].toArray())} |> collectHashMap))
+        } else {
+            let (_, vTypeIdent) = getKVTypeIdentOfMap(declTy)
+            quote(let RET = JSHashMapEx<String, $(vTypeIdent)>(clazz.$(fieldIdent).toHashMap()))
+        }
     } else if (isProtoMapTypeWithNonStringKeys(declTy)) {
-        let (_, vTypeIdent) = getKVTypeIdentOfMap(declTy)
-        quote(let RET = JSHashMapEx<String, $(vTypeIdent)>(clazz.$(fieldIdent).toHashMap() |> map { item => (item[0].toString(), item[1])} |> collectHashMap))
+        if (isProtoMapTypeWithBytesValues(declTy)) {
+            quote(let RET = JSHashMapEx<String, Bytes>(clazz.$(fieldIdent).toHashMap() |> map { item => (item[0].toString(), item[1].toArray())} |> collectHashMap))
+        } else {
+            let (_, vTypeIdent) = getKVTypeIdentOfMap(declTy)
+            quote(let RET = JSHashMapEx<String, $(vTypeIdent)>(clazz.$(fieldIdent).toHashMap() |> map { item => (item[0].toString(), item[1])} |> collectHashMap))
+        }
     } else {
         throw Exception("Unsupported declaration type for getter: " + declTy.toTokens().toString())
     })
 }
 
-func genSetter(decl: Decl, outerDeclIdent: Token): Expr {
+func genSetter(decl: Decl, outerDeclIdent: Token): (Expr, Decl) {
     let fieldIdent = decl.identifier
     let value = genProcessJsValue(fieldIdent, getTypeOfDecl(decl))
-    TrailingClosureExpr(quote(context.function() { context: JSContext, callInfo: JSCallInfo =>
+    let setterIdent = Token(TokenKind.IDENTIFIER, "`${decl.identifier.value}_setter`")
+    let setter = FuncDecl(quote(private static func $(setterIdent)(context: JSContext, callInfo: JSCallInfo) {
         let clazz = getClazz<$(outerDeclIdent)>(context, callInfo)
         $(value)
         clazz.$(fieldIdent) = value
         context.undefined().toJSValue()
     }))
+    (CallExpr(quote(context.function($(setterIdent)))), setter)
 }
 
 func genProcessJsValue(fieldIdent: Token, declTy: TypeNode): Decl {
@@ -194,14 +228,16 @@ func genProcessJsValue(fieldIdent: Token, declTy: TypeNode): Decl {
     })
 }
 
-func genAddMemberExpr4FuncDecl(fd: FuncDecl, outerDeclIdent: Token): Expr {
+func genAddMemberExpr4FuncDecl(fd: FuncDecl, outerDeclIdent: Token): (Expr, Decl) {
     let funcIdent = fd.identifier
-    let funcName = Token(TokenKind.STRING_LITERAL, fd.identifier.value)
-    CallExpr(quote(clazz.addMethod($(funcName), context.function() { context: JSContext, callInfo: JSCallInfo =>
+    let funcWrapperIdent = Token(TokenKind.IDENTIFIER, "`${fd.identifier.value}_wrapper`")
+    let funcWrapper = FuncDecl(quote(private static func $(funcWrapperIdent)(context: JSContext, callInfo: JSCallInfo) {
         let clazz = getClazz<$(outerDeclIdent)>(context, callInfo)
         let RET = clazz.$(funcIdent)()
         RET.toJSValue(context)
-    })))
+    }))
+    let funcName = Token(TokenKind.STRING_LITERAL, fd.identifier.value)
+    (CallExpr(quote(clazz.addMethod($(funcName), context.function($(funcWrapperIdent))))), funcWrapper)
 }
 
 func genFromJSValue(cd: ClassDecl): FuncDecl {
