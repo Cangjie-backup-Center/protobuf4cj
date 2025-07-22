@@ -299,8 +299,10 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
     if (desc.package_ != "") { append("package ${desc.package_}\n\n") }
     // import
     append("import std.collection.*\n")
+    append("import ohos.ark_interop.*\n")
     if (desc.package_ != "protobuf") {
         append("import protobuf.*\n")
+        append("import protobuf.helper.*\n")
     }
     for (pkg in deps) {
         append("import ${pkg} as pkg_${pkg.replace(".","_")}\n")
