@@ -8,7 +8,7 @@ import std.sync.*
 let mutex = Mutex()
 let set = HashSet<String>()
 
-func isAddedGenClazz(pkgName: String) {
+func isAddedUtilFuncs(pkgName: String) {
     synchronized (mutex) {
         if (set.contains(pkgName)) {
             true
@@ -212,7 +212,7 @@ func getPackageName(attr: Tokens): String {
 
 func isUnSupportedDecl(decl: Decl): Bool {
     if (let Some(fd) <- (decl as FuncDecl)) {
-        fd.keyword.kind == TokenKind.INIT
+        fd.keyword.kind == TokenKind.INIT || fd.hasModifier(TokenKind.STATIC)
     } else {
         false
     }
@@ -220,7 +220,8 @@ func isUnSupportedDecl(decl: Decl): Bool {
 
 func inBlackList(decl: Decl): Bool {
     if (let Some(fd) <- (decl as FuncDecl)) {
-        fd.funcParams.size == 0 && fd.identifier.value == "pack"
+        (fd.funcParams.size == 0 && fd.identifier.value == "pack") ||
+        fd.identifier.value == "fromBytes"
     } else {
         false
     }

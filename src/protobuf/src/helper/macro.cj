@@ -46,7 +46,7 @@ func genCustomClass(): Decl {
 }
 
 func genUtilFuncs(pkgName: String): ?Decls {
-    if (isAddedGenClazz(pkgName)) {
+    if (isAddedUtilFuncs(pkgName)) {
         None
     } else {
         Decls([
