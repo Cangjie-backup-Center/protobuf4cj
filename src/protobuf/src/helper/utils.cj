@@ -220,8 +220,8 @@ func isUnSupportedDecl(decl: Decl): Bool {
 
 func inBlackList(decl: Decl): Bool {
     if (let Some(fd) <- (decl as FuncDecl)) {
-        (fd.funcParams.size == 0 && fd.identifier.value == "pack") ||
-        fd.identifier.value == "fromBytes"
+        let funcname = fd.identifier.value
+        funcname == "pack" || funcname == "unpack" || funcname == "fromBytes"
     } else {
         false
     }
