@@ -37,8 +37,6 @@ public class Computer <: MessageLite & TypedMessage<Computer> {
         return _x
     }
 
-    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
-    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -51,7 +49,6 @@ public class Computer <: MessageLite & TypedMessage<Computer> {
         markDirty()
     }
 
-    public func packData(): Array<Byte> {super.pack()}
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
@@ -95,8 +92,6 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
         return _x
     }
 
-    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
-    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -109,7 +104,6 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
         markDirty()
     }
 
-    public func packData(): Array<Byte> {super.pack()}
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append

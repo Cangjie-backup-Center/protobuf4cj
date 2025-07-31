@@ -355,7 +355,7 @@ func genCodeMessage(msg: DescriptorProto, helper: GenCodeHelper): Unit {
     genCodeMessageExtension(typeName, extensions, helper)
 
     // oneof group enum
-    // genCodeOneofGroup(typeName, helper)
+    genCodeOneofGroup(typeName, helper)
 
     // todo extension range
     // todo reserved range
@@ -426,22 +426,22 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
         let sepOut = LineSepOut(helper.outbuf, sep: " |", sn: 4)
         let groupType = "${typeName}_Oneof_${titleCase(name)}"
 
-        append("\npublic enum ${groupType} <: OneofGroup {\n")
+        append("\npublic enum ${groupType} {\n")
         for (f in fields) { sepOut.append("${enumCase(f.name)}(${typeConvert(f)})") }
         sepOut.append("None\n\n")
 
         // gen clone()
-        append("    public func clone(): ${groupType} {\n        match (this) {\n")
-        for (field in fields where field.type_ == TYPE_MESSAGE) { append("            case ${enumCase(field.name)}(v) => ${groupType}.${enumCase(field.name)}(v.clone())\n") }
-        append("            case _ => this\n        }\n    }\n\n")
+        // append("    public func clone(): ${groupType} {\n        match (this) {\n")
+        // for (field in fields where field.type_ == TYPE_MESSAGE) { append("            case ${enumCase(field.name)}(v) => ${groupType}.${enumCase(field.name)}(v.clone())\n") }
+        // append("            case _ => this\n        }\n    }\n\n")
 
         // gen mutableData()
-        append("    public func mutableData(): ?MessageLite {\n        match (this) {\n")
-        for (field in fields where field.type_ == TYPE_MESSAGE) { append("            case ${enumCase(field.name)}(v) => v\n") }
-        append("            case _ => Option<MessageLite>.None\n        }\n    }\n\n")
+        // append("    public func mutableData(): ?MessageLite {\n        match (this) {\n")
+        // for (field in fields where field.type_ == TYPE_MESSAGE) { append("            case ${enumCase(field.name)}(v) => v\n") }
+        // append("            case _ => Option<MessageLite>.None\n        }\n    }\n\n")
 
         // gen isEmpty()
-        append(getImplOneofGroupIsEmpty())
+        // append(getImplOneofGroupIsEmpty())
 
         // operator == !=
         // append("    public operator func !=(that: ${groupType}): Bool { !(this == that) }\n")
@@ -460,9 +460,9 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
         // append("            case None => 0\n        }\n    }\n\n")
 
         // gen which()
-        append("    public func which() {\n        match (this) {\n")
-        for (field in fields) { append("            case ${enumCase(field.name)}(_) => \"${field.name}\"\n") }
-        append("            case None => \"\"\n        }\n    }\n")
+        // append("    public func which() {\n        match (this) {\n")
+        // for (field in fields) { append("            case ${enumCase(field.name)}(_) => \"${field.name}\"\n") }
+        // append("            case None => \"\"\n        }\n    }\n")
 
         // done
         append("}\n")
@@ -471,7 +471,7 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
 
 /* oneof unpack expr */
 func getOneofFieldUnapckExpr(typeName: String, name: String, field: FieldDescriptorProto) {
-    "set${titleCase(field.name)}(" + match (field.type_) {
+    "${getMessagePropName(name)} = ${typeName}_Oneof_${titleCase(name)}.${enumCase(field.name)}(" + match (field.type_) {
         case TYPE_DOUBLE => "src.parseFloat64()"
         case TYPE_FLOAT => "src.parseFloat32()"
         case TYPE_INT64 => "src.parseInt64()"
@@ -647,11 +647,9 @@ public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
-    public func pack(): Array<Byte> { super.pack() }
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):${typeName} { let m = ${typeName}(); m.unpack(src); m }
-    public static func fromBytes(src: Array<Byte>):${typeName} { fromBytes(SimpleReader(src)) }
 }
 """
 }

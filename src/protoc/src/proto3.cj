@@ -307,8 +307,7 @@ func genCodeMessageFieldClass(typeName: String, fields: RepeatedMessage<FieldDes
     }
 
     for ((name, _) in helper.oneofDecl) {
-        append("    private var ${name}_: Any = ()\n")
-        append("    private var ${name}Case_: Int32 = 0\n")
+        append("    private var ${name}: ${typeName}_Oneof_${titleCase(name)}\n")
     }
 }
 
@@ -324,10 +323,10 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
         append("        ${field.propName}!: ${getFieldVarDefault(field)}")
     }
 
-    // for ((name, _) in helper.oneofDecl) {
-    //     if (flag) { append(",\n") } else { flag = true; append("\n") }
-    //     append("        ${getMessagePropName(name)}!: ${typeName}_Oneof_${titleCase(name)} = ${typeName}_Oneof_${titleCase(name)}.None")
-    // }
+    for ((name, _) in helper.oneofDecl) {
+        if (flag) { append(",\n") } else { flag = true; append("\n") }
+        append("        ${getMessagePropName(name)}!: ${typeName}_Oneof_${titleCase(name)} = ${typeName}_Oneof_${titleCase(name)}.None")
+    }
 
     if (flag) {
         append("\n    ")
@@ -338,9 +337,9 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
         append("        this.${getFieldVarInit(field)}\n")
     }
 
-    // for ((name, _) in helper.oneofDecl) {
-    //     append("        this.p_${name} = ${getMessagePropName(name)}\n")
-    // }
+    for ((name, _) in helper.oneofDecl) {
+        append("        this.${name} = ${getMessagePropName(name)}\n")
+    }
 
     append("        m_init()\n")
     append("    }\n")
@@ -396,27 +395,27 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
     }
 
     // oneof field props
-    for ((name, ofields) in helper.oneofDecl) {
-        for (field in ofields) {
-            append("""
+//     for ((name, ofields) in helper.oneofDecl) {
+//         for (field in ofields) {
+//             append("""
 
-    public func has${titleCase(field.name)}(): Bool { ${name}Case_ == ${field.number} }
-    public func get${titleCase(field.name)}(): ${typeConvert(field)} {
-        if (${name}Case_ == ${field.number} && ${name}_ is ${typeConvert(field)}) {
-            (${name}_ as ${typeConvert(field)}).getOrThrow()
-        } else {
-            throw UnexpectedOneofException()
-        }
-    }
-    public func set${titleCase(field.name)}(v: ${typeConvert(field)}): Unit { ${name}Case_ = ${field.number}; ${name}_ = v }
-""")
-        }
-        append("""
+//     public func has${titleCase(field.name)}(): Bool { ${name}Case_ == ${field.number} }
+//     public func get${titleCase(field.name)}(): ${typeConvert(field)} {
+//         if (${name}Case_ == ${field.number} && ${name}_ is ${typeConvert(field)}) {
+//             (${name}_ as ${typeConvert(field)}).getOrThrow()
+//         } else {
+//             throw UnexpectedOneofException()
+//         }
+//     }
+//     public func set${titleCase(field.name)}(v: ${typeConvert(field)}): Unit { ${name}Case_ = ${field.number}; ${name}_ = v }
+// """)
+//         }
+//         append("""
 
-    public func isSet${titleCase(name)}(): Bool{ ${name}Case_!=0 }
-    public func clear${titleCase(name)}(): Unit{ ${name}Case_=0; ${name}_=() }
-""")
-    }
+//     public func isSet${titleCase(name)}(): Bool{ ${name}Case_!=0 }
+//     public func clear${titleCase(name)}(): Unit{ ${name}Case_=0; ${name}_=() }
+// """)
+//     }
 }
 
 /* message m_size */
@@ -435,9 +434,9 @@ func genCodeMessageFieldSize(fields: RepeatedMessage<FieldDescriptorProto>, help
 
     /* oneof fields size */
     for ((name, ofields) in helper.oneofDecl) {
-        append("        match (${name}Case_) {\n")
+        append("        match (${name}) {\n")
         for (field in ofields) {
-            append("            case ${field.number} => let _v= get${titleCase(field.name)}();_x += ${tagSize(UInt32(field.number))} + ${namedSize("_v", field)}\n")
+            append("            case ${enumCase(field.name)}(_v) => _x += ${tagSize(UInt32(field.number))} + ${namedSize("_v", field)}\n")
         }
         append("            case _ => ()\n        }\n")
     }
@@ -625,8 +624,6 @@ func genCodeMessageFieldUnpack(typeName: String, fields: RepeatedMessage<FieldDe
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}\n")
-    append("    //@InteropV2[ArkTS,Invisible]\n")
     append("    public func unpack(src: BytesReader): Unit {\n")
     append("        while (!src.isEmpty()) {\n")
     append("            let _x = src.parseTag()\n")
@@ -654,7 +651,6 @@ func genCodeMessageFieldPack(fields: RepeatedMessage<FieldDescriptorProto>, help
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("    public func packData(): Array<Byte> {super.pack()}\n")
     append("    //@InteropV2[ArkTS,Invisible]\n")
     append("    public func pack(out: BytesWriter): Unit {\n")
 
@@ -664,9 +660,9 @@ func genCodeMessageFieldPack(fields: RepeatedMessage<FieldDescriptorProto>, help
     }
 
     for ((name, ofields) in helper.oneofDecl) {
-        append("        match (0) {\n")
+        append("        match (${name}) {\n")
         for (field in ofields) {
-            append("            case _ where has${titleCase(field.name)}() => ${namedPack("get${titleCase(field.name)}()", field)}\n")
+            append("            case ${enumCase(field.name)}(_v) => ${namedPack("_v", field)}\n")
         }
         append("            case _ => ()\n")
         append("        }\n")

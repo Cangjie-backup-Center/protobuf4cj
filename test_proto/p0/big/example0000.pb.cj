@@ -55,8 +55,6 @@ public class Person0000 <: MessageLite & TypedMessage<Person0000> {
         return _x
     }
 
-    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
-    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -73,7 +71,6 @@ public class Person0000 <: MessageLite & TypedMessage<Person0000> {
         markDirty()
     }
 
-    public func packData(): Array<Byte> {super.pack()}
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
@@ -121,8 +118,6 @@ public class Phone0000 <: MessageLite & TypedMessage<Phone0000> {
         return _x
     }
 
-    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
-    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -135,7 +130,6 @@ public class Phone0000 <: MessageLite & TypedMessage<Phone0000> {
         markDirty()
     }
 
-    public func packData(): Array<Byte> {super.pack()}
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
@@ -150,10 +144,12 @@ public class Phone0000 <: MessageLite & TypedMessage<Phone0000> {
 
 //@InteropV2[ArkTS]
 public class SocialAccount0000 <: MessageLite & TypedMessage<SocialAccount0000> {
-    private var account_: Any = ()
-    private var accountCase_: Int32 = 0
+    private var account: SocialAccount0000_Oneof_Account
 
-    public init() {
+    public init(
+        account!: SocialAccount0000_Oneof_Account = SocialAccount0000_Oneof_Account.None
+    ) {
+        this.account = account
         m_init()
     }
 
@@ -162,61 +158,35 @@ public class SocialAccount0000 <: MessageLite & TypedMessage<SocialAccount0000> 
         m_innerInit()
     }
 
-    public func hasQq(): Bool { accountCase_ == 1 }
-    public func getQq(): String {
-        if (accountCase_ == 1 && account_ is String) {
-            (account_ as String).getOrThrow()
-        } else {
-            throw UnexpectedOneofException()
-        }
-    }
-    public func setQq(v: String): Unit { accountCase_ = 1; account_ = v }
-
-    public func hasWechat(): Bool { accountCase_ == 2 }
-    public func getWechat(): String {
-        if (accountCase_ == 2 && account_ is String) {
-            (account_ as String).getOrThrow()
-        } else {
-            throw UnexpectedOneofException()
-        }
-    }
-    public func setWechat(v: String): Unit { accountCase_ = 2; account_ = v }
-
-    public func isSetAccount(): Bool{ accountCase_!=0 }
-    public func clearAccount(): Unit{ accountCase_=0; account_=() }
-
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        match (accountCase_) {
-            case 1 => let _v= getQq();_x += 1 + binSize(_v)
-            case 2 => let _v= getWechat();_x += 1 + binSize(_v)
+        match (account) {
+            case QQ(_v) => _x += 1 + binSize(_v)
+            case WECHAT(_v) => _x += 1 + binSize(_v)
             case _ => ()
         }
         return _x
     }
 
-    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
-    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => setQq(src.parseString())
-                case 2 => setWechat(src.parseString())
+                case 1 => account = SocialAccount0000_Oneof_Account.QQ(src.parseString())
+                case 2 => account = SocialAccount0000_Oneof_Account.WECHAT(src.parseString())
                 case _ => m_unknown(src, _x)
             }
         }
         markDirty()
     }
 
-    public func packData(): Array<Byte> {super.pack()}
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        match (0) {
-            case _ where hasQq() => outappend(10); out.packBin(getQq())
-            case _ where hasWechat() => outappend(18); out.packBin(getWechat())
+        match (account) {
+            case QQ(_v) => outappend(10); out.packBin(_v)
+            case WECHAT(_v) => outappend(18); out.packBin(_v)
             case _ => ()
         }
         m_unknown(out)
@@ -224,6 +194,11 @@ public class SocialAccount0000 <: MessageLite & TypedMessage<SocialAccount0000> 
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount0000 { let _x = SocialAccount0000(); _x.unpack(src); _x }
+}
+
+public enum SocialAccount0000_Oneof_Account {
+    QQ(String) | WECHAT(String) | None
+
 }
 
 private type Example0000_Kind0000 = Int32
@@ -239,11 +214,9 @@ public class Example0000 <: MessageLite & TypedMessage<Example0000> {
     public func unpack(src: BytesReader): Unit { while (!src.isEmpty()) { m_unknown(src, src.parseTag()) }; markDirty() }
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit { m_unknown(out) }
-    public func pack(): Array<Byte> { super.pack() }
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example0000 { let m = Example0000(); m.unpack(src); m }
-    public static func fromBytes(src: Array<Byte>):Example0000 { fromBytes(SimpleReader(src)) }
 }
 
 //@InteropV2[ArkTS]
@@ -270,8 +243,6 @@ public class A0000 <: MessageLite & TypedMessage<A0000> {
         return _x
     }
 
-    public func unpackData(src: Array<Byte>): Unit {unpack(SimpleReader(src))}
-    //@InteropV2[ArkTS,Invisible]
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -283,7 +254,6 @@ public class A0000 <: MessageLite & TypedMessage<A0000> {
         markDirty()
     }
 
-    public func packData(): Array<Byte> {super.pack()}
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
