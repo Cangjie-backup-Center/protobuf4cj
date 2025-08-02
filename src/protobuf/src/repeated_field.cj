@@ -129,7 +129,7 @@ public class RepeatedField<T> <: Collection<T> {
 
     func appendDirty(element: T): Unit { data.add(element) }
     func setParent(parent: MessageLite): Unit { this.parent = parent }
-    func getRawData() { data }
+    public func getRawData() { data }
 }
 
 extend<T> RepeatedField<T> <: ToString where T <: ToString {
@@ -382,6 +382,9 @@ public class RepeatedMessage<T> <: Collection<T> & ToString where T <: MessageLi
 
     func appendDirty(element: T): Unit { data.add(element); link(element) }
     func setParent(parent: MessageLite): Unit { this.parent = parent }
+    public func getRawData():ArrayList<T>{
+        return this.data
+    }
 }
 
 /* @Deprecated */

@@ -1,12 +1,13 @@
 package p0
 
 import std.collection.*
+import stdx.encoding.json.stream.*
 import protobuf.*
 import p0.p1 as pkg_p0_p1
 import p0.p1.*
 
 //@InteropV2[ArkTS]
-public class Computer <: MessageLite & TypedMessage<Computer> {
+public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable & JsonDeserializable<Computer> {
     private var p_name: String
     private var p_cpu: PbMessage<pkg_p0_p1.CPU>
 
@@ -59,10 +60,37 @@ public class Computer <: MessageLite & TypedMessage<Computer> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Computer { let _x = Computer(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Computer {
+        var res = Computer()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'cpu'=>res.p_cpu = PbMessage(r.readValue<pkg_p0_p1.CPU>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('cpu').writeValue(cpu)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class CPU <: MessageLite & TypedMessage<CPU> {
+public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDeserializable<CPU> {
     private var p_name: String
     private var p_frequency: Int64
 
@@ -114,6 +142,33 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):CPU { let _x = CPU(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): CPU {
+        var res = CPU()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'frequency'=>res.p_frequency = r.readValue<Int64>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('frequency').writeValue(frequency)
+        w.endObject()
+    }
 }
 
 private type PhoneType = Int32

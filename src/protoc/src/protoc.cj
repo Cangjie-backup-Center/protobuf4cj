@@ -299,6 +299,7 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
     if (desc.package_ != "") { append("package ${desc.package_}\n\n") }
     // import
     append("import std.collection.*\n")
+    append("import stdx.encoding.json.stream.*\n")
     if (desc.package_ != "protobuf") {
         append("import protobuf.*\n")
     }
@@ -426,9 +427,50 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
         let sepOut = LineSepOut(helper.outbuf, sep: " |", sn: 4)
         let groupType = "${typeName}_Oneof_${titleCase(name)}"
 
-        append("\npublic enum ${groupType} {\n")
+        append("\npublic enum ${groupType} <: JsonSerializable & JsonDeserializable<${groupType}> {\n")
         for (f in fields) { sepOut.append("${enumCase(f.name)}(${typeConvert(f)})") }
         sepOut.append("None\n\n")
+
+        let fromJsonField = StringBuilder()
+        for (f in fields) {
+            let k=enumCase(f.name)
+            fromJsonField.append("\n${' '*4*7}")
+            fromJsonField.append("case '${k}' => ${k}(r.readValue())") 
+        }
+        let toJsonField = StringBuilder()
+        for (f in fields) {
+            let k=enumCase(f.name)
+            toJsonField.append("\n${' '*4*3}")
+            toJsonField.append("case ${k}(v) => w.writeName('${k}').writeValue(v)")
+        }
+
+        append("""
+    public static func fromJson(r: JsonReader): ${groupType} {
+        var res = ${groupType}.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {${fromJsonField}
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {${toJsonField}
+            case _ => ()
+        }
+        w.endObject()
+    }\n""")
 
         // gen clone()
         // append("    public func clone(): ${groupType} {\n        match (this) {\n")
@@ -513,6 +555,79 @@ func getImplIterfaceApi(typeName: String) {
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):${typeName} { let _x = ${typeName}(); _x.unpack(src); _x }
 """
+}
+
+func getFromJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper):String {
+    let str = StringBuilder()
+    for (field in fields where !field.hasOneofIndex) {
+        let name = field.propName
+        str.append("\n${' '*4*7}case '${name}'=>")
+        str.append(
+        match {
+            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapField<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[16..]}>())"
+            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapField') => "res.${name}.putAll(r.readValue<${field.typeName}>())"
+            case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "res.${name} = r.readValue<${field.typeName}>()"
+            case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "res.${name}.appendAll(r.readValue<Array<${field.shortTypeName}>>())"
+            case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "let src:Array<Array<Byte>>=r.readValue();res.${name} = RepeatedField<BytesSlice>(src.size) { _i => BytesSlice(src[_i]) }"
+            case field.label == LABEL_REPEATED => "res.${name}.appendAll(r.readValue<Array<${typeConvert(field)}>>())"
+            case field.type_ == TYPE_MESSAGE => "res.p_${field.name} = PbMessage(r.readValue<${field.shortTypeName}>())"
+            case _ => "res.p_${field.name} = r.readValue<${typeConvert(field)}>()"
+        })
+    }
+
+    for ((name, _) in helper.oneofDecl) {
+        str.append("\n${' '*4*7}case'${name}' => res.${name}=r.readValue<${typeName}_Oneof_${titleCase(name)}>()")
+    }
+
+    """
+    public static func fromJson(r: JsonReader): ${typeName} {
+        var res = ${typeName}()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {${str}
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }\n"""
+}
+
+func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper):String {
+    let str = StringBuilder()
+    for (field in fields where !field.hasOneofIndex) {
+        let name = field.propName
+        str.append("\n${' '*4*2}w.writeName('${name}').writeValue(")
+        str.append(
+        match {
+            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapField<String") => "${name}.getRawData()"
+            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapField") => "${name}"
+            case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "${name}"
+            case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "${name}.getRawData()"
+            case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "${name}"
+            case field.label == LABEL_REPEATED => "${name}.getRawData()"
+            case field.type_ == TYPE_MESSAGE => "${name}"
+            case _ => "${name}"
+        })
+        str.append(")")
+    }
+
+    for ((name, _) in helper.oneofDecl) {
+        str.append("\n${' '*4*2}w.writeName('${name}').writeValue(${name})")
+    }
+    """
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()${str}
+        w.endObject()
+    }\n"""
 }
 
 /* convert pb type to cj type */

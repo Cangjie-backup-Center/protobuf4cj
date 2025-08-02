@@ -1,6 +1,7 @@
 package p0
 
 import std.collection.*
+import stdx.encoding.json.stream.*
 import protobuf.*
 
 private type Example2_Enum1 = Int32
@@ -20,7 +21,7 @@ private const Example2_Enum2__E2_KIND1: Int32 = 1
 private const Example2_Enum2__E2_KIND2: Int32 = 2
 
 //@InteropV2[ArkTS]
-public class Example2 <: MessageLite & TypedMessage<Example2> {
+public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable & JsonDeserializable<Example2> {
     private var p_field1: String
     private var p_field2: Int32/*Example2_Enum1*/
     private var p_field3: UInt64
@@ -87,4 +88,35 @@ public class Example2 <: MessageLite & TypedMessage<Example2> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example2 { let _x = Example2(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Example2 {
+        var res = Example2()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'field1'=>res.p_field1 = r.readValue<String>()
+                            case 'field2'=>res.p_field2 = r.readValue<Int32/*Example2_Enum1*/>()
+                            case 'field3'=>res.p_field3 = r.readValue<UInt64>()
+                            case 'field4'=>res.field4.putAll(r.readValue<MapField<UInt64, Int32/*Example2_Enum2*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('field1').writeValue(field1)
+        w.writeName('field2').writeValue(field2)
+        w.writeName('field3').writeValue(field3)
+        w.writeName('field4').writeValue(field4)
+        w.endObject()
+    }
 }

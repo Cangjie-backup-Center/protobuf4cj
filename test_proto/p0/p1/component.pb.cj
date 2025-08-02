@@ -1,10 +1,11 @@
 package p0.p1
 
 import std.collection.*
+import stdx.encoding.json.stream.*
 import protobuf.*
 
 //@InteropV2[ArkTS]
-public class CPU <: MessageLite & TypedMessage<CPU> {
+public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDeserializable<CPU> {
     private var p_name: String
     private var p_frequency: Int64
 
@@ -56,4 +57,31 @@ public class CPU <: MessageLite & TypedMessage<CPU> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):CPU { let _x = CPU(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): CPU {
+        var res = CPU()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'frequency'=>res.p_frequency = r.readValue<Int64>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('frequency').writeValue(frequency)
+        w.endObject()
+    }
 }

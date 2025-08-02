@@ -53,6 +53,10 @@ func getFieldVarInitSrc(field: FieldDescriptorProto) {
     }
 }
 
+/* field variable init from json */
+func getFieldVarInitJson(field: FieldDescriptorProto) {
+}
+
 /* field is not empty expr */
 func getFieldNoEmptyExpr(field: FieldDescriptorProto) {
     /* repeated fields */
@@ -300,7 +304,7 @@ func genCodeMessageFieldClass(typeName: String, fields: RepeatedMessage<FieldDes
     let append: (String) -> Unit = helper.outbuf.append
 
     append("\n")
-    append("//@InteropV2[ArkTS]\npublic class ${typeName} <: MessageLite & TypedMessage<${typeName}> {\n")
+    append("//@InteropV2[ArkTS]\npublic class ${typeName} <: MessageLite & TypedMessage<${typeName}> & JsonSerializable & JsonDeserializable<${typeName}> {\n")
 
     for (field in fields where !field.hasOneofIndex) {
         append("    ${getFieldVarDefine(field)}\n")
@@ -775,13 +779,12 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     // impl interface
     append(getImplIterfaceApi(typeName))
 
+    // json
+    append(getFromJson(typeName, fields, helper))
+    append(getToJson(typeName, fields, helper))
+
     // message end
     append("}\n")
-
-//     append("""
-// //@InteropV2[ArkTS]
-// public func ${typeName}Unpack(src: Array<Byte>):${typeName} { ${typeName}.fromBytes(SimpleReader(src)) }
-// """)
 
     // message builder
     // genCodeMessageBuilder(typeName, fields, helper)

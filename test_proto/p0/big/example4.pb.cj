@@ -1,10 +1,11 @@
 package p0.big
 
 import std.collection.*
+import stdx.encoding.json.stream.*
 import protobuf.*
 
 //@InteropV2[ArkTS]
-public class Person41 <: MessageLite & TypedMessage<Person41> {
+public class Person41 <: MessageLite & TypedMessage<Person41> & JsonSerializable & JsonDeserializable<Person41> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -85,10 +86,45 @@ public class Person41 <: MessageLite & TypedMessage<Person41> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person41 { let _x = Person41(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person41 {
+        var res = Person41()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone41>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount41>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone41 <: MessageLite & TypedMessage<Phone41> {
+public class Phone41 <: MessageLite & TypedMessage<Phone41> & JsonSerializable & JsonDeserializable<Phone41> {
     private var p_phoneType: Int32/*PhoneType41*/
     private var p_phoneNumber: String
 
@@ -140,10 +176,37 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone41 { let _x = Phone41(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone41 {
+        var res = Phone41()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType41*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> {
+public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> & JsonSerializable & JsonDeserializable<SocialAccount41> {
     private var account: SocialAccount41_Oneof_Account
 
     public init(
@@ -194,11 +257,66 @@ public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount41 { let _x = SocialAccount41(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount41 {
+        var res = SocialAccount41()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount41_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount41_Oneof_Account {
+public enum SocialAccount41_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount41_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount41_Oneof_Account {
+        var res = SocialAccount41_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example41_Kind41 = Int32
@@ -220,7 +338,7 @@ public class Example41 <: MessageLite & TypedMessage<Example41> {
 }
 
 //@InteropV2[ArkTS]
-public class A41 <: MessageLite & TypedMessage<A41> {
+public class A41 <: MessageLite & TypedMessage<A41> & JsonSerializable & JsonDeserializable<A41> {
     public let kind: RepeatedField<Int32/*Kind41*/>
 
     public init(
@@ -263,10 +381,35 @@ public class A41 <: MessageLite & TypedMessage<A41> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A41 { let _x = A41(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A41 {
+        var res = A41()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind41*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person42 <: MessageLite & TypedMessage<Person42> {
+public class Person42 <: MessageLite & TypedMessage<Person42> & JsonSerializable & JsonDeserializable<Person42> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -347,10 +490,45 @@ public class Person42 <: MessageLite & TypedMessage<Person42> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person42 { let _x = Person42(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person42 {
+        var res = Person42()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone42>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount42>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone42 <: MessageLite & TypedMessage<Phone42> {
+public class Phone42 <: MessageLite & TypedMessage<Phone42> & JsonSerializable & JsonDeserializable<Phone42> {
     private var p_phoneType: Int32/*PhoneType42*/
     private var p_phoneNumber: String
 
@@ -402,10 +580,37 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone42 { let _x = Phone42(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone42 {
+        var res = Phone42()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType42*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> {
+public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> & JsonSerializable & JsonDeserializable<SocialAccount42> {
     private var account: SocialAccount42_Oneof_Account
 
     public init(
@@ -456,11 +661,66 @@ public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount42 { let _x = SocialAccount42(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount42 {
+        var res = SocialAccount42()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount42_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount42_Oneof_Account {
+public enum SocialAccount42_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount42_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount42_Oneof_Account {
+        var res = SocialAccount42_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example42_Kind42 = Int32
@@ -482,7 +742,7 @@ public class Example42 <: MessageLite & TypedMessage<Example42> {
 }
 
 //@InteropV2[ArkTS]
-public class A42 <: MessageLite & TypedMessage<A42> {
+public class A42 <: MessageLite & TypedMessage<A42> & JsonSerializable & JsonDeserializable<A42> {
     public let kind: RepeatedField<Int32/*Kind42*/>
 
     public init(
@@ -525,10 +785,35 @@ public class A42 <: MessageLite & TypedMessage<A42> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A42 { let _x = A42(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A42 {
+        var res = A42()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind42*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person43 <: MessageLite & TypedMessage<Person43> {
+public class Person43 <: MessageLite & TypedMessage<Person43> & JsonSerializable & JsonDeserializable<Person43> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -609,10 +894,45 @@ public class Person43 <: MessageLite & TypedMessage<Person43> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person43 { let _x = Person43(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person43 {
+        var res = Person43()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone43>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount43>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone43 <: MessageLite & TypedMessage<Phone43> {
+public class Phone43 <: MessageLite & TypedMessage<Phone43> & JsonSerializable & JsonDeserializable<Phone43> {
     private var p_phoneType: Int32/*PhoneType43*/
     private var p_phoneNumber: String
 
@@ -664,10 +984,37 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone43 { let _x = Phone43(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone43 {
+        var res = Phone43()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType43*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> {
+public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> & JsonSerializable & JsonDeserializable<SocialAccount43> {
     private var account: SocialAccount43_Oneof_Account
 
     public init(
@@ -718,11 +1065,66 @@ public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount43 { let _x = SocialAccount43(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount43 {
+        var res = SocialAccount43()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount43_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount43_Oneof_Account {
+public enum SocialAccount43_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount43_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount43_Oneof_Account {
+        var res = SocialAccount43_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example43_Kind43 = Int32
@@ -744,7 +1146,7 @@ public class Example43 <: MessageLite & TypedMessage<Example43> {
 }
 
 //@InteropV2[ArkTS]
-public class A43 <: MessageLite & TypedMessage<A43> {
+public class A43 <: MessageLite & TypedMessage<A43> & JsonSerializable & JsonDeserializable<A43> {
     public let kind: RepeatedField<Int32/*Kind43*/>
 
     public init(
@@ -787,10 +1189,35 @@ public class A43 <: MessageLite & TypedMessage<A43> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A43 { let _x = A43(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A43 {
+        var res = A43()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind43*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person44 <: MessageLite & TypedMessage<Person44> {
+public class Person44 <: MessageLite & TypedMessage<Person44> & JsonSerializable & JsonDeserializable<Person44> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -871,10 +1298,45 @@ public class Person44 <: MessageLite & TypedMessage<Person44> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person44 { let _x = Person44(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person44 {
+        var res = Person44()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone44>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount44>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone44 <: MessageLite & TypedMessage<Phone44> {
+public class Phone44 <: MessageLite & TypedMessage<Phone44> & JsonSerializable & JsonDeserializable<Phone44> {
     private var p_phoneType: Int32/*PhoneType44*/
     private var p_phoneNumber: String
 
@@ -926,10 +1388,37 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone44 { let _x = Phone44(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone44 {
+        var res = Phone44()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType44*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> {
+public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> & JsonSerializable & JsonDeserializable<SocialAccount44> {
     private var account: SocialAccount44_Oneof_Account
 
     public init(
@@ -980,11 +1469,66 @@ public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount44 { let _x = SocialAccount44(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount44 {
+        var res = SocialAccount44()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount44_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount44_Oneof_Account {
+public enum SocialAccount44_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount44_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount44_Oneof_Account {
+        var res = SocialAccount44_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example44_Kind44 = Int32
@@ -1006,7 +1550,7 @@ public class Example44 <: MessageLite & TypedMessage<Example44> {
 }
 
 //@InteropV2[ArkTS]
-public class A44 <: MessageLite & TypedMessage<A44> {
+public class A44 <: MessageLite & TypedMessage<A44> & JsonSerializable & JsonDeserializable<A44> {
     public let kind: RepeatedField<Int32/*Kind44*/>
 
     public init(
@@ -1049,10 +1593,35 @@ public class A44 <: MessageLite & TypedMessage<A44> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A44 { let _x = A44(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A44 {
+        var res = A44()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind44*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person45 <: MessageLite & TypedMessage<Person45> {
+public class Person45 <: MessageLite & TypedMessage<Person45> & JsonSerializable & JsonDeserializable<Person45> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -1133,10 +1702,45 @@ public class Person45 <: MessageLite & TypedMessage<Person45> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person45 { let _x = Person45(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person45 {
+        var res = Person45()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone45>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount45>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone45 <: MessageLite & TypedMessage<Phone45> {
+public class Phone45 <: MessageLite & TypedMessage<Phone45> & JsonSerializable & JsonDeserializable<Phone45> {
     private var p_phoneType: Int32/*PhoneType45*/
     private var p_phoneNumber: String
 
@@ -1188,10 +1792,37 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone45 { let _x = Phone45(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone45 {
+        var res = Phone45()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType45*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> {
+public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> & JsonSerializable & JsonDeserializable<SocialAccount45> {
     private var account: SocialAccount45_Oneof_Account
 
     public init(
@@ -1242,11 +1873,66 @@ public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount45 { let _x = SocialAccount45(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount45 {
+        var res = SocialAccount45()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount45_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount45_Oneof_Account {
+public enum SocialAccount45_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount45_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount45_Oneof_Account {
+        var res = SocialAccount45_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example45_Kind45 = Int32
@@ -1268,7 +1954,7 @@ public class Example45 <: MessageLite & TypedMessage<Example45> {
 }
 
 //@InteropV2[ArkTS]
-public class A45 <: MessageLite & TypedMessage<A45> {
+public class A45 <: MessageLite & TypedMessage<A45> & JsonSerializable & JsonDeserializable<A45> {
     public let kind: RepeatedField<Int32/*Kind45*/>
 
     public init(
@@ -1311,10 +1997,35 @@ public class A45 <: MessageLite & TypedMessage<A45> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A45 { let _x = A45(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A45 {
+        var res = A45()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind45*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person46 <: MessageLite & TypedMessage<Person46> {
+public class Person46 <: MessageLite & TypedMessage<Person46> & JsonSerializable & JsonDeserializable<Person46> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -1395,10 +2106,45 @@ public class Person46 <: MessageLite & TypedMessage<Person46> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person46 { let _x = Person46(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person46 {
+        var res = Person46()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone46>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount46>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone46 <: MessageLite & TypedMessage<Phone46> {
+public class Phone46 <: MessageLite & TypedMessage<Phone46> & JsonSerializable & JsonDeserializable<Phone46> {
     private var p_phoneType: Int32/*PhoneType46*/
     private var p_phoneNumber: String
 
@@ -1450,10 +2196,37 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone46 { let _x = Phone46(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone46 {
+        var res = Phone46()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType46*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> {
+public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> & JsonSerializable & JsonDeserializable<SocialAccount46> {
     private var account: SocialAccount46_Oneof_Account
 
     public init(
@@ -1504,11 +2277,66 @@ public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount46 { let _x = SocialAccount46(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount46 {
+        var res = SocialAccount46()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount46_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount46_Oneof_Account {
+public enum SocialAccount46_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount46_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount46_Oneof_Account {
+        var res = SocialAccount46_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example46_Kind46 = Int32
@@ -1530,7 +2358,7 @@ public class Example46 <: MessageLite & TypedMessage<Example46> {
 }
 
 //@InteropV2[ArkTS]
-public class A46 <: MessageLite & TypedMessage<A46> {
+public class A46 <: MessageLite & TypedMessage<A46> & JsonSerializable & JsonDeserializable<A46> {
     public let kind: RepeatedField<Int32/*Kind46*/>
 
     public init(
@@ -1573,10 +2401,35 @@ public class A46 <: MessageLite & TypedMessage<A46> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A46 { let _x = A46(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A46 {
+        var res = A46()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind46*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person47 <: MessageLite & TypedMessage<Person47> {
+public class Person47 <: MessageLite & TypedMessage<Person47> & JsonSerializable & JsonDeserializable<Person47> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -1657,10 +2510,45 @@ public class Person47 <: MessageLite & TypedMessage<Person47> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person47 { let _x = Person47(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person47 {
+        var res = Person47()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone47>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount47>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone47 <: MessageLite & TypedMessage<Phone47> {
+public class Phone47 <: MessageLite & TypedMessage<Phone47> & JsonSerializable & JsonDeserializable<Phone47> {
     private var p_phoneType: Int32/*PhoneType47*/
     private var p_phoneNumber: String
 
@@ -1712,10 +2600,37 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone47 { let _x = Phone47(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone47 {
+        var res = Phone47()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType47*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> {
+public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> & JsonSerializable & JsonDeserializable<SocialAccount47> {
     private var account: SocialAccount47_Oneof_Account
 
     public init(
@@ -1766,11 +2681,66 @@ public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount47 { let _x = SocialAccount47(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount47 {
+        var res = SocialAccount47()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount47_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount47_Oneof_Account {
+public enum SocialAccount47_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount47_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount47_Oneof_Account {
+        var res = SocialAccount47_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example47_Kind47 = Int32
@@ -1792,7 +2762,7 @@ public class Example47 <: MessageLite & TypedMessage<Example47> {
 }
 
 //@InteropV2[ArkTS]
-public class A47 <: MessageLite & TypedMessage<A47> {
+public class A47 <: MessageLite & TypedMessage<A47> & JsonSerializable & JsonDeserializable<A47> {
     public let kind: RepeatedField<Int32/*Kind47*/>
 
     public init(
@@ -1835,10 +2805,35 @@ public class A47 <: MessageLite & TypedMessage<A47> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A47 { let _x = A47(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A47 {
+        var res = A47()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind47*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person48 <: MessageLite & TypedMessage<Person48> {
+public class Person48 <: MessageLite & TypedMessage<Person48> & JsonSerializable & JsonDeserializable<Person48> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -1919,10 +2914,45 @@ public class Person48 <: MessageLite & TypedMessage<Person48> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person48 { let _x = Person48(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person48 {
+        var res = Person48()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone48>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount48>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone48 <: MessageLite & TypedMessage<Phone48> {
+public class Phone48 <: MessageLite & TypedMessage<Phone48> & JsonSerializable & JsonDeserializable<Phone48> {
     private var p_phoneType: Int32/*PhoneType48*/
     private var p_phoneNumber: String
 
@@ -1974,10 +3004,37 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone48 { let _x = Phone48(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone48 {
+        var res = Phone48()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType48*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> {
+public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> & JsonSerializable & JsonDeserializable<SocialAccount48> {
     private var account: SocialAccount48_Oneof_Account
 
     public init(
@@ -2028,11 +3085,66 @@ public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount48 { let _x = SocialAccount48(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount48 {
+        var res = SocialAccount48()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount48_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount48_Oneof_Account {
+public enum SocialAccount48_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount48_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount48_Oneof_Account {
+        var res = SocialAccount48_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example48_Kind48 = Int32
@@ -2054,7 +3166,7 @@ public class Example48 <: MessageLite & TypedMessage<Example48> {
 }
 
 //@InteropV2[ArkTS]
-public class A48 <: MessageLite & TypedMessage<A48> {
+public class A48 <: MessageLite & TypedMessage<A48> & JsonSerializable & JsonDeserializable<A48> {
     public let kind: RepeatedField<Int32/*Kind48*/>
 
     public init(
@@ -2097,10 +3209,35 @@ public class A48 <: MessageLite & TypedMessage<A48> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A48 { let _x = A48(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A48 {
+        var res = A48()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind48*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person49 <: MessageLite & TypedMessage<Person49> {
+public class Person49 <: MessageLite & TypedMessage<Person49> & JsonSerializable & JsonDeserializable<Person49> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -2181,10 +3318,45 @@ public class Person49 <: MessageLite & TypedMessage<Person49> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person49 { let _x = Person49(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person49 {
+        var res = Person49()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone49>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount49>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone49 <: MessageLite & TypedMessage<Phone49> {
+public class Phone49 <: MessageLite & TypedMessage<Phone49> & JsonSerializable & JsonDeserializable<Phone49> {
     private var p_phoneType: Int32/*PhoneType49*/
     private var p_phoneNumber: String
 
@@ -2236,10 +3408,37 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone49 { let _x = Phone49(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone49 {
+        var res = Phone49()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType49*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> {
+public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> & JsonSerializable & JsonDeserializable<SocialAccount49> {
     private var account: SocialAccount49_Oneof_Account
 
     public init(
@@ -2290,11 +3489,66 @@ public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount49 { let _x = SocialAccount49(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount49 {
+        var res = SocialAccount49()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount49_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount49_Oneof_Account {
+public enum SocialAccount49_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount49_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount49_Oneof_Account {
+        var res = SocialAccount49_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example49_Kind49 = Int32
@@ -2316,7 +3570,7 @@ public class Example49 <: MessageLite & TypedMessage<Example49> {
 }
 
 //@InteropV2[ArkTS]
-public class A49 <: MessageLite & TypedMessage<A49> {
+public class A49 <: MessageLite & TypedMessage<A49> & JsonSerializable & JsonDeserializable<A49> {
     public let kind: RepeatedField<Int32/*Kind49*/>
 
     public init(
@@ -2359,10 +3613,35 @@ public class A49 <: MessageLite & TypedMessage<A49> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A49 { let _x = A49(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A49 {
+        var res = A49()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind49*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Person410 <: MessageLite & TypedMessage<Person410> {
+public class Person410 <: MessageLite & TypedMessage<Person410> & JsonSerializable & JsonDeserializable<Person410> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -2443,10 +3722,45 @@ public class Person410 <: MessageLite & TypedMessage<Person410> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person410 { let _x = Person410(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person410 {
+        var res = Person410()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone410>>())
+                            case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount410>>())
+                            case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.writeName('phones').writeValue(phones.getRawData())
+        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
+        w.writeName('associates').writeValue(associates.getRawData())
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class Phone410 <: MessageLite & TypedMessage<Phone410> {
+public class Phone410 <: MessageLite & TypedMessage<Phone410> & JsonSerializable & JsonDeserializable<Phone410> {
     private var p_phoneType: Int32/*PhoneType410*/
     private var p_phoneNumber: String
 
@@ -2498,10 +3812,37 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Phone410 { let _x = Phone410(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Phone410 {
+        var res = Phone410()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType410*/>()
+                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.endObject()
+    }
 }
 
 //@InteropV2[ArkTS]
-public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> {
+public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> & JsonSerializable & JsonDeserializable<SocialAccount410> {
     private var account: SocialAccount410_Oneof_Account
 
     public init(
@@ -2552,11 +3893,66 @@ public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):SocialAccount410 { let _x = SocialAccount410(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): SocialAccount410 {
+        var res = SocialAccount410()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case'account' => res.account=r.readValue<SocialAccount410_Oneof_Account>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('account').writeValue(account)
+        w.endObject()
+    }
 }
 
-public enum SocialAccount410_Oneof_Account {
+public enum SocialAccount410_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount410_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
 
+    public static func fromJson(r: JsonReader): SocialAccount410_Oneof_Account {
+        var res = SocialAccount410_Oneof_Account.None
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        res = match (n) {
+                            case 'QQ' => QQ(r.readValue())
+                            case 'WECHAT' => WECHAT(r.readValue())
+                            case _ => res
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        match (this) {
+            case QQ(v) => w.writeName('QQ').writeValue(v)
+            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case _ => ()
+        }
+        w.endObject()
+    }
 }
 
 private type Example410_Kind410 = Int32
@@ -2578,7 +3974,7 @@ public class Example410 <: MessageLite & TypedMessage<Example410> {
 }
 
 //@InteropV2[ArkTS]
-public class A410 <: MessageLite & TypedMessage<A410> {
+public class A410 <: MessageLite & TypedMessage<A410> & JsonSerializable & JsonDeserializable<A410> {
     public let kind: RepeatedField<Int32/*Kind410*/>
 
     public init(
@@ -2621,6 +4017,31 @@ public class A410 <: MessageLite & TypedMessage<A410> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):A410 { let _x = A410(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): A410 {
+        var res = A410()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'kind'=>res.kind.appendAll(r.readValue<Array<Int32/*Kind410*/>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('kind').writeValue(kind.getRawData())
+        w.endObject()
+    }
 }
 
 private type PhoneType41 = Int32

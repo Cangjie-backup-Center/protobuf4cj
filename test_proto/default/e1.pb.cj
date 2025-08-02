@@ -1,10 +1,11 @@
 package default
 
 import std.collection.*
+import stdx.encoding.json.stream.*
 import protobuf.*
 
 //@InteropV2[ArkTS]
-public class Person1 <: MessageLite & TypedMessage<Person1> {
+public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable & JsonDeserializable<Person1> {
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
@@ -64,4 +65,33 @@ public class Person1 <: MessageLite & TypedMessage<Person1> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Person1 { let _x = Person1(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): Person1 {
+        var res = Person1()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'id'=>res.p_id = r.readValue<Int32>()
+                            case 'email'=>res.p_email = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
+        w.endObject()
+    }
 }
