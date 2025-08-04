@@ -730,30 +730,6 @@ func genCodeMessageBuilder(typeName: String, fields: RepeatedMessage<FieldDescri
     append("}\n")
 }
 
-/* pack unpack */
-func genInteropJsonFunc(typeName: String, helper: GenCodeHelper): Unit {
-    helper.outbuf.append("""
-//@Interop[ArkTS] /*InteropJsonFunc*/
-public func unpack${typeName}(bytes: Array<Byte>): String {
-    let obj = ${typeName}.fromBytes(SimpleReader(bytes))
-    let buf = ByteBuffer()
-    let writer = JsonWriter(buf)
-    obj.toJson(writer)
-    writer.flush()
-    let json = readString(buf)
-    return json
-}
-//@Interop[ArkTS] /*InteropJsonFunc*/
-public func pack${typeName}(json: String): Array<Byte> {
-    let reader = JsonReader(ByteBuffer(unsafe { json.rawData() }))
-    let obj = ${typeName}.fromJson(reader)
-    let bytes = obj.pack()
-    return bytes
-}
-""")
-
-}
-
 /* gen proto3 message codes */
 func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
     let append: (String) -> Unit = helper.outbuf.append
@@ -812,6 +788,4 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
 
     // message builder
     // genCodeMessageBuilder(typeName, fields, helper)
-
-    genInteropJsonFunc(typeName, helper)
 }
