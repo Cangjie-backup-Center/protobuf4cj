@@ -294,10 +294,12 @@ public enum SocialAccount_Oneof_Account <: JsonSerializable & JsonDeserializable
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -311,8 +313,8 @@ public enum SocialAccount_Oneof_Account <: JsonSerializable & JsonDeserializable
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -324,7 +326,7 @@ private type Example_Kind = Int32
 private const Example_Kind__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example <: MessageLite & TypedMessage<Example> {
+public class Example <: MessageLite & TypedMessage<Example> & JsonSerializable & JsonDeserializable<Example> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -335,6 +337,8 @@ public class Example <: MessageLite & TypedMessage<Example> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example { let m = Example(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example {r.startObject();r.endObject();Example()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]

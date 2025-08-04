@@ -294,10 +294,12 @@ public enum SocialAccount21_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -311,8 +313,8 @@ public enum SocialAccount21_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -324,7 +326,7 @@ private type Example21_Kind21 = Int32
 private const Example21_Kind21__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example21 <: MessageLite & TypedMessage<Example21> {
+public class Example21 <: MessageLite & TypedMessage<Example21> & JsonSerializable & JsonDeserializable<Example21> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -335,6 +337,8 @@ public class Example21 <: MessageLite & TypedMessage<Example21> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example21 { let m = Example21(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example21 {r.startObject();r.endObject();Example21()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -698,10 +702,12 @@ public enum SocialAccount22_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -715,8 +721,8 @@ public enum SocialAccount22_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -728,7 +734,7 @@ private type Example22_Kind22 = Int32
 private const Example22_Kind22__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example22 <: MessageLite & TypedMessage<Example22> {
+public class Example22 <: MessageLite & TypedMessage<Example22> & JsonSerializable & JsonDeserializable<Example22> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -739,6 +745,8 @@ public class Example22 <: MessageLite & TypedMessage<Example22> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example22 { let m = Example22(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example22 {r.startObject();r.endObject();Example22()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -1102,10 +1110,12 @@ public enum SocialAccount23_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -1119,8 +1129,8 @@ public enum SocialAccount23_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -1132,7 +1142,7 @@ private type Example23_Kind23 = Int32
 private const Example23_Kind23__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example23 <: MessageLite & TypedMessage<Example23> {
+public class Example23 <: MessageLite & TypedMessage<Example23> & JsonSerializable & JsonDeserializable<Example23> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -1143,6 +1153,8 @@ public class Example23 <: MessageLite & TypedMessage<Example23> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example23 { let m = Example23(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example23 {r.startObject();r.endObject();Example23()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -1506,10 +1518,12 @@ public enum SocialAccount24_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -1523,8 +1537,8 @@ public enum SocialAccount24_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -1536,7 +1550,7 @@ private type Example24_Kind24 = Int32
 private const Example24_Kind24__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example24 <: MessageLite & TypedMessage<Example24> {
+public class Example24 <: MessageLite & TypedMessage<Example24> & JsonSerializable & JsonDeserializable<Example24> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -1547,6 +1561,8 @@ public class Example24 <: MessageLite & TypedMessage<Example24> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example24 { let m = Example24(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example24 {r.startObject();r.endObject();Example24()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -1910,10 +1926,12 @@ public enum SocialAccount25_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -1927,8 +1945,8 @@ public enum SocialAccount25_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -1940,7 +1958,7 @@ private type Example25_Kind25 = Int32
 private const Example25_Kind25__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example25 <: MessageLite & TypedMessage<Example25> {
+public class Example25 <: MessageLite & TypedMessage<Example25> & JsonSerializable & JsonDeserializable<Example25> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -1951,6 +1969,8 @@ public class Example25 <: MessageLite & TypedMessage<Example25> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example25 { let m = Example25(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example25 {r.startObject();r.endObject();Example25()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -2314,10 +2334,12 @@ public enum SocialAccount26_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -2331,8 +2353,8 @@ public enum SocialAccount26_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -2344,7 +2366,7 @@ private type Example26_Kind26 = Int32
 private const Example26_Kind26__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example26 <: MessageLite & TypedMessage<Example26> {
+public class Example26 <: MessageLite & TypedMessage<Example26> & JsonSerializable & JsonDeserializable<Example26> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -2355,6 +2377,8 @@ public class Example26 <: MessageLite & TypedMessage<Example26> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example26 { let m = Example26(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example26 {r.startObject();r.endObject();Example26()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -2718,10 +2742,12 @@ public enum SocialAccount27_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -2735,8 +2761,8 @@ public enum SocialAccount27_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -2748,7 +2774,7 @@ private type Example27_Kind27 = Int32
 private const Example27_Kind27__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example27 <: MessageLite & TypedMessage<Example27> {
+public class Example27 <: MessageLite & TypedMessage<Example27> & JsonSerializable & JsonDeserializable<Example27> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -2759,6 +2785,8 @@ public class Example27 <: MessageLite & TypedMessage<Example27> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example27 { let m = Example27(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example27 {r.startObject();r.endObject();Example27()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -3122,10 +3150,12 @@ public enum SocialAccount28_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -3139,8 +3169,8 @@ public enum SocialAccount28_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -3152,7 +3182,7 @@ private type Example28_Kind28 = Int32
 private const Example28_Kind28__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example28 <: MessageLite & TypedMessage<Example28> {
+public class Example28 <: MessageLite & TypedMessage<Example28> & JsonSerializable & JsonDeserializable<Example28> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -3163,6 +3193,8 @@ public class Example28 <: MessageLite & TypedMessage<Example28> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example28 { let m = Example28(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example28 {r.startObject();r.endObject();Example28()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -3526,10 +3558,12 @@ public enum SocialAccount29_Oneof_Account <: JsonSerializable & JsonDeserializab
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -3543,8 +3577,8 @@ public enum SocialAccount29_Oneof_Account <: JsonSerializable & JsonDeserializab
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -3556,7 +3590,7 @@ private type Example29_Kind29 = Int32
 private const Example29_Kind29__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example29 <: MessageLite & TypedMessage<Example29> {
+public class Example29 <: MessageLite & TypedMessage<Example29> & JsonSerializable & JsonDeserializable<Example29> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -3567,6 +3601,8 @@ public class Example29 <: MessageLite & TypedMessage<Example29> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example29 { let m = Example29(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example29 {r.startObject();r.endObject();Example29()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]
@@ -3930,10 +3966,12 @@ public enum SocialAccount210_Oneof_Account <: JsonSerializable & JsonDeserializa
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {
-                            case 'QQ' => QQ(r.readValue())
-                            case 'WECHAT' => WECHAT(r.readValue())
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {
+                            case 'qq' => QQ(r.readValue())
+                            case 'wechat' => WECHAT(r.readValue())
                             case _ => res
                         }
                     }
@@ -3947,8 +3985,8 @@ public enum SocialAccount210_Oneof_Account <: JsonSerializable & JsonDeserializa
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         match (this) {
-            case QQ(v) => w.writeName('QQ').writeValue(v)
-            case WECHAT(v) => w.writeName('WECHAT').writeValue(v)
+            case QQ(v) => w.writeName('case').writeValue('qq').writeName('value').writeValue(v)
+            case WECHAT(v) => w.writeName('case').writeValue('wechat').writeName('value').writeValue(v)
             case _ => ()
         }
         w.endObject()
@@ -3960,7 +3998,7 @@ private type Example210_Kind210 = Int32
 private const Example210_Kind210__A: Int32 = 0
 
 //@InteropV2[ArkTS]
-public class Example210 <: MessageLite & TypedMessage<Example210> {
+public class Example210 <: MessageLite & TypedMessage<Example210> & JsonSerializable & JsonDeserializable<Example210> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -3971,6 +4009,8 @@ public class Example210 <: MessageLite & TypedMessage<Example210> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):Example210 { let m = Example210(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):Example210 {r.startObject();r.endObject();Example210()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 
 //@InteropV2[ArkTS]

@@ -4,6 +4,7 @@ import protobuf.*
 import std.reflect.*
 import std.io.*
 import stdx.encoding.json.stream.*
+import stdx.encoding.json.*
 
 @Test
 public func t1(): Unit {
@@ -81,4 +82,15 @@ public func json2(): Unit {
     let bytes1 = e21.pack()
 
     @Assert(bytes,bytes1)
+}
+
+
+@Test
+public func json3(): Unit {
+    let json='{"k":"v"}'
+    let r = JsonReader(ByteBuffer(json.toArray()))
+    r.startObject()
+    println(r.readName())
+    r.readValue<String>()
+    r.endObject()
 }

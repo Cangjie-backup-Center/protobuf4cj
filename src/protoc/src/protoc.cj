@@ -435,13 +435,13 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
         for (f in fields) {
             let k=enumCase(f.name)
             fromJsonField.append("\n${' '*4*7}")
-            fromJsonField.append("case '${k}' => ${k}(r.readValue())") 
+            fromJsonField.append("case '${f.name}' => ${k}(r.readValue())") 
         }
         let toJsonField = StringBuilder()
         for (f in fields) {
             let k=enumCase(f.name)
             toJsonField.append("\n${' '*4*3}")
-            toJsonField.append("case ${k}(v) => w.writeName('${k}').writeValue(v)")
+            toJsonField.append("case ${k}(v) => w.writeName('case').writeValue('${f.name}').writeName('value').writeValue(v)")
         }
 
         append("""
@@ -452,8 +452,10 @@ func genCodeOneofGroup(typeName: String, helper: GenCodeHelper): Unit {
                 case BeginObject =>
                     r.startObject()
                     while (r.peek() != EndObject) {
-                        let n = r.readName()
-                        res = match (n) {${fromJsonField}
+                        let caseName = r.readName()/*must be case*/
+                        let caseValue = r.readValue<String>()
+                        let valueName = r.readName()/*must be value*/
+                        res = match (caseValue) {${fromJsonField}
                             case _ => res
                         }
                     }
@@ -754,7 +756,7 @@ func getImplEmptyMessage(typeName: String) {
 """
 
 //@InteropV2[ArkTS]
-public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
+public class ${typeName} <: MessageLite & TypedMessage<${typeName}> & JsonSerializable & JsonDeserializable<${typeName}> {
     public init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
@@ -765,6 +767,8 @@ public class ${typeName} <: MessageLite & TypedMessage<${typeName}> {
 
     //@InteropV2[ArkTS,Invisible]
     public static func fromBytes(src: BytesReader):${typeName} { let m = ${typeName}(); m.unpack(src); m }
+    public static func fromJson(r: JsonReader):${typeName} {r.startObject();r.endObject();${typeName}()}
+    public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
 """
 }
