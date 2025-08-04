@@ -149,7 +149,7 @@ public class Phone <: MessageLite & TypedMessage<Phone> & JsonSerializable & Jso
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -169,7 +169,7 @@ public class Phone <: MessageLite & TypedMessage<Phone> & JsonSerializable & Jso
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }

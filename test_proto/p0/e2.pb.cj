@@ -56,9 +56,9 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
     protected func m_size(): Int64 {
         var _x = 0
         if (!p_field1.isEmpty()) { _x += 1 + binSize(p_field1) }
-        if (!p_field2==-1) { _x += 1 + sintSize(p_field2) }
+        if (p_field2!=-1) { _x += 1 + sintSize(p_field2) }
         if (p_field3 != 0) { _x += 1 + varintSize(p_field3) }
-        if (!field4.isEmpty()) { for ((_k, _v) in field4) { var _s = 0; if (_k != 0) { _s += 1 + varintSize(_k) }; if (!_v==-1) { _s += 1 + sintSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        if (!field4.isEmpty()) { for ((_k, _v) in field4) { var _s = 0; if (_k != 0) { _s += 1 + varintSize(_k) }; if (_v!=-1) { _s += 1 + sintSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
@@ -80,9 +80,9 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!p_field1.isEmpty()) { outappend(10); out.packBin(p_field1) }
-        if (!p_field2==-1) { outappend(16); out.packVarint(p_field2) }
+        if (p_field2!=-1) { outappend(16); out.packVarint(p_field2) }
         if (p_field3 != 0) { outappend(24); out.packVarint(p_field3) }
-        if (!field4.isEmpty()) { for ((_k, _v) in field4) { outappend(34); var _s = 0; if (_k != 0) { _s += 1 + varintSize(_k) }; if (!_v==-1) { _s += 1 + sintSize(_v) }; out.packVarint(_s); if (_k != 0) { outappend(8); out.packVarint(_k) }; if (!_v==-1) { outappend(16); out.packVarint(_v) } } }
+        if (!field4.isEmpty()) { for ((_k, _v) in field4) { outappend(34); var _s = 0; if (_k != 0) { _s += 1 + varintSize(_k) }; if (_v!=-1) { _s += 1 + sintSize(_v) }; out.packVarint(_s); if (_k != 0) { outappend(8); out.packVarint(_k) }; if (_v!=-1) { outappend(16); out.packVarint(_v) } } }
         m_unknown(out)
     }
 

@@ -694,7 +694,7 @@ func namedNoEmpty(name: String, field: FieldDescriptorProto) {
     match (field.type_) {
         case TYPE_DOUBLE | TYPE_FLOAT => "${name} != .0"
         case TYPE_BOOL => "${name}"
-        case TYPE_ENUM => "!${name}==-1"
+        case TYPE_ENUM => "${name}!=-1"
         case TYPE_MESSAGE | TYPE_STRING | TYPE_BYTES => "!${name}.isEmpty()"
         case _ => "${name} != 0"
     }

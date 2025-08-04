@@ -149,7 +149,7 @@ public class Phone31 <: MessageLite & TypedMessage<Phone31> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -169,7 +169,7 @@ public class Phone31 <: MessageLite & TypedMessage<Phone31> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -557,7 +557,7 @@ public class Phone32 <: MessageLite & TypedMessage<Phone32> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -577,7 +577,7 @@ public class Phone32 <: MessageLite & TypedMessage<Phone32> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -965,7 +965,7 @@ public class Phone33 <: MessageLite & TypedMessage<Phone33> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -985,7 +985,7 @@ public class Phone33 <: MessageLite & TypedMessage<Phone33> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -1373,7 +1373,7 @@ public class Phone34 <: MessageLite & TypedMessage<Phone34> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -1393,7 +1393,7 @@ public class Phone34 <: MessageLite & TypedMessage<Phone34> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -1781,7 +1781,7 @@ public class Phone35 <: MessageLite & TypedMessage<Phone35> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -1801,7 +1801,7 @@ public class Phone35 <: MessageLite & TypedMessage<Phone35> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -2189,7 +2189,7 @@ public class Phone36 <: MessageLite & TypedMessage<Phone36> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -2209,7 +2209,7 @@ public class Phone36 <: MessageLite & TypedMessage<Phone36> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -2597,7 +2597,7 @@ public class Phone37 <: MessageLite & TypedMessage<Phone37> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -2617,7 +2617,7 @@ public class Phone37 <: MessageLite & TypedMessage<Phone37> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -3005,7 +3005,7 @@ public class Phone38 <: MessageLite & TypedMessage<Phone38> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -3025,7 +3025,7 @@ public class Phone38 <: MessageLite & TypedMessage<Phone38> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -3413,7 +3413,7 @@ public class Phone39 <: MessageLite & TypedMessage<Phone39> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -3433,7 +3433,7 @@ public class Phone39 <: MessageLite & TypedMessage<Phone39> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
@@ -3821,7 +3821,7 @@ public class Phone310 <: MessageLite & TypedMessage<Phone310> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_phoneType==-1) { _x += 1 + sintSize(p_phoneType) }
+        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
         return _x
     }
@@ -3841,7 +3841,7 @@ public class Phone310 <: MessageLite & TypedMessage<Phone310> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_phoneType==-1) { outappend(8); out.packVarint(p_phoneType) }
+        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
         if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
         m_unknown(out)
     }
