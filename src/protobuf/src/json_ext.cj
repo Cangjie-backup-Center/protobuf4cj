@@ -1,6 +1,7 @@
 package protobuf
 
 import std.convert.*
+import std.io.*
 import stdx.encoding.json.stream.*
 
 extend<K, V> MapField<K, V> <: JsonSerializable & JsonDeserializable<MapField<K, V>> where K <: Hashable & Equatable<K> & Parsable<K> & ToString,
@@ -31,4 +32,21 @@ extend<K, V> MapField<K, V> <: JsonSerializable & JsonDeserializable<MapField<K,
         }
         w.endObject()
     }
+}
+
+public func Bytes2Message2Json<T>(bytes: Array<Byte>): String where T <: TypedMessage<T> & JsonSerializable {
+    let obj = T.fromBytes(SimpleReader(bytes))
+    let buf = ByteBuffer()
+    let writer = JsonWriter(buf)
+    obj.toJson(writer)
+    writer.flush()
+    let json = readString(buf)
+    return json
+}
+
+public func Json2Message2Bytes<T>(json: String): Array<Byte> where T <: MessageLite & JsonDeserializable<T> {
+    let reader = JsonReader(ByteBuffer(unsafe { json.rawData() }))
+    let obj = T.fromJson(reader)
+    let bytes = obj.pack()
+    return bytes
 }

@@ -94,23 +94,6 @@ public func json3(): Unit {
     r.endObject()
 }
 
-public func Bytes2Message2Json<T>(bytes: Array<Byte>): String where T <: TypedMessage<T> & JsonSerializable {
-    let obj = T.fromBytes(SimpleReader(bytes))
-    let buf = ByteBuffer()
-    let writer = JsonWriter(buf)
-    obj.toJson(writer)
-    writer.flush()
-    let json = readString(buf)
-    return json
-}
-
-public func Json2Message2Bytes<T>(json: String): Array<Byte> where T <: MessageLite & JsonDeserializable<T> {
-    let reader = JsonReader(ByteBuffer(unsafe { json.rawData() }))
-    let obj = T.fromJson(reader)
-    let bytes = obj.pack()
-    return bytes
-}
-
 @Test
 public func json4(): Unit {
     let e2 = Person(
