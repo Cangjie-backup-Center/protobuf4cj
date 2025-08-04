@@ -299,6 +299,7 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
     if (desc.package_ != "") { append("package ${desc.package_}\n\n") }
     // import
     append("import std.collection.*\n")
+    append("import std.io.*\n")
     append("import stdx.encoding.json.stream.*\n")
     if (desc.package_ != "protobuf") {
         append("import protobuf.*\n")
@@ -769,6 +770,23 @@ public class ${typeName} <: MessageLite & TypedMessage<${typeName}> & JsonSerial
     public static func fromBytes(src: BytesReader):${typeName} { let m = ${typeName}(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):${typeName} {r.startObject();r.endObject();${typeName}()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpack${typeName}(bytes: Array<Byte>): String {
+    let obj = ${typeName}.fromBytes(SimpleReader(bytes))
+    let buf = ByteBuffer()
+    let writer = JsonWriter(buf)
+    obj.toJson(writer)
+    writer.flush()
+    let json = readString(buf)
+    return json
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func pack${typeName}(json: String): Array<Byte> {
+    let reader = JsonReader(ByteBuffer(unsafe { json.rawData() }))
+    let obj = ${typeName}.fromJson(reader)
+    let bytes = obj.pack()
+    return bytes
 }
 """
 }
