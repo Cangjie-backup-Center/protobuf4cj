@@ -50,3 +50,43 @@ public func Json2Message2Bytes<T>(json: String): Array<Byte> where T <: MessageL
     let bytes = obj.pack()
     return bytes
 }
+
+extend<T> RoArray<T> <: JsonSerializable & JsonDeserializable<RoArray<T>> where T <: JsonSerializable & JsonDeserializable<T> {
+    public static func fromJson(r: JsonReader): RoArray<T> {
+        let arr = r.readValue<Array<T>>()
+        return RoArray<T>(arr)
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.writeValue(data)
+    }
+}
+
+extend<K, V> MapMessage<K, V> <: JsonSerializable & JsonDeserializable<MapMessage<K, V>> where K <: Hashable & Equatable<K> & Parsable<K> & ToString,
+    V <: JsonSerializable & JsonDeserializable<V> {
+    public static func fromJson(r: JsonReader): MapMessage<K, V> {
+        var res = MapMessage<K, V>()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        let k = K.parse(n)
+                        let v = r.readValue<V>()
+                        res.add(k, v)
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        for ((k, v) in this.getRawData()) {
+            w.writeName(k.toString()).writeValue(v)
+        }
+        w.endObject()
+    }
+}

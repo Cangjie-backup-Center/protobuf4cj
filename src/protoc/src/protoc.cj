@@ -566,6 +566,8 @@ func getFromJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>
         str.append("\n${' '*4*7}case '${name}'=>")
         str.append(
         match {
+            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapMessage<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[18..]}>())"
+            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapMessage') => "res.${name}.putAll(r.readValue<${field.typeName}>())"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapField<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[16..]}>())"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapField') => "res.${name}.putAll(r.readValue<${field.typeName}>())"
             case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "res.${name} = r.readValue<${field.typeName}>()"
