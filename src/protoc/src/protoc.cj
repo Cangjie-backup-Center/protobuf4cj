@@ -612,6 +612,8 @@ func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, 
         str.append("\n${' '*4*2}w.writeName('${name}').writeValue(")
         str.append(
         match {
+            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapMessage<String") => "${name}.getRawData()"
+            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapMessage") => "${name}"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapField<String") => "${name}.getRawData()"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapField") => "${name}"
             case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "${name}"

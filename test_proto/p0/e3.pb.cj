@@ -80,19 +80,23 @@ public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSeri
 public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable & JsonDeserializable<Example3> {
     private var p_field1: BytesSlice
     public let field4: MapMessage<UInt64, Example3_e31>
+    public let field5: MapMessage<String, Example3_e31>
 
     public init(
         field1!: BytesSlice = BytesSlice(),
-        field4!: MapField<UInt64, Example3_e31> = MapField()
+        field4!: MapField<UInt64, Example3_e31> = MapField(),
+        field5!: MapField<String, Example3_e31> = MapField()
     ) {
         this.p_field1 = field1
         this.field4 = MapMessage<UInt64, Example3_e31>(field4)
+        this.field5 = MapMessage<String, Example3_e31>(field5)
         m_init()
     }
 
     //@InteropV2[ArkTS,Invisible]
     private func m_init():Unit {
         m_init(field4)
+        m_init(field5)
         m_innerInit()
     }
 
@@ -103,6 +107,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
         var _x = 0
         if (!p_field1.isEmpty()) { _x += 1 + binSize(p_field1) }
         if (!field4.isEmpty()) { for ((_k, _v) in field4) { var _s = 0; if (_k != 0) { _s += 1 + varintSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
+        if (!field5.isEmpty()) { for ((_k, _v) in field5) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
@@ -112,6 +117,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
             match (_x[0]) {
                 case 1 => p_field1 = src.parseBytesSlice()
                 case 3 => let _s = subReader(src); var _k = UInt64(0); var _v = Example3_e31(); while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseUInt64() case 2 => _v.unpack(subReader(_s)) case _ => throw ParseValueExecption("map") } }; s_add(field4, _k, _v)
+                case 4 => let _s = subReader(src); var _k = ""; var _v = Example3_e31(); while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v.unpack(subReader(_s)) case _ => throw ParseValueExecption("map") } }; s_add(field5, _k, _v)
                 case _ => m_unknown(src, _x)
             }
         }
@@ -123,6 +129,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
         let outappend=out.append
         if (!p_field1.isEmpty()) { outappend(10); out.packBin(p_field1) }
         if (!field4.isEmpty()) { for ((_k, _v) in field4) { outappend(26); var _s = 0; if (_k != 0) { _s += 1 + varintSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (_k != 0) { outappend(8); out.packVarint(_k) }; if (!_v.isEmpty()) { outappend(18); out.packVarint(_v.size); _v.pack(out) } } }
+        if (!field5.isEmpty()) { for ((_k, _v) in field5) { outappend(34); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packVarint(_v.size); _v.pack(out) } } }
         m_unknown(out)
     }
 
@@ -139,6 +146,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
                         match (n) {
                             case 'field1'=>res.p_field1 = r.readValue<BytesSlice>()
                             case 'field4'=>res.field4.putAll(r.readValue<MapMessage<UInt64, Example3_e31>>())
+                            case 'field5'=>res.field5.putAll(r.readValue<HashMap<String, Example3_e31>>())
                             case _ => ()
                         }
                     }
@@ -153,6 +161,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
         w.startObject()
         w.writeName('field1').writeValue(field1)
         w.writeName('field4').writeValue(field4)
+        w.writeName('field5').writeValue(field5.getRawData())
         w.endObject()
     }
 }
