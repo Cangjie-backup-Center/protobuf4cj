@@ -122,6 +122,14 @@ public class Person11 <: MessageLite & TypedMessage<Person11> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson11(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person11>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson11(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person11>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone11 <: MessageLite & TypedMessage<Phone11> & JsonSerializable & JsonDeserializable<Phone11> {
@@ -204,6 +212,14 @@ public class Phone11 <: MessageLite & TypedMessage<Phone11> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone11(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone11>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone11(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone11>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount11 <: MessageLite & TypedMessage<SocialAccount11> & JsonSerializable & JsonDeserializable<SocialAccount11> {
@@ -283,6 +299,14 @@ public class SocialAccount11 <: MessageLite & TypedMessage<SocialAccount11> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount11(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount11>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount11(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount11>(json)
+}
 
 public enum SocialAccount11_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount11_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -339,6 +363,14 @@ public class Example11 <: MessageLite & TypedMessage<Example11> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example11 { let m = Example11(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example11 {r.startObject();r.endObject();Example11()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample11(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example11>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample11(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example11>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -410,6 +442,14 @@ public class A11 <: MessageLite & TypedMessage<A11> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA11(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A11>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA11(json: String): Array<Byte> {
+    return Json2Message2Bytes<A11>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -530,6 +570,14 @@ public class Person12 <: MessageLite & TypedMessage<Person12> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson12(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person12>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson12(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person12>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone12 <: MessageLite & TypedMessage<Phone12> & JsonSerializable & JsonDeserializable<Phone12> {
@@ -612,6 +660,14 @@ public class Phone12 <: MessageLite & TypedMessage<Phone12> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone12(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone12>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone12(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone12>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount12 <: MessageLite & TypedMessage<SocialAccount12> & JsonSerializable & JsonDeserializable<SocialAccount12> {
@@ -691,6 +747,14 @@ public class SocialAccount12 <: MessageLite & TypedMessage<SocialAccount12> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount12(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount12>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount12(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount12>(json)
+}
 
 public enum SocialAccount12_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount12_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -747,6 +811,14 @@ public class Example12 <: MessageLite & TypedMessage<Example12> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example12 { let m = Example12(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example12 {r.startObject();r.endObject();Example12()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample12(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example12>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample12(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example12>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -818,6 +890,14 @@ public class A12 <: MessageLite & TypedMessage<A12> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA12(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A12>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA12(json: String): Array<Byte> {
+    return Json2Message2Bytes<A12>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -938,6 +1018,14 @@ public class Person13 <: MessageLite & TypedMessage<Person13> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson13(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person13>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson13(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person13>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone13 <: MessageLite & TypedMessage<Phone13> & JsonSerializable & JsonDeserializable<Phone13> {
@@ -1020,6 +1108,14 @@ public class Phone13 <: MessageLite & TypedMessage<Phone13> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone13(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone13>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone13(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone13>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount13 <: MessageLite & TypedMessage<SocialAccount13> & JsonSerializable & JsonDeserializable<SocialAccount13> {
@@ -1099,6 +1195,14 @@ public class SocialAccount13 <: MessageLite & TypedMessage<SocialAccount13> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount13(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount13>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount13(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount13>(json)
+}
 
 public enum SocialAccount13_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount13_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -1155,6 +1259,14 @@ public class Example13 <: MessageLite & TypedMessage<Example13> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example13 { let m = Example13(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example13 {r.startObject();r.endObject();Example13()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample13(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example13>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample13(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example13>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -1226,6 +1338,14 @@ public class A13 <: MessageLite & TypedMessage<A13> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA13(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A13>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA13(json: String): Array<Byte> {
+    return Json2Message2Bytes<A13>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -1346,6 +1466,14 @@ public class Person14 <: MessageLite & TypedMessage<Person14> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson14(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person14>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson14(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person14>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone14 <: MessageLite & TypedMessage<Phone14> & JsonSerializable & JsonDeserializable<Phone14> {
@@ -1428,6 +1556,14 @@ public class Phone14 <: MessageLite & TypedMessage<Phone14> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone14(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone14>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone14(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone14>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount14 <: MessageLite & TypedMessage<SocialAccount14> & JsonSerializable & JsonDeserializable<SocialAccount14> {
@@ -1507,6 +1643,14 @@ public class SocialAccount14 <: MessageLite & TypedMessage<SocialAccount14> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount14(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount14>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount14(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount14>(json)
+}
 
 public enum SocialAccount14_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount14_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -1563,6 +1707,14 @@ public class Example14 <: MessageLite & TypedMessage<Example14> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example14 { let m = Example14(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example14 {r.startObject();r.endObject();Example14()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample14(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example14>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample14(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example14>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -1634,6 +1786,14 @@ public class A14 <: MessageLite & TypedMessage<A14> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA14(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A14>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA14(json: String): Array<Byte> {
+    return Json2Message2Bytes<A14>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -1754,6 +1914,14 @@ public class Person15 <: MessageLite & TypedMessage<Person15> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson15(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person15>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson15(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person15>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone15 <: MessageLite & TypedMessage<Phone15> & JsonSerializable & JsonDeserializable<Phone15> {
@@ -1836,6 +2004,14 @@ public class Phone15 <: MessageLite & TypedMessage<Phone15> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone15(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone15>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone15(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone15>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount15 <: MessageLite & TypedMessage<SocialAccount15> & JsonSerializable & JsonDeserializable<SocialAccount15> {
@@ -1915,6 +2091,14 @@ public class SocialAccount15 <: MessageLite & TypedMessage<SocialAccount15> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount15(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount15>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount15(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount15>(json)
+}
 
 public enum SocialAccount15_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount15_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -1971,6 +2155,14 @@ public class Example15 <: MessageLite & TypedMessage<Example15> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example15 { let m = Example15(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example15 {r.startObject();r.endObject();Example15()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample15(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example15>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample15(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example15>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -2042,6 +2234,14 @@ public class A15 <: MessageLite & TypedMessage<A15> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA15(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A15>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA15(json: String): Array<Byte> {
+    return Json2Message2Bytes<A15>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -2162,6 +2362,14 @@ public class Person16 <: MessageLite & TypedMessage<Person16> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson16(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person16>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson16(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person16>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone16 <: MessageLite & TypedMessage<Phone16> & JsonSerializable & JsonDeserializable<Phone16> {
@@ -2244,6 +2452,14 @@ public class Phone16 <: MessageLite & TypedMessage<Phone16> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone16(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone16>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone16(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone16>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount16 <: MessageLite & TypedMessage<SocialAccount16> & JsonSerializable & JsonDeserializable<SocialAccount16> {
@@ -2323,6 +2539,14 @@ public class SocialAccount16 <: MessageLite & TypedMessage<SocialAccount16> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount16(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount16>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount16(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount16>(json)
+}
 
 public enum SocialAccount16_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount16_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -2379,6 +2603,14 @@ public class Example16 <: MessageLite & TypedMessage<Example16> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example16 { let m = Example16(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example16 {r.startObject();r.endObject();Example16()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample16(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example16>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample16(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example16>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -2450,6 +2682,14 @@ public class A16 <: MessageLite & TypedMessage<A16> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA16(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A16>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA16(json: String): Array<Byte> {
+    return Json2Message2Bytes<A16>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -2570,6 +2810,14 @@ public class Person17 <: MessageLite & TypedMessage<Person17> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson17(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person17>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson17(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person17>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone17 <: MessageLite & TypedMessage<Phone17> & JsonSerializable & JsonDeserializable<Phone17> {
@@ -2652,6 +2900,14 @@ public class Phone17 <: MessageLite & TypedMessage<Phone17> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone17(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone17>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone17(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone17>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount17 <: MessageLite & TypedMessage<SocialAccount17> & JsonSerializable & JsonDeserializable<SocialAccount17> {
@@ -2731,6 +2987,14 @@ public class SocialAccount17 <: MessageLite & TypedMessage<SocialAccount17> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount17(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount17>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount17(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount17>(json)
+}
 
 public enum SocialAccount17_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount17_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -2787,6 +3051,14 @@ public class Example17 <: MessageLite & TypedMessage<Example17> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example17 { let m = Example17(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example17 {r.startObject();r.endObject();Example17()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample17(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example17>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample17(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example17>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -2858,6 +3130,14 @@ public class A17 <: MessageLite & TypedMessage<A17> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA17(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A17>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA17(json: String): Array<Byte> {
+    return Json2Message2Bytes<A17>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -2978,6 +3258,14 @@ public class Person18 <: MessageLite & TypedMessage<Person18> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson18(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person18>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson18(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person18>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone18 <: MessageLite & TypedMessage<Phone18> & JsonSerializable & JsonDeserializable<Phone18> {
@@ -3060,6 +3348,14 @@ public class Phone18 <: MessageLite & TypedMessage<Phone18> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone18(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone18>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone18(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone18>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount18 <: MessageLite & TypedMessage<SocialAccount18> & JsonSerializable & JsonDeserializable<SocialAccount18> {
@@ -3139,6 +3435,14 @@ public class SocialAccount18 <: MessageLite & TypedMessage<SocialAccount18> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount18(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount18>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount18(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount18>(json)
+}
 
 public enum SocialAccount18_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount18_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -3195,6 +3499,14 @@ public class Example18 <: MessageLite & TypedMessage<Example18> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example18 { let m = Example18(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example18 {r.startObject();r.endObject();Example18()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample18(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example18>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample18(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example18>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -3266,6 +3578,14 @@ public class A18 <: MessageLite & TypedMessage<A18> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA18(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A18>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA18(json: String): Array<Byte> {
+    return Json2Message2Bytes<A18>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -3386,6 +3706,14 @@ public class Person19 <: MessageLite & TypedMessage<Person19> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson19(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person19>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson19(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person19>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone19 <: MessageLite & TypedMessage<Phone19> & JsonSerializable & JsonDeserializable<Phone19> {
@@ -3468,6 +3796,14 @@ public class Phone19 <: MessageLite & TypedMessage<Phone19> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone19(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone19>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone19(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone19>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount19 <: MessageLite & TypedMessage<SocialAccount19> & JsonSerializable & JsonDeserializable<SocialAccount19> {
@@ -3547,6 +3883,14 @@ public class SocialAccount19 <: MessageLite & TypedMessage<SocialAccount19> & Js
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount19(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount19>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount19(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount19>(json)
+}
 
 public enum SocialAccount19_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount19_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -3603,6 +3947,14 @@ public class Example19 <: MessageLite & TypedMessage<Example19> & JsonSerializab
     public static func fromBytes(src: BytesReader):Example19 { let m = Example19(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example19 {r.startObject();r.endObject();Example19()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample19(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example19>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample19(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example19>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -3674,6 +4026,14 @@ public class A19 <: MessageLite & TypedMessage<A19> & JsonSerializable & JsonDes
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA19(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A19>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA19(json: String): Array<Byte> {
+    return Json2Message2Bytes<A19>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -3794,6 +4154,14 @@ public class Person110 <: MessageLite & TypedMessage<Person110> & JsonSerializab
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson110(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person110>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson110(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person110>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Phone110 <: MessageLite & TypedMessage<Phone110> & JsonSerializable & JsonDeserializable<Phone110> {
@@ -3876,6 +4244,14 @@ public class Phone110 <: MessageLite & TypedMessage<Phone110> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPhone110(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Phone110>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPhone110(json: String): Array<Byte> {
+    return Json2Message2Bytes<Phone110>(json)
+}
 
 //@InteropV2[ArkTS]
 public class SocialAccount110 <: MessageLite & TypedMessage<SocialAccount110> & JsonSerializable & JsonDeserializable<SocialAccount110> {
@@ -3955,6 +4331,14 @@ public class SocialAccount110 <: MessageLite & TypedMessage<SocialAccount110> & 
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackSocialAccount110(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<SocialAccount110>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packSocialAccount110(json: String): Array<Byte> {
+    return Json2Message2Bytes<SocialAccount110>(json)
+}
 
 public enum SocialAccount110_Oneof_Account <: JsonSerializable & JsonDeserializable<SocialAccount110_Oneof_Account> {
     QQ(String) | WECHAT(String) | None
@@ -4011,6 +4395,14 @@ public class Example110 <: MessageLite & TypedMessage<Example110> & JsonSerializ
     public static func fromBytes(src: BytesReader):Example110 { let m = Example110(); m.unpack(src); m }
     public static func fromJson(r: JsonReader):Example110 {r.startObject();r.endObject();Example110()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample110(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example110>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample110(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example110>(json)
 }
 
 //@InteropV2[ArkTS]
@@ -4082,6 +4474,14 @@ public class A110 <: MessageLite & TypedMessage<A110> & JsonSerializable & JsonD
         w.writeName('kind').writeValue(kind.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackA110(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<A110>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packA110(json: String): Array<Byte> {
+    return Json2Message2Bytes<A110>(json)
 }
 
 private type PhoneType11 = Int32

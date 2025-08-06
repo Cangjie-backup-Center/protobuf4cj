@@ -774,6 +774,14 @@ public class ${typeName} <: MessageLite & TypedMessage<${typeName}> & JsonSerial
     public static func fromJson(r: JsonReader):${typeName} {r.startObject();r.endObject();${typeName}()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpack${typeName}(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<${typeName}>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func pack${typeName}(json: String): Array<Byte> {
+    return Json2Message2Bytes<${typeName}>(json)
+}
 """
 }
 

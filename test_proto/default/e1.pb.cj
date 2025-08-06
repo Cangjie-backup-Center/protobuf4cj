@@ -95,3 +95,11 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackPerson1(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Person1>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packPerson1(json: String): Array<Byte> {
+    return Json2Message2Bytes<Person1>(json)
+}

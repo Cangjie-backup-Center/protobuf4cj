@@ -120,3 +120,11 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample2(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example2>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample2(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example2>(json)
+}

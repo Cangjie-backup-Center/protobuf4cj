@@ -75,6 +75,14 @@ public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSeri
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample3_e31(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example3_e31>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample3_e31(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example3_e31>(json)
+}
 
 //@InteropV2[ArkTS]
 public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable & JsonDeserializable<Example3> {
@@ -164,4 +172,12 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
         w.writeName('field5').writeValue(field5.getRawData())
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackExample3(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Example3>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packExample3(json: String): Array<Byte> {
+    return Json2Message2Bytes<Example3>(json)
 }

@@ -88,6 +88,14 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
         w.endObject()
     }
 }
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackComputer(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<Computer>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packComputer(json: String): Array<Byte> {
+    return Json2Message2Bytes<Computer>(json)
+}
 
 //@InteropV2[ArkTS]
 public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDeserializable<CPU> {
@@ -169,6 +177,14 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
         w.writeName('frequency').writeValue(frequency)
         w.endObject()
     }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackCPU(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<CPU>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packCPU(json: String): Array<Byte> {
+    return Json2Message2Bytes<CPU>(json)
 }
 
 private type PhoneType = Int32
