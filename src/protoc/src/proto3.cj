@@ -742,7 +742,15 @@ public func pack${typeName}(json: String): Array<Byte> {
     return Json2Message2Bytes<${typeName}>(json)
 }
 """)
-
+    helper.ts_head.append("import {${typeName}} from './${helper.dtsName}'\n")
+    helper.ts_body.append("""
+export function unpack${typeName}(bytes: ArrayBuffer): ${typeName}{
+    return JSON.parse(cjLib.unpack${typeName}(bytes)) as ${typeName}
+}
+export function pack${typeName}(jsobj: ${typeName}): ArrayBuffer {
+    return cjLib.pack${typeName}(JSON.stringify(jsobj))
+}
+""")
 }
 
 /* gen proto3 message codes */

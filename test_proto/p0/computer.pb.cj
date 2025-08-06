@@ -2,6 +2,8 @@ package p0
 
 import std.collection.*
 import stdx.encoding.json.stream.*
+//import ohos.ark_interop_macro.*
+//import ohos.ark_interop.*
 import protobuf.*
 import p0.p1 as pkg_p0_p1
 import p0.p1.*

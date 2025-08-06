@@ -2,6 +2,8 @@ package p0
 
 import std.collection.*
 import stdx.encoding.json.stream.*
+//import ohos.ark_interop_macro.*
+//import ohos.ark_interop.*
 import protobuf.*
 
 private type Example2_Enum1 = Int32

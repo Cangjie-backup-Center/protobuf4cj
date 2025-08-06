@@ -54,7 +54,7 @@ public func cj_generator(input: Array<UInt8>): Array<UInt8> {
         }
 
         // generate file
-        fileProcess(desc, deps, resp.file.add())
+        fileProcess(desc, deps, resp.file.add(), resp.file.add())
     }
 
     resp.pack()
@@ -63,6 +63,16 @@ public func cj_generator(input: Array<UInt8>): Array<UInt8> {
 /* Get dest filename */
 func getDestFileName(package_: String, fileName: String): String {
     let pbName = fileName.replace(".proto", ".pb.cj")
+    if (package_ == "") {
+        return pbName
+    }
+
+    return "${package_.replace(".", "/")}/${pbName}"
+}
+
+/* Get proto ts filename */
+func getTsFileName(package_: String, fileName: String): String {
+    let pbName = fileName.replace(".proto", ".pb.ts")
     if (package_ == "") {
         return pbName
     }
@@ -130,6 +140,10 @@ class GenCodeHelper {
 
     /* proto file outbuf */
     let outbuf = StringBuilder()
+    let ts_head: StringBuilder
+    let ts_body: StringBuilder
+    let fileName: String
+    let dtsName: String
     /* package prefix of the proto file */
     let pkgPrefix: String
     /* all packages prefix */
@@ -152,6 +166,15 @@ class GenCodeHelper {
         packages.add(pkgPrefix)
         for (pkg in deps) { packages.add(".${pkg}.") }
         packages.sortBy { a, b => if (a == b) { Ordering.EQ } else if (a < b) { Ordering.GT } else { Ordering.LT } }
+
+        this.fileName=fileName
+        this.dtsName=fileName.replace(".proto","_pb")
+        this.ts_head = StringBuilder("""
+/*this is ts file for ${fileName}*/
+import { requireCJLib } from 'libark_interop_loader.so'
+import { CustomLib } from 'libark_interop_api.so'/*package:${package_}*/
+""")
+        this.ts_body = StringBuilder("export const cjLib: CustomLib = requireCJLib('lib${package_.replace('.', '_')}.so') as CustomLib\n")
     }
 
     /* set enum/message type name */
@@ -256,7 +279,7 @@ func preProcMapEntry(fields: RepeatedMessage<FieldDescriptorProto>, nestedType: 
     }
 }
 
-func fileProcess(desc: FileDescriptorProto, deps: HashSet<String>, file: CodeGeneratorResponse_File) {
+func fileProcess(desc: FileDescriptorProto, deps: HashSet<String>, file: CodeGeneratorResponse_File, tsFile: CodeGeneratorResponse_File) {
     // Destination file path
     if (!desc.hasPackage) { desc.package_ = "" }
     if (!desc.hasSyntax) { desc.syntax = "proto2" }
@@ -291,6 +314,9 @@ func fileProcess(desc: FileDescriptorProto, deps: HashSet<String>, file: CodeGen
     // Target file content
     file.content = helper.outbuf.toString()
     file.name = getDestFileName(desc.package_, fileName)
+
+    tsFile.content = helper.ts_head.toString() + helper.ts_body.toString()
+    tsFile.name = getTsFileName(desc.package_, fileName)
 }
 
 func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: GenCodeHelper): Unit {
@@ -298,8 +324,12 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
     // package
     if (desc.package_ != "") { append("package ${desc.package_}\n\n") }
     // import
-    append("import std.collection.*\n")
-    append("import stdx.encoding.json.stream.*\n")
+    append("""
+import std.collection.*
+import stdx.encoding.json.stream.*
+//import ohos.ark_interop_macro.*
+//import ohos.ark_interop.*
+""")
     if (desc.package_ != "protobuf") {
         append("import protobuf.*\n")
     }
@@ -347,7 +377,7 @@ func genCodeMessage(msg: DescriptorProto, helper: GenCodeHelper): Unit {
 
     // fields
     match {
-        case fields.isEmpty() => helper.outbuf.append(getImplEmptyMessage(typeName))
+        case fields.isEmpty() => genImplEmptyMessage(typeName,helper)
         case helper.proto2 => genCodeMessageField2(typeName, fields, helper)
         case _ => genCodeMessageField(typeName, fields, helper)
     }
@@ -756,8 +786,8 @@ func namedParseSrc(name: String, src: String, field: FieldDescriptorProto) {
 }
 
 /* impl empty message */
-func getImplEmptyMessage(typeName: String) {
-"""
+func genImplEmptyMessage(typeName: String, helper: GenCodeHelper) {
+    helper.outbuf.append("""
 
 //@InteropV2[ArkTS]
 public class ${typeName} <: MessageLite & TypedMessage<${typeName}> & JsonSerializable & JsonDeserializable<${typeName}> {
@@ -782,7 +812,16 @@ public func unpack${typeName}(bytes: Array<Byte>): String {
 public func pack${typeName}(json: String): Array<Byte> {
     return Json2Message2Bytes<${typeName}>(json)
 }
-"""
+""")
+    helper.ts_head.append("import {${typeName}} from './${helper.dtsName}'\n")
+    helper.ts_body.append("""
+export function unpack${typeName}(bytes: ArrayBuffer): ${typeName}{
+    return JSON.parse(cjLib.unpack${typeName}(bytes)) as ${typeName}
+}
+export function pack${typeName}(jsobj: ${typeName}): ArrayBuffer {
+    return cjLib.pack${typeName}(JSON.stringify(jsobj))
+}
+""")
 }
 
 /* Define reserved words */

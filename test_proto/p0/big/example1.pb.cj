@@ -2,6 +2,8 @@ package p0.big
 
 import std.collection.*
 import stdx.encoding.json.stream.*
+//import ohos.ark_interop_macro.*
+//import ohos.ark_interop.*
 import protobuf.*
 
 //@InteropV2[ArkTS]
