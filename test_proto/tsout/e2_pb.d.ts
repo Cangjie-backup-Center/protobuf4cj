@@ -2,18 +2,15 @@
 // @generated from file e2.proto (package p0, syntax proto3)
 /* eslint-disable */
 
-import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file e2.proto.
  */
-export declare const file_e2: GenFile;
 
 /**
  * @generated from message p0.Example2
  */
-export declare type Example2 = Message<"p0.Example2"> & {
+export declare type Example2 =  {
   /**
    * @generated from field: string field1 = 1;
    */
@@ -40,7 +37,6 @@ export declare type Example2 = Message<"p0.Example2"> & {
  * Describes the message p0.Example2.
  * Use `create(Example2Schema)` to create a new message.
  */
-export declare const Example2Schema: GenMessage<Example2>;
 
 /**
  * @generated from enum p0.Example2.Enum1
@@ -65,7 +61,6 @@ export enum Example2_Enum1 {
 /**
  * Describes the enum p0.Example2.Enum1.
  */
-export declare const Example2_Enum1Schema: GenEnum<Example2_Enum1>;
 
 /**
  * @generated from enum p0.Example2.Enum2
@@ -90,5 +85,4 @@ export enum Example2_Enum2 {
 /**
  * Describes the enum p0.Example2.Enum2.
  */
-export declare const Example2_Enum2Schema: GenEnum<Example2_Enum2>;
 

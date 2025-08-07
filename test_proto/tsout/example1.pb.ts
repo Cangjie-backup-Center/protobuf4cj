@@ -51,7 +51,7 @@ import {Phone110} from './example1_pb'
 import {SocialAccount110} from './example1_pb'
 import {Example110} from './example1_pb'
 import {A110} from './example1_pb'
-export const cjLib: CustomLib = requireCJLib('libp0_big.so') as CustomLib
+const cjLib: CustomLib = requireCJLib('libp0_big.so') as CustomLib
 export function unpackPerson11(bytes: ArrayBuffer): Person11{
     return JSON.parse(cjLib.unpackPerson11(bytes)) as Person11
 }

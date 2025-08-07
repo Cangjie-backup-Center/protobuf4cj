@@ -2,18 +2,15 @@
 // @generated from file component.proto (package p0.p1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file component.proto.
  */
-export declare const file_component: GenFile;
 
 /**
  * @generated from message p0.p1.CPU
  */
-export declare type CPU = Message<"p0.p1.CPU"> & {
+export declare type CPU =  {
   /**
    * @generated from field: string Name = 1;
    */
@@ -29,5 +26,4 @@ export declare type CPU = Message<"p0.p1.CPU"> & {
  * Describes the message p0.p1.CPU.
  * Use `create(CPUSchema)` to create a new message.
  */
-export declare const CPUSchema: GenMessage<CPU>;
 

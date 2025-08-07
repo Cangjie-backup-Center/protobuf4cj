@@ -733,11 +733,11 @@ func genCodeMessageBuilder(typeName: String, fields: RepeatedMessage<FieldDescri
 /* pack unpack */
 func genInteropJsonFunc(typeName: String, helper: GenCodeHelper): Unit {
     helper.outbuf.append("""
-//@Interop[ArkTS] /*InteropJsonFunc*/
+@Interop[ArkTS] /*InteropJsonFunc*/
 public func unpack${typeName}(bytes: Array<Byte>): String {
     return Bytes2Message2Json<${typeName}>(bytes)
 }
-//@Interop[ArkTS] /*InteropJsonFunc*/
+@Interop[ArkTS] /*InteropJsonFunc*/
 public func pack${typeName}(json: String): Array<Byte> {
     return Json2Message2Bytes<${typeName}>(json)
 }

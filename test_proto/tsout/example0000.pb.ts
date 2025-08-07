@@ -6,7 +6,7 @@ import {Phone0000} from './example0000_pb'
 import {SocialAccount0000} from './example0000_pb'
 import {Example0000} from './example0000_pb'
 import {A0000} from './example0000_pb'
-export const cjLib: CustomLib = requireCJLib('libp0_big.so') as CustomLib
+const cjLib: CustomLib = requireCJLib('libp0_big.so') as CustomLib
 export function unpackPerson0000(bytes: ArrayBuffer): Person0000{
     return JSON.parse(cjLib.unpackPerson0000(bytes)) as Person0000
 }

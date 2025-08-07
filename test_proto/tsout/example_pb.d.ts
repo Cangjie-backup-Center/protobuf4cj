@@ -2,18 +2,15 @@
 // @generated from file example.proto (package p0, syntax proto3)
 /* eslint-disable */
 
-import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file example.proto.
  */
-export declare const file_example: GenFile;
 
 /**
  * @generated from message p0.Person
  */
-export declare type Person = Message<"p0.Person"> & {
+export declare type Person =  {
   /**
    * @generated from field: string name = 1;
    */
@@ -49,12 +46,11 @@ export declare type Person = Message<"p0.Person"> & {
  * Describes the message p0.Person.
  * Use `create(PersonSchema)` to create a new message.
  */
-export declare const PersonSchema: GenMessage<Person>;
 
 /**
  * @generated from message p0.Phone
  */
-export declare type Phone = Message<"p0.Phone"> & {
+export declare type Phone =  {
   /**
    * @generated from field: p0.PhoneType0 phoneType = 1;
    */
@@ -70,12 +66,11 @@ export declare type Phone = Message<"p0.Phone"> & {
  * Describes the message p0.Phone.
  * Use `create(PhoneSchema)` to create a new message.
  */
-export declare const PhoneSchema: GenMessage<Phone>;
 
 /**
  * @generated from message p0.SocialAccount
  */
-export declare type SocialAccount = Message<"p0.SocialAccount"> & {
+export declare type SocialAccount =  {
   /**
    * @generated from oneof p0.SocialAccount.account
    */
@@ -98,19 +93,17 @@ export declare type SocialAccount = Message<"p0.SocialAccount"> & {
  * Describes the message p0.SocialAccount.
  * Use `create(SocialAccountSchema)` to create a new message.
  */
-export declare const SocialAccountSchema: GenMessage<SocialAccount>;
 
 /**
  * @generated from message p0.Example
  */
-export declare type Example = Message<"p0.Example"> & {
+export declare type Example =  {
 };
 
 /**
  * Describes the message p0.Example.
  * Use `create(ExampleSchema)` to create a new message.
  */
-export declare const ExampleSchema: GenMessage<Example>;
 
 /**
  * @generated from enum p0.Example.Kind
@@ -125,12 +118,11 @@ export enum Example_Kind {
 /**
  * Describes the enum p0.Example.Kind.
  */
-export declare const Example_KindSchema: GenEnum<Example_Kind>;
 
 /**
  * @generated from message p0.A
  */
-export declare type A = Message<"p0.A"> & {
+export declare type A =  {
   /**
    * @generated from field: repeated p0.Kind kind = 1;
    */
@@ -141,7 +133,6 @@ export declare type A = Message<"p0.A"> & {
  * Describes the message p0.A.
  * Use `create(ASchema)` to create a new message.
  */
-export declare const ASchema: GenMessage<A>;
 
 /**
  * @generated from enum p0.PhoneType0
@@ -166,7 +157,6 @@ export enum PhoneType0 {
 /**
  * Describes the enum p0.PhoneType0.
  */
-export declare const PhoneType0Schema: GenEnum<PhoneType0>;
 
 /**
  * @generated from enum p0.Kind
@@ -181,5 +171,4 @@ export enum Kind {
 /**
  * Describes the enum p0.Kind.
  */
-export declare const KindSchema: GenEnum<Kind>;
 

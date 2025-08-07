@@ -2,18 +2,15 @@
 // @generated from file e1.proto (syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file e1.proto.
  */
-export declare const file_e1: GenFile;
 
 /**
  * @generated from message Person1
  */
-export declare type Person1 = Message<"Person1"> & {
+export declare type Person1 =  {
   /**
    * @generated from field: string name = 1;
    */
@@ -34,5 +31,4 @@ export declare type Person1 = Message<"Person1"> & {
  * Describes the message Person1.
  * Use `create(Person1Schema)` to create a new message.
  */
-export declare const Person1Schema: GenMessage<Person1>;
 

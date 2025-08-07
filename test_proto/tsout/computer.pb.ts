@@ -3,7 +3,7 @@ import { requireCJLib } from 'libark_interop_loader.so'
 import { CustomLib } from 'libark_interop_api.so'/*package:p0*/
 import {Computer} from './computer_pb'
 import {CPU} from './computer_pb'
-export const cjLib: CustomLib = requireCJLib('libp0.so') as CustomLib
+const cjLib: CustomLib = requireCJLib('libp0.so') as CustomLib
 export function unpackComputer(bytes: ArrayBuffer): Computer{
     return JSON.parse(cjLib.unpackComputer(bytes)) as Computer
 }

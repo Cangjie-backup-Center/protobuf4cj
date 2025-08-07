@@ -2,7 +2,7 @@
 import { requireCJLib } from 'libark_interop_loader.so'
 import { CustomLib } from 'libark_interop_api.so'/*package:p0*/
 import {Example2} from './e2_pb'
-export const cjLib: CustomLib = requireCJLib('libp0.so') as CustomLib
+const cjLib: CustomLib = requireCJLib('libp0.so') as CustomLib
 export function unpackExample2(bytes: ArrayBuffer): Example2{
     return JSON.parse(cjLib.unpackExample2(bytes)) as Example2
 }

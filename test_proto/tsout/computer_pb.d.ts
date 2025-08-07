@@ -2,19 +2,16 @@
 // @generated from file computer.proto (package p0, syntax proto3)
 /* eslint-disable */
 
-import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
 import type { CPU as CPU$1 } from "./component_pb";
 
 /**
  * Describes the file computer.proto.
  */
-export declare const file_computer: GenFile;
 
 /**
  * @generated from message p0.Computer
  */
-export declare type Computer = Message<"p0.Computer"> & {
+export declare type Computer =  {
   /**
    * @generated from field: string name = 1;
    */
@@ -30,12 +27,11 @@ export declare type Computer = Message<"p0.Computer"> & {
  * Describes the message p0.Computer.
  * Use `create(ComputerSchema)` to create a new message.
  */
-export declare const ComputerSchema: GenMessage<Computer>;
 
 /**
  * @generated from message p0.CPU
  */
-export declare type CPU = Message<"p0.CPU"> & {
+export declare type CPU =  {
   /**
    * @generated from field: string Name = 1;
    */
@@ -51,7 +47,6 @@ export declare type CPU = Message<"p0.CPU"> & {
  * Describes the message p0.CPU.
  * Use `create(CPUSchema)` to create a new message.
  */
-export declare const CPUSchema: GenMessage<CPU>;
 
 /**
  * @generated from enum p0.PhoneType
@@ -71,5 +66,4 @@ export enum PhoneType {
 /**
  * Describes the enum p0.PhoneType.
  */
-export declare const PhoneTypeSchema: GenEnum<PhoneType>;
 

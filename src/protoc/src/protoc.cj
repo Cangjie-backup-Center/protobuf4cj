@@ -26,6 +26,7 @@ internal import std.unicode.*
 public func cj_generator(input: Array<UInt8>): Array<UInt8> {
     let req = CodeGeneratorRequest()
     req.unpack(SimpleReader(input))
+    reqHelper = ReqHelper(req)
 
     let resp = CodeGeneratorResponse()
 
@@ -73,11 +74,7 @@ func getDestFileName(package_: String, fileName: String): String {
 /* Get proto ts filename */
 func getTsFileName(package_: String, fileName: String): String {
     let pbName = fileName.replace(".proto", ".pb.ts")
-    if (package_ == "") {
-        return pbName
-    }
-
-    return "${package_.replace(".", "/")}/${pbName}"
+    return "${reqHelper.tsout}/${pbName}"
 }
 
 class LineSepOut {
@@ -174,7 +171,7 @@ class GenCodeHelper {
 import { requireCJLib } from 'libark_interop_loader.so'
 import { CustomLib } from 'libark_interop_api.so'/*package:${package_}*/
 """)
-        this.ts_body = StringBuilder("export const cjLib: CustomLib = requireCJLib('lib${package_.replace('.', '_')}.so') as CustomLib\n")
+        this.ts_body = StringBuilder("const cjLib: CustomLib = requireCJLib('lib${package_.replace('.', '_')}.so') as CustomLib\n")
     }
 
     /* set enum/message type name */
@@ -327,8 +324,8 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
     append("""
 import std.collection.*
 import stdx.encoding.json.stream.*
-//import ohos.ark_interop_macro.*
-//import ohos.ark_interop.*
+import ohos.ark_interop_macro.*
+import ohos.ark_interop.*
 """)
     if (desc.package_ != "protobuf") {
         append("import protobuf.*\n")
@@ -804,11 +801,11 @@ public class ${typeName} <: MessageLite & TypedMessage<${typeName}> & JsonSerial
     public static func fromJson(r: JsonReader):${typeName} {r.startObject();r.endObject();${typeName}()}
     public func toJson(w: JsonWriter):Unit {w.startObject();w.endObject()}
 }
-//@Interop[ArkTS] /*InteropJsonFunc*/
+@Interop[ArkTS] /*InteropJsonFunc*/
 public func unpack${typeName}(bytes: Array<Byte>): String {
     return Bytes2Message2Json<${typeName}>(bytes)
 }
-//@Interop[ArkTS] /*InteropJsonFunc*/
+@Interop[ArkTS] /*InteropJsonFunc*/
 public func pack${typeName}(json: String): Array<Byte> {
     return Json2Message2Bytes<${typeName}>(json)
 }
