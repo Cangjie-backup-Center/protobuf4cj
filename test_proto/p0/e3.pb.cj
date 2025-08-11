@@ -98,19 +98,22 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
      let field5: MapMessage<String, Example3_e31>
     private var p_field6: Int64
     private var p_field7: UInt64
+     let field8: RepeatedField<Int64>
 
     public init(
         field1!: BytesSlice = BytesSlice(),
         field4!: MapField<UInt64, Example3_e31> = MapField(),
         field5!: MapField<String, Example3_e31> = MapField(),
         field6!: Int64 = 0,
-        field7!: UInt64 = UInt64(0)
+        field7!: UInt64 = UInt64(0),
+        field8!: Array<Int64> = []
     ) {
         this.p_field1 = field1
         this.field4 = MapMessage<UInt64, Example3_e31>(field4)
         this.field5 = MapMessage<String, Example3_e31>(field5)
         this.p_field6 = field6
         this.p_field7 = field7
+        this.field8 = RepeatedField<Int64>(field8)
         m_init()
     }
 
@@ -118,6 +121,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
     private func m_init():Unit {
         m_init(field4)
         m_init(field5)
+        m_init(field8)
         m_innerInit()
     }
 
@@ -135,11 +139,13 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
         if (!field5.isEmpty()) { for ((_k, _v) in field5) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         if (p_field6 != 0) { _x += 1 + varintSize(p_field6) }
         if (p_field7 != 0) { _x += 1 + varintSize(p_field7) }
+        if (!field8.isEmpty()) { var _s = 0; for (_i in field8) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
     }
 
     protected func m_isEmpty(): Bool {
-        p_field1.isEmpty() && field4.isEmpty() && field5.isEmpty() && p_field6 == 0 && p_field7 == 0
+        p_field1.isEmpty() && field4.isEmpty() && field5.isEmpty() && p_field6 == 0 && p_field7 == 0 &&
+        field8.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -151,6 +157,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
                 case 4 => let _s = subReader(src); var _k = ""; var _v = Example3_e31(); while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v.unpack(subReader(_s)) case _ => throw ParseValueExecption("map") } }; s_add(field5, _k, _v)
                 case 6 => p_field6 = src.parseInt64()
                 case 7 => p_field7 = src.parseUInt64()
+                case 8 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(field8, _s.parseInt64()) } } else { s_add(field8, src.parseInt64()) }
                 case _ => m_unknown(src, _x)
             }
         }
@@ -165,6 +172,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
         if (!field5.isEmpty()) { for ((_k, _v) in field5) { outappend(34); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packVarint(_v.size); _v.pack(out) } } }
         if (p_field6 != 0) { outappend(48); out.packVarint(p_field6) }
         if (p_field7 != 0) { outappend(56); out.packVarint(p_field7) }
+        if (!field8.isEmpty()) { outappend(66); var _s = 0; for (_i in field8) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in field8) { out.packVarint(_i) } }
         m_unknown(out)
     }
 
@@ -184,6 +192,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
                             case 'field5'=>res.field5.putAll(r.readValue<HashMap<String, Example3_e31>>())
                             case 'field6'=>res.field6=Int64.parse(r.readValue<String>())
                             case 'field7'=>res.field7=UInt64.parse(r.readValue<String>())
+                            case 'field8'=>res.field8.appendAll(r.readValue<Array<Int64>>())
                             case _ => ()
                         }
                     }
@@ -201,6 +210,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
         w.writeName('field5').writeValue(field5.getRawData())
         w.writeName('field6').writeValue(field6.toString())
         w.writeName('field7').writeValue(field7.toString())
+        w.writeName('field8').writeValue(field8.getRawData())
         w.endObject()
     }
 }
@@ -211,4 +221,338 @@ public func unpackExample3(bytes: Array<Byte>): String {
 //@Interop[ArkTS] /*InteropJsonFunc*/
 public func packExample3(json: String): Array<Byte> {
     return Json2Message2Bytes<Example3>(json)
+}
+
+//@InteropV2[ArkTS]
+public class t1 <: MessageLite & TypedMessage<t1> & JsonSerializable & JsonDeserializable<t1> {
+    private var p_type: Int64
+
+    public init(
+        type_!: Int64 = 0
+    ) {
+        this.p_type = type_
+        m_init()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    private func m_init():Unit {
+        m_innerInit()
+    }
+
+    mut prop type_: Int64 { get() { p_type } set(_v) { p_type = _v; markDirty() } }
+
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (p_type != 0) { _x += 1 + varintSize(p_type) }
+        return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_type == 0
+    }
+
+    public func unpack(src: BytesReader): Unit {
+        while (!src.isEmpty()) {
+            let _x = src.parseTag()
+            match (_x[0]) {
+                case 1 => p_type = src.parseInt64()
+                case _ => m_unknown(src, _x)
+            }
+        }
+        markDirty()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public func pack(out: BytesWriter): Unit {
+        let outappend=out.append
+        if (p_type != 0) { outappend(8); out.packVarint(p_type) }
+        m_unknown(out)
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public static func fromBytes(src: BytesReader):t1 { let _x = t1(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): t1 {
+        var res = t1()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'type_'=>res.type_=Int64.parse(r.readValue<String>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('type_').writeValue(type_.toString())
+        w.endObject()
+    }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackt1(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<t1>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packt1(json: String): Array<Byte> {
+    return Json2Message2Bytes<t1>(json)
+}
+
+//@InteropV2[ArkTS]
+public class t2 <: MessageLite & TypedMessage<t2> & JsonSerializable & JsonDeserializable<t2> {
+     let type_: RepeatedField<Int64>
+
+    public init(
+        type_!: Array<Int64> = []
+    ) {
+        this.type_ = RepeatedField<Int64>(type_)
+        m_init()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    private func m_init():Unit {
+        m_init(type_)
+        m_innerInit()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!type_.isEmpty()) { var _s = 0; for (_i in type_) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
+        return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        type_.isEmpty()
+    }
+
+    public func unpack(src: BytesReader): Unit {
+        while (!src.isEmpty()) {
+            let _x = src.parseTag()
+            match (_x[0]) {
+                case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(type_, _s.parseInt64()) } } else { s_add(type_, src.parseInt64()) }
+                case _ => m_unknown(src, _x)
+            }
+        }
+        markDirty()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public func pack(out: BytesWriter): Unit {
+        let outappend=out.append
+        if (!type_.isEmpty()) { outappend(10); var _s = 0; for (_i in type_) { _s += varintSize(_i) }; out.packVarint(_s); for (_i in type_) { out.packVarint(_i) } }
+        m_unknown(out)
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public static func fromBytes(src: BytesReader):t2 { let _x = t2(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): t2 {
+        var res = t2()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'type_'=>res.type_.appendAll(r.readValue<Array<Int64>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('type_').writeValue(type_.getRawData())
+        w.endObject()
+    }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackt2(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<t2>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packt2(json: String): Array<Byte> {
+    return Json2Message2Bytes<t2>(json)
+}
+
+//@InteropV2[ArkTS]
+public class t3 <: MessageLite & TypedMessage<t3> & JsonSerializable & JsonDeserializable<t3> {
+    private var p_type: String
+
+    public init(
+        type_!: String = ""
+    ) {
+        this.p_type = type_
+        m_init()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    private func m_init():Unit {
+        m_innerInit()
+    }
+
+    mut prop type_: String { get() { p_type } set(_v) { p_type = _v; markDirty() } }
+
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!p_type.isEmpty()) { _x += 1 + binSize(p_type) }
+        return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_type.isEmpty()
+    }
+
+    public func unpack(src: BytesReader): Unit {
+        while (!src.isEmpty()) {
+            let _x = src.parseTag()
+            match (_x[0]) {
+                case 1 => p_type = src.parseString()
+                case _ => m_unknown(src, _x)
+            }
+        }
+        markDirty()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public func pack(out: BytesWriter): Unit {
+        let outappend=out.append
+        if (!p_type.isEmpty()) { outappend(10); out.packBin(p_type) }
+        m_unknown(out)
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public static func fromBytes(src: BytesReader):t3 { let _x = t3(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): t3 {
+        var res = t3()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'type_'=>res.p_type = r.readValue<String>()
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('type_').writeValue(type_)
+        w.endObject()
+    }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackt3(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<t3>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packt3(json: String): Array<Byte> {
+    return Json2Message2Bytes<t3>(json)
+}
+
+//@InteropV2[ArkTS]
+public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeserializable<t4> {
+     let type_: RepeatedField<String>
+
+    public init(
+        type_!: Array<String> = []
+    ) {
+        this.type_ = RepeatedField<String>(type_)
+        m_init()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    private func m_init():Unit {
+        m_init(type_)
+        m_innerInit()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!type_.isEmpty()) { for (_i in type_) { _x += 1 + binSize(_i) } }
+        return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        type_.isEmpty()
+    }
+
+    public func unpack(src: BytesReader): Unit {
+        while (!src.isEmpty()) {
+            let _x = src.parseTag()
+            match (_x[0]) {
+                case 1 => s_add(type_, src.parseString())
+                case _ => m_unknown(src, _x)
+            }
+        }
+        markDirty()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public func pack(out: BytesWriter): Unit {
+        let outappend=out.append
+        if (!type_.isEmpty()) { for (_i in type_) { outappend(10); out.packBin(_i) } }
+        m_unknown(out)
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public static func fromBytes(src: BytesReader):t4 { let _x = t4(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): t4 {
+        var res = t4()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'type_'=>res.type_.appendAll(r.readValue<Array<String>>())
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        w.writeName('type_').writeValue(type_.getRawData())
+        w.endObject()
+    }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackt4(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<t4>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packt4(json: String): Array<Byte> {
+    return Json2Message2Bytes<t4>(json)
 }

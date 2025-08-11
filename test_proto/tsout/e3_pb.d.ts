@@ -35,6 +35,11 @@ export declare type Example3 =  {
    * @generated from field: uint64 field7 = 7;
    */
   field7: bigint;
+
+  /**
+   * @generated from field: repeated int64 field8 = 8;
+   */
+  field8: bigint[];
 };
 
 /**
@@ -55,5 +60,65 @@ export declare type Example3_e31 =  {
 /**
  * Describes the message p0.Example3.e31.
  * Use `create(Example3_e31Schema)` to create a new message.
+ */
+
+/**
+ * @generated from message p0.t1
+ */
+export declare type t1 =  {
+  /**
+   * @generated from field: int64 type = 1;
+   */
+  type: bigint;
+};
+
+/**
+ * Describes the message p0.t1.
+ * Use `create(t1Schema)` to create a new message.
+ */
+
+/**
+ * @generated from message p0.t2
+ */
+export declare type t2 =  {
+  /**
+   * @generated from field: repeated int64 type = 1;
+   */
+  type: bigint[];
+};
+
+/**
+ * Describes the message p0.t2.
+ * Use `create(t2Schema)` to create a new message.
+ */
+
+/**
+ * @generated from message p0.t3
+ */
+export declare type t3 =  {
+  /**
+   * @generated from field: string type = 1;
+   */
+  type: string;
+};
+
+/**
+ * Describes the message p0.t3.
+ * Use `create(t3Schema)` to create a new message.
+ */
+
+/**
+ * @generated from message p0.t4
+ */
+export declare type t4 =  {
+  /**
+   * @generated from field: repeated string type = 1;
+   */
+  type: string[];
+};
+
+/**
+ * Describes the message p0.t4.
+ * Use `create(t4Schema)` to create a new message.
  */
 

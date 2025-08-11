@@ -593,19 +593,19 @@ func getFromJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>
         let name = field.propName
         str.append("\n${' '*4*7}case '${name}'=>")
         str.append(
-        match {
-            case field.type_ == TYPE_INT64 => "res.${name}=Int64.parse(r.readValue<String>())"
-            case field.type_ == TYPE_UINT64 => "res.${name}=UInt64.parse(r.readValue<String>())"
-            case field.type_ == TYPE_BYTES => "res.${name}=RoArray(r.readValue<Array<UInt8>>())"
-            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapMessage<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[18..]}>())"
-            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapMessage') => "res.${name}.putAll(r.readValue<${field.typeName}>())"
-            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapField<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[16..]}>())"
-            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapField') => "res.${name}.putAll(r.readValue<${field.typeName}>())"
-            case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "res.${name} = r.readValue<${field.typeName}>()"
-            case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "res.${name}.appendAll(r.readValue<Array<${field.shortTypeName}>>())"
-            case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "let src:Array<Array<Byte>>=r.readValue();res.${name} = RepeatedField<BytesSlice>(src.size) { _i => BytesSlice(src[_i]) }"
-            case field.label == LABEL_REPEATED => "res.${name}.appendAll(r.readValue<Array<${typeConvert(field)}>>())"
-            case field.type_ == TYPE_MESSAGE => "res.p_${field.name} = PbMessage(r.readValue<${field.shortTypeName}>())"
+        match((field.label,field.type_)) {
+            case (_,_) where field.hasTypeName && field.typeName.startsWith('MapMessage<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[18..]}>())"
+            case (_,_) where field.hasTypeName && field.typeName.startsWith('MapMessage') => "res.${name}.putAll(r.readValue<${field.typeName}>())"
+            case (_,_) where field.hasTypeName && field.typeName.startsWith('MapField<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[16..]}>())"
+            case (_,_) where field.hasTypeName && field.typeName.startsWith('MapField') => "res.${name}.putAll(r.readValue<${field.typeName}>())"
+            case (LABEL_REPEATED,TYPE_MESSAGE) => "res.${name}.appendAll(r.readValue<Array<${field.shortTypeName}>>())"
+            case (LABEL_REPEATED,TYPE_BYTES) => "let src:Array<Array<Byte>>=r.readValue();res.${name} = RepeatedField<BytesSlice>(src.size) { _i => BytesSlice(src[_i]) }"
+            case (LABEL_REPEATED,_) => "res.${name}.appendAll(r.readValue<Array<${typeConvert(field)}>>())"
+            case (_,TYPE_INT64) => "res.${name}=Int64.parse(r.readValue<String>())"
+            case (_,TYPE_UINT64) => "res.${name}=UInt64.parse(r.readValue<String>())"
+            case (_,TYPE_BYTES) => "res.${name}=RoArray(r.readValue<Array<UInt8>>())"
+            case (_,TYPE_MESSAGE) where field.typeName.endsWith(">") => "res.${name} = r.readValue<${field.typeName}>()"
+            case (_,TYPE_MESSAGE) => "res.p_${field.name} = PbMessage(r.readValue<${field.shortTypeName}>())"
             case _ => "res.p_${field.name} = r.readValue<${typeConvert(field)}>()"
         })
     }
@@ -642,18 +642,15 @@ func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, 
         let name = field.propName
         str.append("\n${' '*4*2}w.writeName('${name}').writeValue(")
         str.append(
-        match {
-            case field.type_ == TYPE_INT64 => "${name}.toString()"
-            case field.type_ == TYPE_UINT64 => "${name}.toString()"
-            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapMessage<String") => "${name}.getRawData()"
-            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapMessage") => "${name}"
-            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapField<String") => "${name}.getRawData()"
-            case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapField") => "${name}"
-            case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "${name}"
-            case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "${name}.getRawData()"
-            case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "${name}"
-            case field.label == LABEL_REPEATED => "${name}.getRawData()"
-            case field.type_ == TYPE_MESSAGE => "${name}"
+        match((field.label,field.type_)) {
+            case (_,TYPE_MESSAGE) where field.typeName.startsWith("MapMessage<String") => "${name}.getRawData()"
+            case (_,TYPE_MESSAGE) where field.typeName.startsWith("MapField<String") => "${name}.getRawData()"
+            case (_,_) where field.mapEntry.size>0 => "${name}"
+            case (LABEL_REPEATED,TYPE_MESSAGE)=>"${name}.getRawData()"
+            case (LABEL_REPEATED,TYPE_BYTES)=>"${name}"
+            case (LABEL_REPEATED,_)=>"${name}.getRawData()"
+            case (_,TYPE_INT64) => "${name}.toString()"
+            case (_,TYPE_UINT64) => "${name}.toString()"
             case _ => "${name}"
         })
         str.append(")")

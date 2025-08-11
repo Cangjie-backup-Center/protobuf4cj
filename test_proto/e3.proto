@@ -10,4 +10,17 @@ message Example3 {
   map<string, e31> field5 = 4;
   int64 field6 = 6;
   uint64 field7 = 7;
+  repeated int64 field8 = 8;
+}
+message t1{
+  int64 type = 1;
+}
+message t2{
+  repeated int64 type = 1;
+}
+message t3{
+  string type = 1;
+}
+message t4{
+  repeated string type = 1;
 }
