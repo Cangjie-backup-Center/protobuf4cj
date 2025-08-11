@@ -488,7 +488,7 @@ func genCodeMessageFieldIsEmpty(typeName: String, fields: RepeatedMessage<FieldD
             match (field.type_) {
                 case TYPE_DOUBLE | TYPE_FLOAT => "${pName} == .0"
                 case TYPE_BOOL => "${pName} == false"
-                case TYPE_ENUM => "${field.name} == -1"
+                case TYPE_ENUM => "${field.propName} == -1"
                 case TYPE_MESSAGE | TYPE_STRING | TYPE_BYTES => "${pName}.isEmpty()"
                 case _ => "${pName} == 0"
             }
