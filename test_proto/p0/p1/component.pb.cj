@@ -26,9 +26,9 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop frequency: Int64 { get() { p_frequency } set(_v) { p_frequency = _v; markDirty() } }
+    mut prop frequency: Int64 { get() { p_frequency } set(_v) { p_frequency = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {

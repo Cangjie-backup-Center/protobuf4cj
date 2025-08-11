@@ -8,9 +8,9 @@ package protoc
 /* field variable define */
 func getFieldVarDefine(field: FieldDescriptorProto) {
     match {
-        case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "public let ${field.propName}: ${field.typeName}"
-        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => "public let ${field.propName}: RepeatedMessage<${field.shortTypeName}>"
-        case field.label == LABEL_REPEATED => "public let ${field.propName}: RepeatedField<${typeConvert(field)}>"
+        case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => " let ${field.propName}: ${field.typeName}"
+        case field.label == LABEL_REPEATED && field.type_ == TYPE_MESSAGE => " let ${field.propName}: RepeatedMessage<${field.shortTypeName}>"
+        case field.label == LABEL_REPEATED => " let ${field.propName}: RepeatedField<${typeConvert(field)}>"
         case field.type_ == TYPE_MESSAGE => "private var p_${field.name}: PbMessage<${field.shortTypeName}>"
         case _ => "private var p_${field.name}: ${typeConvert(field)}"
     }
@@ -392,9 +392,9 @@ func genCodeMessageFieldProps(typeName: String, fields: RepeatedMessage<FieldDes
 
         append("\n")
         if (field.type_ == TYPE_MESSAGE) {
-            append("    public mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); markDirty() } }\n")
+            append("    mut prop ${name}: ${field.shortTypeName} { get() { ${pName}.getOrDefault(this) } set(_v) { ${pName}.set(this, _v); markDirty() } }\n")
         } else {
-            append("    public mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; markDirty() } }\n")
+            append("    mut prop ${name}: ${typeConvert(field)} { get() { ${pName} } set(_v) { ${pName} = _v; markDirty() } }\n")
         }
     }
 

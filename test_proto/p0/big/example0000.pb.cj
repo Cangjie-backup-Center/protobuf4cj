@@ -12,9 +12,9 @@ public class Person0000 <: MessageLite & TypedMessage<Person0000> & JsonSerializ
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone0000>
-    public let socialAccounts: RepeatedMessage<SocialAccount0000>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone0000>
+     let socialAccounts: RepeatedMessage<SocialAccount0000>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -41,11 +41,11 @@ public class Person0000 <: MessageLite & TypedMessage<Person0000> & JsonSerializ
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -158,9 +158,9 @@ public class Phone0000 <: MessageLite & TypedMessage<Phone0000> & JsonSerializab
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType0000*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType0000*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -391,7 +391,7 @@ public func packExample0000(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A0000 <: MessageLite & TypedMessage<A0000> & JsonSerializable & JsonDeserializable<A0000> {
-    public let kind: RepeatedField<Int32/*Kind0000*/>
+     let kind: RepeatedField<Int32/*Kind0000*/>
 
     public init(
         kind!: Array<Int32/*Kind0000*/> = []

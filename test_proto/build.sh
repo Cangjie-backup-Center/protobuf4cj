@@ -6,7 +6,7 @@ cjpm build -i
 # 生成cj/ts/dts 
 # cj_opt.tsout: 受cj_out环境变量影响 实际的输出目录=cj_out+cj_opt.tsout 
 # es_out: 单独的环境变量
-protoc --plugin=target/release/bin/protoc-gen-cj -Itest_proto --cj_out=test_proto --cj_opt=tsout=tsout --es_out=test_proto/tsout  test_proto/*.proto test_proto/*/*.proto
+protoc --plugin=target/release/bin/protoc-gen-cj -Itest_proto --cj_out=test_proto --cj_opt=tsout=tsout --es_out=test_proto/tsout --java_out=test_proto/javaout  test_proto/*.proto test_proto/*/*.proto
 
 # 删除多余的js
 find ./test_proto -type f -name "*.js" | while read file; do

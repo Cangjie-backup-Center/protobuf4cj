@@ -23,7 +23,7 @@ public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSeri
         m_innerInit()
     }
 
-    public mut prop url: String { get() { p_url } set(_v) { p_url = _v; markDirty() } }
+    mut prop url: String { get() { p_url } set(_v) { p_url = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -94,8 +94,8 @@ public func packExample3_e31(json: String): Array<Byte> {
 //@InteropV2[ArkTS]
 public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable & JsonDeserializable<Example3> {
     private var p_field1: BytesSlice
-    public let field4: MapMessage<UInt64, Example3_e31>
-    public let field5: MapMessage<String, Example3_e31>
+     let field4: MapMessage<UInt64, Example3_e31>
+     let field5: MapMessage<String, Example3_e31>
     private var p_field6: Int64
     private var p_field7: UInt64
 
@@ -121,11 +121,11 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop field1: BytesSlice { get() { p_field1 } set(_v) { p_field1 = _v; markDirty() } }
+    mut prop field1: BytesSlice { get() { p_field1 } set(_v) { p_field1 = _v; markDirty() } }
 
-    public mut prop field6: Int64 { get() { p_field6 } set(_v) { p_field6 = _v; markDirty() } }
+    mut prop field6: Int64 { get() { p_field6 } set(_v) { p_field6 = _v; markDirty() } }
 
-    public mut prop field7: UInt64 { get() { p_field7 } set(_v) { p_field7 = _v; markDirty() } }
+    mut prop field7: UInt64 { get() { p_field7 } set(_v) { p_field7 = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {

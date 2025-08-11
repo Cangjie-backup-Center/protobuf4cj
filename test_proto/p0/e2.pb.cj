@@ -28,7 +28,7 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
     private var p_field1: String
     private var p_field2: Int32/*Example2_Enum1*/
     private var p_field3: UInt64
-    public let field4: MapField<UInt64, Int32/*Example2_Enum2*/>
+     let field4: MapField<UInt64, Int32/*Example2_Enum2*/>
 
     public init(
         field1!: String = "",
@@ -49,11 +49,11 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop field1: String { get() { p_field1 } set(_v) { p_field1 = _v; markDirty() } }
+    mut prop field1: String { get() { p_field1 } set(_v) { p_field1 = _v; markDirty() } }
 
-    public mut prop field2: Int32/*Example2_Enum1*/ { get() { p_field2 } set(_v) { p_field2 = _v; markDirty() } }
+    mut prop field2: Int32/*Example2_Enum1*/ { get() { p_field2 } set(_v) { p_field2 = _v; markDirty() } }
 
-    public mut prop field3: UInt64 { get() { p_field3 } set(_v) { p_field3 = _v; markDirty() } }
+    mut prop field3: UInt64 { get() { p_field3 } set(_v) { p_field3 = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {

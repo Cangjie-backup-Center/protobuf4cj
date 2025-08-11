@@ -12,9 +12,9 @@ public class Person31 <: MessageLite & TypedMessage<Person31> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone31>
-    public let socialAccounts: RepeatedMessage<SocialAccount31>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone31>
+     let socialAccounts: RepeatedMessage<SocialAccount31>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -41,11 +41,11 @@ public class Person31 <: MessageLite & TypedMessage<Person31> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -158,9 +158,9 @@ public class Phone31 <: MessageLite & TypedMessage<Phone31> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType31*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType31*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -391,7 +391,7 @@ public func packExample31(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A31 <: MessageLite & TypedMessage<A31> & JsonSerializable & JsonDeserializable<A31> {
-    public let kind: RepeatedField<Int32/*Kind31*/>
+     let kind: RepeatedField<Int32/*Kind31*/>
 
     public init(
         kind!: Array<Int32/*Kind31*/> = []
@@ -477,9 +477,9 @@ public class Person32 <: MessageLite & TypedMessage<Person32> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone32>
-    public let socialAccounts: RepeatedMessage<SocialAccount32>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone32>
+     let socialAccounts: RepeatedMessage<SocialAccount32>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -506,11 +506,11 @@ public class Person32 <: MessageLite & TypedMessage<Person32> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -623,9 +623,9 @@ public class Phone32 <: MessageLite & TypedMessage<Phone32> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType32*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType32*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -856,7 +856,7 @@ public func packExample32(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A32 <: MessageLite & TypedMessage<A32> & JsonSerializable & JsonDeserializable<A32> {
-    public let kind: RepeatedField<Int32/*Kind32*/>
+     let kind: RepeatedField<Int32/*Kind32*/>
 
     public init(
         kind!: Array<Int32/*Kind32*/> = []
@@ -942,9 +942,9 @@ public class Person33 <: MessageLite & TypedMessage<Person33> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone33>
-    public let socialAccounts: RepeatedMessage<SocialAccount33>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone33>
+     let socialAccounts: RepeatedMessage<SocialAccount33>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -971,11 +971,11 @@ public class Person33 <: MessageLite & TypedMessage<Person33> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1088,9 +1088,9 @@ public class Phone33 <: MessageLite & TypedMessage<Phone33> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType33*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType33*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1321,7 +1321,7 @@ public func packExample33(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A33 <: MessageLite & TypedMessage<A33> & JsonSerializable & JsonDeserializable<A33> {
-    public let kind: RepeatedField<Int32/*Kind33*/>
+     let kind: RepeatedField<Int32/*Kind33*/>
 
     public init(
         kind!: Array<Int32/*Kind33*/> = []
@@ -1407,9 +1407,9 @@ public class Person34 <: MessageLite & TypedMessage<Person34> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone34>
-    public let socialAccounts: RepeatedMessage<SocialAccount34>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone34>
+     let socialAccounts: RepeatedMessage<SocialAccount34>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -1436,11 +1436,11 @@ public class Person34 <: MessageLite & TypedMessage<Person34> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1553,9 +1553,9 @@ public class Phone34 <: MessageLite & TypedMessage<Phone34> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType34*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType34*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -1786,7 +1786,7 @@ public func packExample34(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A34 <: MessageLite & TypedMessage<A34> & JsonSerializable & JsonDeserializable<A34> {
-    public let kind: RepeatedField<Int32/*Kind34*/>
+     let kind: RepeatedField<Int32/*Kind34*/>
 
     public init(
         kind!: Array<Int32/*Kind34*/> = []
@@ -1872,9 +1872,9 @@ public class Person35 <: MessageLite & TypedMessage<Person35> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone35>
-    public let socialAccounts: RepeatedMessage<SocialAccount35>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone35>
+     let socialAccounts: RepeatedMessage<SocialAccount35>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -1901,11 +1901,11 @@ public class Person35 <: MessageLite & TypedMessage<Person35> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2018,9 +2018,9 @@ public class Phone35 <: MessageLite & TypedMessage<Phone35> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType35*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType35*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2251,7 +2251,7 @@ public func packExample35(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A35 <: MessageLite & TypedMessage<A35> & JsonSerializable & JsonDeserializable<A35> {
-    public let kind: RepeatedField<Int32/*Kind35*/>
+     let kind: RepeatedField<Int32/*Kind35*/>
 
     public init(
         kind!: Array<Int32/*Kind35*/> = []
@@ -2337,9 +2337,9 @@ public class Person36 <: MessageLite & TypedMessage<Person36> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone36>
-    public let socialAccounts: RepeatedMessage<SocialAccount36>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone36>
+     let socialAccounts: RepeatedMessage<SocialAccount36>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -2366,11 +2366,11 @@ public class Person36 <: MessageLite & TypedMessage<Person36> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2483,9 +2483,9 @@ public class Phone36 <: MessageLite & TypedMessage<Phone36> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType36*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType36*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2716,7 +2716,7 @@ public func packExample36(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A36 <: MessageLite & TypedMessage<A36> & JsonSerializable & JsonDeserializable<A36> {
-    public let kind: RepeatedField<Int32/*Kind36*/>
+     let kind: RepeatedField<Int32/*Kind36*/>
 
     public init(
         kind!: Array<Int32/*Kind36*/> = []
@@ -2802,9 +2802,9 @@ public class Person37 <: MessageLite & TypedMessage<Person37> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone37>
-    public let socialAccounts: RepeatedMessage<SocialAccount37>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone37>
+     let socialAccounts: RepeatedMessage<SocialAccount37>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -2831,11 +2831,11 @@ public class Person37 <: MessageLite & TypedMessage<Person37> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -2948,9 +2948,9 @@ public class Phone37 <: MessageLite & TypedMessage<Phone37> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType37*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType37*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -3181,7 +3181,7 @@ public func packExample37(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A37 <: MessageLite & TypedMessage<A37> & JsonSerializable & JsonDeserializable<A37> {
-    public let kind: RepeatedField<Int32/*Kind37*/>
+     let kind: RepeatedField<Int32/*Kind37*/>
 
     public init(
         kind!: Array<Int32/*Kind37*/> = []
@@ -3267,9 +3267,9 @@ public class Person38 <: MessageLite & TypedMessage<Person38> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone38>
-    public let socialAccounts: RepeatedMessage<SocialAccount38>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone38>
+     let socialAccounts: RepeatedMessage<SocialAccount38>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -3296,11 +3296,11 @@ public class Person38 <: MessageLite & TypedMessage<Person38> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -3413,9 +3413,9 @@ public class Phone38 <: MessageLite & TypedMessage<Phone38> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType38*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType38*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -3646,7 +3646,7 @@ public func packExample38(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A38 <: MessageLite & TypedMessage<A38> & JsonSerializable & JsonDeserializable<A38> {
-    public let kind: RepeatedField<Int32/*Kind38*/>
+     let kind: RepeatedField<Int32/*Kind38*/>
 
     public init(
         kind!: Array<Int32/*Kind38*/> = []
@@ -3732,9 +3732,9 @@ public class Person39 <: MessageLite & TypedMessage<Person39> & JsonSerializable
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone39>
-    public let socialAccounts: RepeatedMessage<SocialAccount39>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone39>
+     let socialAccounts: RepeatedMessage<SocialAccount39>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -3761,11 +3761,11 @@ public class Person39 <: MessageLite & TypedMessage<Person39> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -3878,9 +3878,9 @@ public class Phone39 <: MessageLite & TypedMessage<Phone39> & JsonSerializable &
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType39*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType39*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -4111,7 +4111,7 @@ public func packExample39(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A39 <: MessageLite & TypedMessage<A39> & JsonSerializable & JsonDeserializable<A39> {
-    public let kind: RepeatedField<Int32/*Kind39*/>
+     let kind: RepeatedField<Int32/*Kind39*/>
 
     public init(
         kind!: Array<Int32/*Kind39*/> = []
@@ -4197,9 +4197,9 @@ public class Person310 <: MessageLite & TypedMessage<Person310> & JsonSerializab
     private var p_name: String
     private var p_id: Int32
     private var p_email: String
-    public let phones: RepeatedMessage<Phone310>
-    public let socialAccounts: RepeatedMessage<SocialAccount310>
-    public let associates: MapField<String, String>
+     let phones: RepeatedMessage<Phone310>
+     let socialAccounts: RepeatedMessage<SocialAccount310>
+     let associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -4226,11 +4226,11 @@ public class Person310 <: MessageLite & TypedMessage<Person310> & JsonSerializab
         m_innerInit()
     }
 
-    public mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
+    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
 
-    public mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
+    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
 
-    public mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
+    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -4343,9 +4343,9 @@ public class Phone310 <: MessageLite & TypedMessage<Phone310> & JsonSerializable
         m_innerInit()
     }
 
-    public mut prop phoneType: Int32/*PhoneType310*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
+    mut prop phoneType: Int32/*PhoneType310*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
 
-    public mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
+    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
@@ -4576,7 +4576,7 @@ public func packExample310(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A310 <: MessageLite & TypedMessage<A310> & JsonSerializable & JsonDeserializable<A310> {
-    public let kind: RepeatedField<Int32/*Kind310*/>
+     let kind: RepeatedField<Int32/*Kind310*/>
 
     public init(
         kind!: Array<Int32/*Kind310*/> = []
