@@ -1,6 +1,7 @@
 package p0
 
 import std.collection.*
+import std.convert.*
 import stdx.encoding.json.stream.*
 ////import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
@@ -38,6 +39,10 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
         if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
         if (let Some(_v) <- p_cpu.nonEmptyData()) { _x += 1 + binSize(_v) }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_cpu.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -130,6 +135,10 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_frequency == 0
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -162,7 +171,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
                         let n = r.readName()
                         match (n) {
                             case 'name'=>res.p_name = r.readValue<String>()
-                            case 'frequency'=>res.p_frequency = r.readValue<Int64>()
+                            case 'frequency'=>res.frequency=Int64.parse(r.readValue<String>())
                             case _ => ()
                         }
                     }
@@ -176,7 +185,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         w.writeName('name').writeValue(name)
-        w.writeName('frequency').writeValue(frequency)
+        w.writeName('frequency').writeValue(frequency.toString())
         w.endObject()
     }
 }

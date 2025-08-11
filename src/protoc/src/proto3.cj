@@ -472,7 +472,7 @@ func genCodeMessageFieldHash(fields: RepeatedMessage<FieldDescriptorProto>, help
 }
 
 /* message m_isEmpty */
-func genCodeMessageFieldIsEmpty(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper) {
+func genCodeMessageFieldIsEmpty(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper) {
     let append: (String) -> Unit = helper.outbuf.append
     let sepOut = LineSepOut(helper.outbuf, sep: " &&", sn: 8)
 
@@ -488,7 +488,8 @@ func genCodeMessageFieldIsEmpty(fields: RepeatedMessage<FieldDescriptorProto>, h
             match (field.type_) {
                 case TYPE_DOUBLE | TYPE_FLOAT => "${pName} == .0"
                 case TYPE_BOOL => "${pName} == false"
-                case TYPE_ENUM | TYPE_MESSAGE | TYPE_STRING | TYPE_BYTES => "${pName}.isEmpty()"
+                case TYPE_ENUM => "${field.name} == -1"
+                case TYPE_MESSAGE | TYPE_STRING | TYPE_BYTES => "${pName}.isEmpty()"
                 case _ => "${pName} == 0"
             }
         })
@@ -496,7 +497,7 @@ func genCodeMessageFieldIsEmpty(fields: RepeatedMessage<FieldDescriptorProto>, h
 
     /* oneof fields */
     for ((name, _) in helper.oneofDecl) {
-        sepOut.append("p_${name}.isEmpty()")
+        sepOut.append("match(${name}){case None=>true;case _=>false}")
     }
 
     append("\n")
@@ -731,7 +732,7 @@ func genCodeMessageBuilder(typeName: String, fields: RepeatedMessage<FieldDescri
 }
 
 /* pack unpack */
-func genInteropJsonFunc(typeName: String, helper: GenCodeHelper): Unit {
+func genInteropJsonFunc(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
     helper.outbuf.append("""
 @Interop[ArkTS] /*InteropJsonFunc*/
 public func unpack${typeName}(bytes: Array<Byte>): String {
@@ -742,13 +743,32 @@ public func pack${typeName}(json: String): Array<Byte> {
     return Json2Message2Bytes<${typeName}>(json)
 }
 """)
+
+    let specialFieldToJson=StringBuilder()
+    let specialFieldFromJson=StringBuilder()
+    for(field in fields){
+        match(field.type_){
+            case TYPE_BYTES=>
+                specialFieldToJson.append("\n${' '*4*2}if(key=='${field.name}'){return Array.from(value)}")
+                specialFieldFromJson.append("\n${' '*4*2}if(key=='${field.name}'){return new Uint8Array(value)}")
+            case TYPE_INT64|TYPE_UINT64 => 
+                specialFieldToJson.append("\n${' '*4*2}if(key=='${field.name}'){return value.toString()}")
+                specialFieldFromJson.append("\n${' '*4*2}if(key=='${field.name}'){return BigInt(value)}")
+            case _=>()
+        }
+    }
+
     helper.ts_head.append("import {${typeName}} from './${helper.dtsName}'\n")
     helper.ts_body.append("""
 export function unpack${typeName}(bytes: ArrayBuffer): ${typeName}{
-    return JSON.parse(cjLib.unpack${typeName}(bytes)) as ${typeName}
+    return JSON.parse(cjLib.unpack${typeName}(bytes),(key,value)=>{${specialFieldFromJson}
+        return value
+    }) as ${typeName}
 }
 export function pack${typeName}(jsobj: ${typeName}): ArrayBuffer {
-    return cjLib.pack${typeName}(JSON.stringify(jsobj))
+    return cjLib.pack${typeName}(JSON.stringify(jsobj,(key,value)=>{${specialFieldToJson}
+        return value
+    }))
 }
 """)
 }
@@ -773,7 +793,7 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     // genCodeMessageFieldHash(fields, helper)
 
     // func m_isEmpty
-    // genCodeMessageFieldIsEmpty(fields, helper)
+    genCodeMessageFieldIsEmpty(typeName, fields, helper)
 
     // func m_clear
     // genCodeMessageFieldClear(fields, helper)
@@ -812,5 +832,5 @@ func genCodeMessageField(typeName: String, fields: RepeatedMessage<FieldDescript
     // message builder
     // genCodeMessageBuilder(typeName, fields, helper)
 
-    genInteropJsonFunc(typeName, helper)
+    genInteropJsonFunc(typeName, fields, helper)
 }

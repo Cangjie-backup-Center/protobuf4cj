@@ -8,8 +8,8 @@ internal import std.collection.*
 
 public type Tag = UInt32
 public type WireNum = UInt8
-public type Bytes = Array<Byte>
-public type BytesSlice = RoArray<Byte>
+public type Bytes = Array<UInt8>
+public type BytesSlice = RoArray<UInt8>
 
 /* typecast by bits */
 func itof(v: UInt32): Float32{

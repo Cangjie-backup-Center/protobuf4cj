@@ -1,6 +1,7 @@
 package p0
 
 import std.collection.*
+import std.convert.*
 import stdx.encoding.json.stream.*
 ////import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
@@ -64,6 +65,10 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        p_field1.isEmpty() && field2 == -1 && p_field3 == 0 && field4.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -101,7 +106,7 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
                         match (n) {
                             case 'field1'=>res.p_field1 = r.readValue<String>()
                             case 'field2'=>res.p_field2 = r.readValue<Int32/*Example2_Enum1*/>()
-                            case 'field3'=>res.p_field3 = r.readValue<UInt64>()
+                            case 'field3'=>res.field3=UInt64.parse(r.readValue<String>())
                             case 'field4'=>res.field4.putAll(r.readValue<MapField<UInt64, Int32/*Example2_Enum2*/>>())
                             case _ => ()
                         }
@@ -117,7 +122,7 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
         w.startObject()
         w.writeName('field1').writeValue(field1)
         w.writeName('field2').writeValue(field2)
-        w.writeName('field3').writeValue(field3)
+        w.writeName('field3').writeValue(field3.toString())
         w.writeName('field4').writeValue(field4)
         w.endObject()
     }

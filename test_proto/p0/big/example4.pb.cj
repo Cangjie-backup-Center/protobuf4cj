@@ -1,6 +1,7 @@
 package p0.big
 
 import std.collection.*
+import std.convert.*
 import stdx.encoding.json.stream.*
 ////import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
@@ -56,6 +57,11 @@ public class Person41 <: MessageLite & TypedMessage<Person41> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -164,6 +170,10 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -248,6 +258,10 @@ public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -399,6 +413,10 @@ public class A41 <: MessageLite & TypedMessage<A41> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -504,6 +522,11 @@ public class Person42 <: MessageLite & TypedMessage<Person42> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -612,6 +635,10 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -696,6 +723,10 @@ public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -847,6 +878,10 @@ public class A42 <: MessageLite & TypedMessage<A42> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -952,6 +987,11 @@ public class Person43 <: MessageLite & TypedMessage<Person43> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1060,6 +1100,10 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1144,6 +1188,10 @@ public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1295,6 +1343,10 @@ public class A43 <: MessageLite & TypedMessage<A43> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1400,6 +1452,11 @@ public class Person44 <: MessageLite & TypedMessage<Person44> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1508,6 +1565,10 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1592,6 +1653,10 @@ public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1743,6 +1808,10 @@ public class A44 <: MessageLite & TypedMessage<A44> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -1848,6 +1917,11 @@ public class Person45 <: MessageLite & TypedMessage<Person45> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1956,6 +2030,10 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2040,6 +2118,10 @@ public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -2191,6 +2273,10 @@ public class A45 <: MessageLite & TypedMessage<A45> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2296,6 +2382,11 @@ public class Person46 <: MessageLite & TypedMessage<Person46> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -2404,6 +2495,10 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2488,6 +2583,10 @@ public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -2639,6 +2738,10 @@ public class A46 <: MessageLite & TypedMessage<A46> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2744,6 +2847,11 @@ public class Person47 <: MessageLite & TypedMessage<Person47> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -2852,6 +2960,10 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -2936,6 +3048,10 @@ public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3087,6 +3203,10 @@ public class A47 <: MessageLite & TypedMessage<A47> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -3192,6 +3312,11 @@ public class Person48 <: MessageLite & TypedMessage<Person48> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3300,6 +3425,10 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -3384,6 +3513,10 @@ public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3535,6 +3668,10 @@ public class A48 <: MessageLite & TypedMessage<A48> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -3640,6 +3777,11 @@ public class Person49 <: MessageLite & TypedMessage<Person49> & JsonSerializable
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3748,6 +3890,10 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> & JsonSerializable &
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -3832,6 +3978,10 @@ public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> & Js
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3983,6 +4133,10 @@ public class A49 <: MessageLite & TypedMessage<A49> & JsonSerializable & JsonDes
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -4088,6 +4242,11 @@ public class Person410 <: MessageLite & TypedMessage<Person410> & JsonSerializab
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -4196,6 +4355,10 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> & JsonSerializable
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -4280,6 +4443,10 @@ public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> & 
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -4429,6 +4596,10 @@ public class A410 <: MessageLite & TypedMessage<A410> & JsonSerializable & JsonD
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {

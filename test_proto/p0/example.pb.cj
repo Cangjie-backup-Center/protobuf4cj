@@ -1,6 +1,7 @@
 package p0
 
 import std.collection.*
+import std.convert.*
 import stdx.encoding.json.stream.*
 ////import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
@@ -56,6 +57,11 @@ public class Person <: MessageLite & TypedMessage<Person> & JsonSerializable & J
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
+        associates.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -164,6 +170,10 @@ public class Phone <: MessageLite & TypedMessage<Phone> & JsonSerializable & Jso
         return _x
     }
 
+    protected func m_isEmpty(): Bool {
+        phoneType == -1 && p_phoneNumber.isEmpty()
+    }
+
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
@@ -248,6 +258,10 @@ public class SocialAccount <: MessageLite & TypedMessage<SocialAccount> & JsonSe
             case _ => ()
         }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -397,6 +411,10 @@ public class A <: MessageLite & TypedMessage<A> & JsonSerializable & JsonDeseria
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {

@@ -1,6 +1,7 @@
 package default
 
 import std.collection.*
+import std.convert.*
 import stdx.encoding.json.stream.*
 ////import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
@@ -41,6 +42,10 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
         if (p_id != 0) { _x += 1 + varintSize(p_id) }
         if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
         return _x
+    }
+
+    protected func m_isEmpty(): Bool {
+        p_name.isEmpty() && p_id == 0 && p_email.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {

@@ -323,6 +323,7 @@ func genCodeHeader(desc: FileDescriptorProto, deps: HashSet<String>, helper: Gen
     // import
     append("""
 import std.collection.*
+import std.convert.*
 import stdx.encoding.json.stream.*
 import ohos.ark_interop_macro.*
 import ohos.ark_interop.*
@@ -593,6 +594,9 @@ func getFromJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>
         str.append("\n${' '*4*7}case '${name}'=>")
         str.append(
         match {
+            case field.type_ == TYPE_INT64 => "res.${name}=Int64.parse(r.readValue<String>())"
+            case field.type_ == TYPE_UINT64 => "res.${name}=UInt64.parse(r.readValue<String>())"
+            case field.type_ == TYPE_BYTES => "res.${name}=RoArray(r.readValue<Array<UInt8>>())"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapMessage<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[18..]}>())"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapMessage') => "res.${name}.putAll(r.readValue<${field.typeName}>())"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith('MapField<String') => "res.${name}.putAll(r.readValue<HashMap<String,${field.typeName[16..]}>())"
@@ -639,6 +643,8 @@ func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, 
         str.append("\n${' '*4*2}w.writeName('${name}').writeValue(")
         str.append(
         match {
+            case field.type_ == TYPE_INT64 => "${name}.toString()"
+            case field.type_ == TYPE_UINT64 => "${name}.toString()"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapMessage<String") => "${name}.getRawData()"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapMessage") => "${name}"
             case field.type_ == TYPE_MESSAGE && field.typeName.startsWith("MapField<String") => "${name}.getRawData()"

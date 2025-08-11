@@ -8,4 +8,6 @@ message Example3 {
   }
   map<uint64, e31> field4 = 3;
   map<string, e31> field5 = 4;
+  int64 field6 = 6;
+  uint64 field7 = 7;
 }

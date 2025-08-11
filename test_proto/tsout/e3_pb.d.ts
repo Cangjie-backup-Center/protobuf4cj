@@ -25,6 +25,16 @@ export declare type Example3 =  {
    * @generated from field: map<string, p0.Example3.e31> field5 = 4;
    */
   field5: { [key: string]: Example3_e31 };
+
+  /**
+   * @generated from field: int64 field6 = 6;
+   */
+  field6: bigint;
+
+  /**
+   * @generated from field: uint64 field7 = 7;
+   */
+  field7: bigint;
 };
 
 /**

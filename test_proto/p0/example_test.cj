@@ -126,14 +126,53 @@ public func json4(): Unit {
     @Assert(bytes,Json2Message2Bytes<Person>(json))
 }
 
-
 @Test
 public func pack5(): Unit {
-    let p1=Phone(phoneType: 1, phoneNumber: "00")
-    let p2=Phone(phoneType: 2, phoneNumber: "00")
+    let p1 = Phone(phoneType: 1, phoneNumber: "00")
+    let p2 = Phone(phoneType: 2, phoneNumber: "00")
     let b1 = p1.pack()
     let b2 = p2.pack()
     println(b1)
     println(b2)
     @Assert(b1!=b2)
+}
+
+@Test
+public func json6(): Unit {
+    let e3 = Example3()
+    let bytes = e3.pack()
+
+    let buf = ByteBuffer()
+    let writer = JsonWriter(buf)
+    e3.toJson(writer)
+    writer.flush()
+    let json = readString(buf)
+
+    @Assert(json,Bytes2Message2Json<Example3>(bytes))
+    @Assert(bytes,Json2Message2Bytes<Example3>(json))
+}
+
+@Test
+public func json7(): Unit {
+    let field4 = MapField<UInt64, Example3_e31>()
+    field4.add(1,Example3_e31(url:"url1"))
+    let e3 = Example3(
+        field1: RoArray<Byte>([0, 1, 9]),
+        field4: field4,
+        field5: MapField<String, Example3_e31>([("k2", Example3_e31(url:"url2"))]),
+        field6: Int64.Max,
+        field7: UInt64.Max
+    )
+    let bytes = e3.pack()
+
+    let buf = ByteBuffer()
+    let writer = JsonWriter(buf)
+    e3.toJson(writer)
+    writer.flush()
+    let json = readString(buf)
+    println(bytes)
+    println(json)
+
+    @Assert(json,Bytes2Message2Json<Example3>(bytes))
+    @Assert(bytes,Json2Message2Bytes<Example3>(json))
 }
