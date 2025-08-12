@@ -3487,6 +3487,21 @@ p0.E3.Example3.e31 defaultValue) {
      */
     com.google.protobuf.ByteString
         getTypeBytes(int index);
+
+    /**
+     * <code>.p0.t3 extend = 2;</code>
+     * @return Whether the extend field is set.
+     */
+    boolean hasExtend();
+    /**
+     * <code>.p0.t3 extend = 2;</code>
+     * @return The extend.
+     */
+    p0.E3.t3 getExtend();
+    /**
+     * <code>.p0.t3 extend = 2;</code>
+     */
+    p0.E3.t3OrBuilder getExtendOrBuilder();
   }
   /**
    * Protobuf type {@code p0.t4}
@@ -3527,6 +3542,7 @@ p0.E3.Example3.e31 defaultValue) {
               p0.E3.t4.class, p0.E3.t4.Builder.class);
     }
 
+    private int bitField0_;
     public static final int TYPE_FIELD_NUMBER = 1;
     @SuppressWarnings("serial")
     private com.google.protobuf.LazyStringArrayList type_ =
@@ -3564,6 +3580,32 @@ p0.E3.Example3.e31 defaultValue) {
       return type_.getByteString(index);
     }
 
+    public static final int EXTEND_FIELD_NUMBER = 2;
+    private p0.E3.t3 extend_;
+    /**
+     * <code>.p0.t3 extend = 2;</code>
+     * @return Whether the extend field is set.
+     */
+    @java.lang.Override
+    public boolean hasExtend() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>.p0.t3 extend = 2;</code>
+     * @return The extend.
+     */
+    @java.lang.Override
+    public p0.E3.t3 getExtend() {
+      return extend_ == null ? p0.E3.t3.getDefaultInstance() : extend_;
+    }
+    /**
+     * <code>.p0.t3 extend = 2;</code>
+     */
+    @java.lang.Override
+    public p0.E3.t3OrBuilder getExtendOrBuilder() {
+      return extend_ == null ? p0.E3.t3.getDefaultInstance() : extend_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -3580,6 +3622,9 @@ p0.E3.Example3.e31 defaultValue) {
                         throws java.io.IOException {
       for (int i = 0; i < type_.size(); i++) {
         com.google.protobuf.GeneratedMessage.writeString(output, 1, type_.getRaw(i));
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(2, getExtend());
       }
       getUnknownFields().writeTo(output);
     }
@@ -3598,6 +3643,10 @@ p0.E3.Example3.e31 defaultValue) {
         size += dataSize;
         size += 1 * getTypeList().size();
       }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, getExtend());
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -3615,6 +3664,11 @@ p0.E3.Example3.e31 defaultValue) {
 
       if (!getTypeList()
           .equals(other.getTypeList())) return false;
+      if (hasExtend() != other.hasExtend()) return false;
+      if (hasExtend()) {
+        if (!getExtend()
+            .equals(other.getExtend())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -3629,6 +3683,10 @@ p0.E3.Example3.e31 defaultValue) {
       if (getTypeCount() > 0) {
         hash = (37 * hash) + TYPE_FIELD_NUMBER;
         hash = (53 * hash) + getTypeList().hashCode();
+      }
+      if (hasExtend()) {
+        hash = (37 * hash) + EXTEND_FIELD_NUMBER;
+        hash = (53 * hash) + getExtend().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -3749,13 +3807,19 @@ p0.E3.Example3.e31 defaultValue) {
 
       // Construct using p0.E3.t4.newBuilder()
       private Builder() {
-
+        maybeForceBuilderInitialization();
       }
 
       private Builder(
           com.google.protobuf.GeneratedMessage.BuilderParent parent) {
         super(parent);
-
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          internalGetExtendFieldBuilder();
+        }
       }
       @java.lang.Override
       public Builder clear() {
@@ -3763,6 +3827,11 @@ p0.E3.Example3.e31 defaultValue) {
         bitField0_ = 0;
         type_ =
             com.google.protobuf.LazyStringArrayList.emptyList();
+        extend_ = null;
+        if (extendBuilder_ != null) {
+          extendBuilder_.dispose();
+          extendBuilder_ = null;
+        }
         return this;
       }
 
@@ -3800,6 +3869,14 @@ p0.E3.Example3.e31 defaultValue) {
           type_.makeImmutable();
           result.type_ = type_;
         }
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.extend_ = extendBuilder_ == null
+              ? extend_
+              : extendBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
       }
 
       @java.lang.Override
@@ -3823,6 +3900,9 @@ p0.E3.Example3.e31 defaultValue) {
             type_.addAll(other.type_);
           }
           onChanged();
+        }
+        if (other.hasExtend()) {
+          mergeExtend(other.getExtend());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -3856,6 +3936,13 @@ p0.E3.Example3.e31 defaultValue) {
                 type_.add(s);
                 break;
               } // case 10
+              case 18: {
+                input.readMessage(
+                    internalGetExtendFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -3984,6 +4071,127 @@ p0.E3.Example3.e31 defaultValue) {
         return this;
       }
 
+      private p0.E3.t3 extend_;
+      private com.google.protobuf.SingleFieldBuilder<
+          p0.E3.t3, p0.E3.t3.Builder, p0.E3.t3OrBuilder> extendBuilder_;
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       * @return Whether the extend field is set.
+       */
+      public boolean hasExtend() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       * @return The extend.
+       */
+      public p0.E3.t3 getExtend() {
+        if (extendBuilder_ == null) {
+          return extend_ == null ? p0.E3.t3.getDefaultInstance() : extend_;
+        } else {
+          return extendBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       */
+      public Builder setExtend(p0.E3.t3 value) {
+        if (extendBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          extend_ = value;
+        } else {
+          extendBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       */
+      public Builder setExtend(
+          p0.E3.t3.Builder builderForValue) {
+        if (extendBuilder_ == null) {
+          extend_ = builderForValue.build();
+        } else {
+          extendBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       */
+      public Builder mergeExtend(p0.E3.t3 value) {
+        if (extendBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) != 0) &&
+            extend_ != null &&
+            extend_ != p0.E3.t3.getDefaultInstance()) {
+            getExtendBuilder().mergeFrom(value);
+          } else {
+            extend_ = value;
+          }
+        } else {
+          extendBuilder_.mergeFrom(value);
+        }
+        if (extend_ != null) {
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       */
+      public Builder clearExtend() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        extend_ = null;
+        if (extendBuilder_ != null) {
+          extendBuilder_.dispose();
+          extendBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       */
+      public p0.E3.t3.Builder getExtendBuilder() {
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return internalGetExtendFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       */
+      public p0.E3.t3OrBuilder getExtendOrBuilder() {
+        if (extendBuilder_ != null) {
+          return extendBuilder_.getMessageOrBuilder();
+        } else {
+          return extend_ == null ?
+              p0.E3.t3.getDefaultInstance() : extend_;
+        }
+      }
+      /**
+       * <code>.p0.t3 extend = 2;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          p0.E3.t3, p0.E3.t3.Builder, p0.E3.t3OrBuilder> 
+          internalGetExtendFieldBuilder() {
+        if (extendBuilder_ == null) {
+          extendBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              p0.E3.t3, p0.E3.t3.Builder, p0.E3.t3OrBuilder>(
+                  getExtend(),
+                  getParentForChildren(),
+                  isClean());
+          extend_ = null;
+        }
+        return extendBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:p0.t4)
     }
 
@@ -4093,8 +4301,8 @@ p0.E3.Example3.e31 defaultValue) {
       ".p0.Example3.e31:\0028\001\032?\n\013Field5Entry\022\013\n\003k" +
       "ey\030\001 \001(\t\022\037\n\005value\030\002 \001(\0132\020.p0.Example3.e3" +
       "1:\0028\001\"\022\n\002t1\022\014\n\004type\030\001 \001(\003\"\022\n\002t2\022\014\n\004type\030" +
-      "\001 \003(\003\"\022\n\002t3\022\014\n\004type\030\001 \001(\t\"\022\n\002t4\022\014\n\004type\030" +
-      "\001 \003(\tb\006proto3"
+      "\001 \003(\003\"\022\n\002t3\022\014\n\004type\030\001 \001(\t\"*\n\002t4\022\014\n\004type\030" +
+      "\001 \003(\t\022\026\n\006extend\030\002 \001(\0132\006.p0.t3b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -4147,7 +4355,7 @@ p0.E3.Example3.e31 defaultValue) {
     internal_static_p0_t4_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_p0_t4_descriptor,
-        new java.lang.String[] { "Type", });
+        new java.lang.String[] { "Type", "Extend", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

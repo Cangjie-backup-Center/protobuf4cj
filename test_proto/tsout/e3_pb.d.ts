@@ -115,6 +115,11 @@ export declare type t4 =  {
    * @generated from field: repeated string type = 1;
    */
   type: string[];
+
+  /**
+   * @generated from field: p0.t3 extend = 2;
+   */
+  extend?: t3;
 };
 
 /**

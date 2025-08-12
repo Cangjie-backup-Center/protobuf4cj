@@ -90,7 +90,7 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
+        w.writeName('name').writeValue(p_name)
         w.writeName('cpu').writeValue(p_cpu)
         w.endObject()
     }
@@ -184,7 +184,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
+        w.writeName('name').writeValue(p_name)
         w.writeName('frequency').writeValue(frequency.toString())
         w.endObject()
     }

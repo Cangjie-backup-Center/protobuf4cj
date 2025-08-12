@@ -121,9 +121,9 @@ public class Person41 <: MessageLite & TypedMessage<Person41> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -145,7 +145,7 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType41*/ = -1i32,
+        phoneType!: Int32/*PhoneType41*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -219,8 +219,8 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -586,9 +586,9 @@ public class Person42 <: MessageLite & TypedMessage<Person42> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -610,7 +610,7 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType42*/ = -1i32,
+        phoneType!: Int32/*PhoneType42*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -684,8 +684,8 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -1051,9 +1051,9 @@ public class Person43 <: MessageLite & TypedMessage<Person43> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -1075,7 +1075,7 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType43*/ = -1i32,
+        phoneType!: Int32/*PhoneType43*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -1149,8 +1149,8 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -1516,9 +1516,9 @@ public class Person44 <: MessageLite & TypedMessage<Person44> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -1540,7 +1540,7 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType44*/ = -1i32,
+        phoneType!: Int32/*PhoneType44*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -1614,8 +1614,8 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -1981,9 +1981,9 @@ public class Person45 <: MessageLite & TypedMessage<Person45> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -2005,7 +2005,7 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType45*/ = -1i32,
+        phoneType!: Int32/*PhoneType45*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -2079,8 +2079,8 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -2446,9 +2446,9 @@ public class Person46 <: MessageLite & TypedMessage<Person46> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -2470,7 +2470,7 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType46*/ = -1i32,
+        phoneType!: Int32/*PhoneType46*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -2544,8 +2544,8 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -2911,9 +2911,9 @@ public class Person47 <: MessageLite & TypedMessage<Person47> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -2935,7 +2935,7 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType47*/ = -1i32,
+        phoneType!: Int32/*PhoneType47*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -3009,8 +3009,8 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -3376,9 +3376,9 @@ public class Person48 <: MessageLite & TypedMessage<Person48> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -3400,7 +3400,7 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType48*/ = -1i32,
+        phoneType!: Int32/*PhoneType48*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -3474,8 +3474,8 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -3841,9 +3841,9 @@ public class Person49 <: MessageLite & TypedMessage<Person49> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -3865,7 +3865,7 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> & JsonSerializable &
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType49*/ = -1i32,
+        phoneType!: Int32/*PhoneType49*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -3939,8 +3939,8 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }
@@ -4306,9 +4306,9 @@ public class Person410 <: MessageLite & TypedMessage<Person410> & JsonSerializab
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -4330,7 +4330,7 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> & JsonSerializable
     private var p_phoneNumber: String
 
     public init(
-        phoneType!: Int32/*PhoneType410*/ = -1i32,
+        phoneType!: Int32/*PhoneType410*/ = 0i32,
         phoneNumber!: String = ""
     ) {
         this.p_phoneType = phoneType
@@ -4404,8 +4404,8 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        w.writeName('phoneType').writeValue(p_phoneType)
+        w.writeName('phoneNumber').writeValue(p_phoneNumber)
         w.endObject()
     }
 }

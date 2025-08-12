@@ -96,9 +96,9 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        w.writeName('name').writeValue(p_name)
+        w.writeName('id').writeValue(p_id)
+        w.writeName('email').writeValue(p_email)
         w.endObject()
     }
 }

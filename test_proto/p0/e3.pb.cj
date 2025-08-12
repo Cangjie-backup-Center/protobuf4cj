@@ -78,7 +78,7 @@ public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSeri
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('url').writeValue(url)
+        w.writeName('url').writeValue(p_url)
         w.endObject()
     }
 }
@@ -205,7 +205,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('field1').writeValue(field1)
+        w.writeName('field1').writeValue(p_field1)
         w.writeName('field4').writeValue(field4)
         w.writeName('field5').writeValue(field5.getRawData())
         w.writeName('field6').writeValue(field6.toString())
@@ -461,7 +461,7 @@ public class t3 <: MessageLite & TypedMessage<t3> & JsonSerializable & JsonDeser
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('type_').writeValue(type_)
+        w.writeName('type_').writeValue(p_type)
         w.endObject()
     }
 }
@@ -477,29 +477,36 @@ public func packt3(json: String): Array<Byte> {
 //@InteropV2[ArkTS]
 public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeserializable<t4> {
      let type_: RepeatedField<String>
+    private var p_extend: PbMessage<t3>
 
     public init(
-        type_!: Array<String> = []
+        type_!: Array<String> = [],
+        extend_!: Option<t3> = None
     ) {
         this.type_ = RepeatedField<String>(type_)
+        this.p_extend = PbMessage<t3>(extend_)
         m_init()
     }
 
     //@InteropV2[ArkTS,Invisible]
     private func m_init():Unit {
         m_init(type_)
+        if (let Some(_v) <- p_extend.data) { m_init(_v) }
         m_innerInit()
     }
+
+    mut prop extend_: t3 { get() { p_extend.getOrDefault(this) } set(_v) { p_extend.set(this, _v); markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
         if (!type_.isEmpty()) { for (_i in type_) { _x += 1 + binSize(_i) } }
+        if (let Some(_v) <- p_extend.nonEmptyData()) { _x += 1 + binSize(_v) }
         return _x
     }
 
     protected func m_isEmpty(): Bool {
-        type_.isEmpty()
+        type_.isEmpty() && p_extend.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -507,6 +514,7 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
             let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => s_add(type_, src.parseString())
+                case 2 => p_extend.getOrDefault(this).unpack(subReader(src))
                 case _ => m_unknown(src, _x)
             }
         }
@@ -517,6 +525,7 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
         if (!type_.isEmpty()) { for (_i in type_) { outappend(10); out.packBin(_i) } }
+        if (let Some(_v) <- p_extend.nonEmptyData()) { outappend(18); out.packVarint(_v.size); _v.pack(out) }
         m_unknown(out)
     }
 
@@ -532,6 +541,7 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
                         let n = r.readName()
                         match (n) {
                             case 'type_'=>res.type_.appendAll(r.readValue<Array<String>>())
+                            case 'extend_'=>res.p_extend = PbMessage(r.readValue<t3>())
                             case _ => ()
                         }
                     }
@@ -545,6 +555,7 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         w.writeName('type_').writeValue(type_.getRawData())
+        w.writeName('extend_').writeValue(p_extend)
         w.endObject()
     }
 }

@@ -651,8 +651,7 @@ func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, 
             case (LABEL_REPEATED,_)=>"${name}.getRawData()"
             case (_,TYPE_INT64) => "${name}.toString()"
             case (_,TYPE_UINT64) => "${name}.toString()"
-            case (_,TYPE_MESSAGE)=>"p_${name}"
-            case _ => "${name}"
+            case _ => "p_${field.name}"
         })
         str.append(")")
     }
@@ -700,7 +699,7 @@ func initValue(field: FieldDescriptorProto) {
         case TYPE_UINT64 => "UInt64(0)"
         case TYPE_INT32 => "Int32(0)"
         case TYPE_UINT32 => "UInt32(0)"
-        case TYPE_ENUM => "-1i32"
+        case TYPE_ENUM => "0i32"
         case TYPE_BOOL => "false"
         case TYPE_STRING => "\"\""
         case TYPE_MESSAGE => "${field.shortTypeName}()"

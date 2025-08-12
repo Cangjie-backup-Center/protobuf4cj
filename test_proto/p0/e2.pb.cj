@@ -32,7 +32,7 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
 
     public init(
         field1!: String = "",
-        field2!: Int32/*Example2_Enum1*/ = -1i32,
+        field2!: Int32/*Example2_Enum1*/ = 0i32,
         field3!: UInt64 = UInt64(0),
         field4!: MapField<UInt64, Int32/*Example2_Enum2*/> = MapField()
     ) {
@@ -76,7 +76,7 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
                 case 1 => p_field1 = src.parseString()
                 case 2 => p_field2 = (src.parseInt32())
                 case 3 => p_field3 = src.parseUInt64()
-                case 4 => let _s = subReader(src); var _k = UInt64(0); var _v = -1i32; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseUInt64() case 2 => _v = (_s.parseInt32()) case _ => throw ParseValueExecption("map") } }; s_add(field4, _k, _v)
+                case 4 => let _s = subReader(src); var _k = UInt64(0); var _v = 0i32; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseUInt64() case 2 => _v = (_s.parseInt32()) case _ => throw ParseValueExecption("map") } }; s_add(field4, _k, _v)
                 case _ => m_unknown(src, _x)
             }
         }
@@ -120,8 +120,8 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('field1').writeValue(field1)
-        w.writeName('field2').writeValue(field2)
+        w.writeName('field1').writeValue(p_field1)
+        w.writeName('field2').writeValue(p_field2)
         w.writeName('field3').writeValue(field3.toString())
         w.writeName('field4').writeValue(field4)
         w.endObject()

@@ -23,4 +23,5 @@ message t3{
 }
 message t4{
   repeated string type = 1;
+  t3 extend = 2;
 }
