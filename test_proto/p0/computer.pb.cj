@@ -91,7 +91,7 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
         w.writeName('name').writeValue(name)
-        w.writeName('cpu').writeValue(cpu)
+        w.writeName('cpu').writeValue(p_cpu)
         w.endObject()
     }
 }

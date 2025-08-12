@@ -651,6 +651,7 @@ func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, 
             case (LABEL_REPEATED,_)=>"${name}.getRawData()"
             case (_,TYPE_INT64) => "${name}.toString()"
             case (_,TYPE_UINT64) => "${name}.toString()"
+            case (_,TYPE_MESSAGE)=>"p_${name}"
             case _ => "${name}"
         })
         str.append(")")

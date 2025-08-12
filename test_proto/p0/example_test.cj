@@ -176,3 +176,20 @@ public func json7(): Unit {
     @Assert(json,Bytes2Message2Json<Example3>(bytes))
     @Assert(bytes,Json2Message2Bytes<Example3>(json))
 }
+
+@Test
+public func json8(): Unit {
+    let e3 = Computer()
+    let bytes = e3.pack()
+
+    let buf = ByteBuffer()
+    let writer = JsonWriter(buf)
+    e3.toJson(writer)
+    writer.flush()
+    let json = readString(buf)
+    println(bytes)
+    println(json)
+
+    @Assert(json,Bytes2Message2Json<Computer>(bytes))
+    @Assert(bytes,Json2Message2Bytes<Computer>(json))
+}

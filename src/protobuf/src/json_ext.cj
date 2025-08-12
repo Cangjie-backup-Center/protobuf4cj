@@ -90,3 +90,18 @@ extend<K, V> MapMessage<K, V> <: JsonSerializable & JsonDeserializable<MapMessag
         w.endObject()
     }
 }
+
+extend<T> PbMessage<T> <: JsonSerializable & JsonDeserializable<PbMessage<T>> where T <: JsonSerializable & JsonDeserializable<T> {
+    public static func fromJson(r: JsonReader): PbMessage<T> {
+        let t = r.readValue<T>()
+        return PbMessage<T>(t)
+    }
+    public func toJson(w: JsonWriter): Unit {
+        if (let Some(v) <- data) {
+            w.writeValue(v)
+        } else {
+            w.startObject()
+            w.endObject()
+        }
+    }
+}
