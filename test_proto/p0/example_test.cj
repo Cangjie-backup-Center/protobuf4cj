@@ -5,6 +5,8 @@ import std.reflect.*
 import std.io.*
 import stdx.encoding.json.stream.*
 import stdx.encoding.json.*
+import p0.p1 as pkg_p0_p1
+import p0.p1.*
 
 @Test
 public func t1(): Unit {
@@ -155,11 +157,11 @@ public func json6(): Unit {
 @Test
 public func json7(): Unit {
     let field4 = MapField<UInt64, Example3_e31>()
-    field4.add(1,Example3_e31(url:"url1"))
+    field4.add(1, Example3_e31(url: "url1"))
     let e3 = Example3(
         field1: RoArray<Byte>([0, 1, 9]),
         field4: field4,
-        field5: MapField<String, Example3_e31>([("k2", Example3_e31(url:"url2"))]),
+        field5: MapField<String, Example3_e31>([("k2", Example3_e31(url: "url2"))]),
         field6: Int64.Max,
         field7: UInt64.Max
     )
@@ -193,4 +195,31 @@ public func json8(): Unit {
     let bytes1 = Json2Message2Bytes<Computer>(json)
     @Assert(json,Bytes2Message2Json<Computer>(bytes))
     @Assert(bytes,bytes1)
+}
+
+@Test
+public func json9(): Unit {
+    let e3 = Computer(
+        cpu: pkg_p0_p1.CPU(
+            name: "namn",
+            frequency: 10
+        )
+    )
+    let bytes = e3.pack()
+
+    let buf = ByteBuffer()
+    let writer = JsonWriter(buf)
+    e3.toJson(writer)
+    writer.flush()
+    let json = readString(buf)
+
+    println(bytes)
+    println(json)
+
+    let bytes1 = Json2Message2Bytes<Computer>(json)
+    println(bytes1)
+    @Assert(bytes,bytes1)
+
+    let json1 = Bytes2Message2Json<Computer>(bytes)
+    @Assert(json,json1)
 }

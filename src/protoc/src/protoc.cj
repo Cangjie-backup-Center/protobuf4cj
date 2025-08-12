@@ -795,7 +795,7 @@ func genImplEmptyMessage(typeName: String, helper: GenCodeHelper) {
 
 //@InteropV2[ArkTS]
 public class ${typeName} <: MessageLite & TypedMessage<${typeName}> & JsonSerializable & JsonDeserializable<${typeName}> {
-    public init() { m_innerInit() }
+    init() { m_innerInit() }
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 { 0 }
     //@InteropV2[ArkTS,Invisible]

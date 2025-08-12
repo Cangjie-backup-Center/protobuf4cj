@@ -16,7 +16,7 @@ public class Person0000 <: MessageLite & TypedMessage<Person0000> & JsonSerializ
     var socialAccounts: RepeatedMessage<SocialAccount0000>
     var associates: MapField<String, String>
 
-    init(
+    public init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -46,7 +46,7 @@ public class Person0000 <: MessageLite & TypedMessage<Person0000> & JsonSerializ
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -124,7 +124,7 @@ public class Phone0000 <: MessageLite & TypedMessage<Phone0000> & JsonSerializab
     var phoneType: Int32/*PhoneType0000*/
     var phoneNumber: String
 
-    init(
+    public init(
         phoneType!: Int32/*PhoneType0000*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -142,7 +142,7 @@ public class Phone0000 <: MessageLite & TypedMessage<Phone0000> & JsonSerializab
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -203,7 +203,7 @@ public func packPhone0000(json: String): Array<Byte> {
 public class SocialAccount0000 <: MessageLite & TypedMessage<SocialAccount0000> & JsonSerializable & JsonDeserializable<SocialAccount0000> {
     private var account: SocialAccount0000_Oneof_Account
 
-    init(
+    public init(
         account!: SocialAccount0000_Oneof_Account = SocialAccount0000_Oneof_Account.None
     ) {
         this.account = account
@@ -222,7 +222,7 @@ public class SocialAccount0000 <: MessageLite & TypedMessage<SocialAccount0000> 
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => account = SocialAccount0000_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount0000_Oneof_Account.WECHAT(src.parseString())
@@ -354,7 +354,7 @@ public func packExample0000(json: String): Array<Byte> {
 public class A0000 <: MessageLite & TypedMessage<A0000> & JsonSerializable & JsonDeserializable<A0000> {
     var kind: RepeatedField<Int32/*Kind0000*/>
 
-    init(
+    public init(
         kind!: Array<Int32/*Kind0000*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind0000*/>(kind)
@@ -369,7 +369,7 @@ public class A0000 <: MessageLite & TypedMessage<A0000> & JsonSerializable & Jso
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)

@@ -14,7 +14,7 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
     var name: String
     var cpu: PbMessage<pkg_p0_p1.CPU>
 
-    init(
+    public init(
         name!: String = "",
         cpu!: Option<pkg_p0_p1.CPU> = None
     ) {
@@ -32,7 +32,7 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => cpu.getOrDefault(this).unpack(subReader(src))
@@ -94,7 +94,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     var name: String
     var frequency: Int64
 
-    init(
+    public init(
         name!: String = "",
         frequency!: Int64 = 0
     ) {
@@ -112,7 +112,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => frequency = src.parseInt64()

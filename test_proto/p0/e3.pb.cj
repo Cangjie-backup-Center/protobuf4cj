@@ -11,7 +11,7 @@ import protobuf.*
 public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSerializable & JsonDeserializable<Example3_e31> {
     var url: String
 
-    init(
+    public init(
         url!: String = ""
     ) {
         this.url = url
@@ -26,7 +26,7 @@ public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSeri
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => url = src.parseString()
                 case _ => m_unknown(src, _x)
@@ -88,7 +88,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
     var field7: UInt64
     var field8: RepeatedField<Int64>
 
-    init(
+    public init(
         field1!: BytesSlice = BytesSlice(),
         field4!: MapField<UInt64, Example3_e31> = MapField(),
         field5!: MapField<String, Example3_e31> = MapField(),
@@ -118,7 +118,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => field1 = src.parseBytesSlice()
                 case 3 => let _s = subReader(src); var _k = UInt64(0); var _v = Example3_e31(); while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseUInt64() case 2 => _v.unpack(subReader(_s)) case _ => throw ParseValueExecption("map") } }; s_add(field4, _k, _v)
@@ -195,7 +195,7 @@ public func packExample3(json: String): Array<Byte> {
 public class t1 <: MessageLite & TypedMessage<t1> & JsonSerializable & JsonDeserializable<t1> {
     var type_: Int64
 
-    init(
+    public init(
         type_!: Int64 = 0
     ) {
         this.type_ = type_
@@ -210,7 +210,7 @@ public class t1 <: MessageLite & TypedMessage<t1> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => type_ = src.parseInt64()
                 case _ => m_unknown(src, _x)
@@ -267,7 +267,7 @@ public func packt1(json: String): Array<Byte> {
 public class t2 <: MessageLite & TypedMessage<t2> & JsonSerializable & JsonDeserializable<t2> {
     var type_: RepeatedField<Int64>
 
-    init(
+    public init(
         type_!: Array<Int64> = []
     ) {
         this.type_ = RepeatedField<Int64>(type_)
@@ -282,7 +282,7 @@ public class t2 <: MessageLite & TypedMessage<t2> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(type_, _s.parseInt64()) } } else { s_add(type_, src.parseInt64()) }
                 case _ => m_unknown(src, _x)
@@ -339,7 +339,7 @@ public func packt2(json: String): Array<Byte> {
 public class t3 <: MessageLite & TypedMessage<t3> & JsonSerializable & JsonDeserializable<t3> {
     var type_: String
 
-    init(
+    public init(
         type_!: String = ""
     ) {
         this.type_ = type_
@@ -354,7 +354,7 @@ public class t3 <: MessageLite & TypedMessage<t3> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => type_ = src.parseString()
                 case _ => m_unknown(src, _x)
@@ -412,7 +412,7 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
     var type_: RepeatedField<String>
     var extend_: PbMessage<t3>
 
-    init(
+    public init(
         type_!: Array<String> = [],
         extend_!: Option<t3> = None
     ) {
@@ -430,7 +430,7 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => s_add(type_, src.parseString())
                 case 2 => extend_.getOrDefault(this).unpack(subReader(src))

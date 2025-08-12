@@ -28,7 +28,7 @@ replacement="//&"
 pattern1="import ohos\.ark_interop"
 replacement1="//&"
 find ./test_proto -type f -name "*.cj" | while read file; do
-  sed -i.bak -e "s|$pattern|$replacement|" -e "s|$pattern1|$replacement1|" "$file"
+  sed -i.bak -e "s|$pattern|$replacement|" -e "s|$pattern1|$replacement1|" -e "s|init|public init|" "$file"
 done
 # 测试cj代码
 (cd test_proto && cjpm clean && cjpm test --show-all-output)

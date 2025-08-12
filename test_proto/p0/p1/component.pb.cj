@@ -12,7 +12,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     var name: String
     var frequency: Int64
 
-    init(
+    public init(
         name!: String = "",
         frequency!: Int64 = 0
     ) {
@@ -30,7 +30,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => frequency = src.parseInt64()

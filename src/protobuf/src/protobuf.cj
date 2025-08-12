@@ -185,7 +185,7 @@ public interface TypedMessage<M>  {
     func clone(): M{throw Exception('slim')}
     func copyFrom(that: M): M{throw Exception('slim')}
     // func mergeFrom(that: M): Unit
-    static func empty(): M{throw Exception('slim')}
+    static func empty(): M{fromBytes(SimpleReader(BytesSlice()))}
     // static func fromBytes(src: Collection<Byte>): M
     static func fromBytes(src: BytesReader): M
 }

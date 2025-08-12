@@ -13,7 +13,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
     var id: Int32
     var email: String
 
-    init(
+    public init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = ""
@@ -34,7 +34,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag()
+            let _x = src.parseTag();log1(_x)
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()

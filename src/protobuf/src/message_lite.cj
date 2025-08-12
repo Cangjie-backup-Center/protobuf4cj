@@ -217,7 +217,7 @@ public struct PbMessage<M> where M <: MessageLite & TypedMessage<M> {
             return m
         }
 
-        let m = M.empty()
+        let m = M.fromBytes(SimpleReader(BytesSlice()))
         let am: MessageLite = m
         am.m_parents.insert(parent)
         data = m
