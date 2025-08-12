@@ -3,7 +3,7 @@ package p0
 import std.collection.*
 import std.convert.*
 import stdx.encoding.json.stream.*
-////import ohos.ark_interop_macro.*
+//import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
 import protobuf.*
 
@@ -30,7 +30,7 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
     var field3: UInt64
     var field4: MapField<UInt64, Int32/*Example2_Enum2*/>
 
-    public init(
+    init(
         field1!: String = "",
         field2!: Int32/*Example2_Enum1*/ = 0i32,
         field3!: UInt64 = UInt64(0),
@@ -103,10 +103,10 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('field1').writeValue(field1)
-        w.writeName('field2').writeValue(field2)
-        w.writeName('field3').writeValue(field3.toString())
-        w.writeName('field4').writeValue(field4)
+        if (!field1.isEmpty()) { w.writeName('field1').writeValue(field1) }
+        if (field2!=-1) { w.writeName('field2').writeValue(field2) }
+        if (field3 != 0) { w.writeName('field3').writeValue(field3.toString()) }
+        if (!field4.isEmpty()) { w.writeName('field4').writeValue(field4) }
         w.endObject()
     }
 }

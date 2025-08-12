@@ -3,7 +3,7 @@ package default
 import std.collection.*
 import std.convert.*
 import stdx.encoding.json.stream.*
-////import ohos.ark_interop_macro.*
+//import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
 import protobuf.*
 
@@ -13,7 +13,7 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
     var id: Int32
     var email: String
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = ""
@@ -80,9 +80,9 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
         w.endObject()
     }
 }

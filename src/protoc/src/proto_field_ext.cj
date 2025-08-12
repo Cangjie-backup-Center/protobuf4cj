@@ -5,6 +5,9 @@ extend FieldDescriptorProto{
         // get(){"p_${this.name}"}
         get(){this.propName}
     }
+    prop enumCaseName:String{
+        get(){enumCase(name)}
+    }
 }
 
 extend OneofDescriptorProto{

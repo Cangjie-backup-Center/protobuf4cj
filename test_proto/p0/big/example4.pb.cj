@@ -3,7 +3,7 @@ package p0.big
 import std.collection.*
 import std.convert.*
 import stdx.encoding.json.stream.*
-////import ohos.ark_interop_macro.*
+//import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
 import protobuf.*
 
@@ -16,7 +16,7 @@ public class Person41 <: MessageLite & TypedMessage<Person41> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount41>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -101,12 +101,12 @@ public class Person41 <: MessageLite & TypedMessage<Person41> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -124,7 +124,7 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> & JsonSerializable &
     var phoneType: Int32/*PhoneType41*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType41*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -185,8 +185,8 @@ public class Phone41 <: MessageLite & TypedMessage<Phone41> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -203,7 +203,7 @@ public func packPhone41(json: String): Array<Byte> {
 public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> & JsonSerializable & JsonDeserializable<SocialAccount41> {
     private var account: SocialAccount41_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount41_Oneof_Account = SocialAccount41_Oneof_Account.None
     ) {
         this.account = account
@@ -267,7 +267,12 @@ public class SocialAccount41 <: MessageLite & TypedMessage<SocialAccount41> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -349,7 +354,7 @@ public func packExample41(json: String): Array<Byte> {
 public class A41 <: MessageLite & TypedMessage<A41> & JsonSerializable & JsonDeserializable<A41> {
     var kind: RepeatedField<Int32/*Kind41*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind41*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind41*/>(kind)
@@ -404,7 +409,7 @@ public class A41 <: MessageLite & TypedMessage<A41> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -426,7 +431,7 @@ public class Person42 <: MessageLite & TypedMessage<Person42> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount42>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -511,12 +516,12 @@ public class Person42 <: MessageLite & TypedMessage<Person42> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -534,7 +539,7 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> & JsonSerializable &
     var phoneType: Int32/*PhoneType42*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType42*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -595,8 +600,8 @@ public class Phone42 <: MessageLite & TypedMessage<Phone42> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -613,7 +618,7 @@ public func packPhone42(json: String): Array<Byte> {
 public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> & JsonSerializable & JsonDeserializable<SocialAccount42> {
     private var account: SocialAccount42_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount42_Oneof_Account = SocialAccount42_Oneof_Account.None
     ) {
         this.account = account
@@ -677,7 +682,12 @@ public class SocialAccount42 <: MessageLite & TypedMessage<SocialAccount42> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -759,7 +769,7 @@ public func packExample42(json: String): Array<Byte> {
 public class A42 <: MessageLite & TypedMessage<A42> & JsonSerializable & JsonDeserializable<A42> {
     var kind: RepeatedField<Int32/*Kind42*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind42*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind42*/>(kind)
@@ -814,7 +824,7 @@ public class A42 <: MessageLite & TypedMessage<A42> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -836,7 +846,7 @@ public class Person43 <: MessageLite & TypedMessage<Person43> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount43>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -921,12 +931,12 @@ public class Person43 <: MessageLite & TypedMessage<Person43> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -944,7 +954,7 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> & JsonSerializable &
     var phoneType: Int32/*PhoneType43*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType43*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -1005,8 +1015,8 @@ public class Phone43 <: MessageLite & TypedMessage<Phone43> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -1023,7 +1033,7 @@ public func packPhone43(json: String): Array<Byte> {
 public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> & JsonSerializable & JsonDeserializable<SocialAccount43> {
     private var account: SocialAccount43_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount43_Oneof_Account = SocialAccount43_Oneof_Account.None
     ) {
         this.account = account
@@ -1087,7 +1097,12 @@ public class SocialAccount43 <: MessageLite & TypedMessage<SocialAccount43> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -1169,7 +1184,7 @@ public func packExample43(json: String): Array<Byte> {
 public class A43 <: MessageLite & TypedMessage<A43> & JsonSerializable & JsonDeserializable<A43> {
     var kind: RepeatedField<Int32/*Kind43*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind43*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind43*/>(kind)
@@ -1224,7 +1239,7 @@ public class A43 <: MessageLite & TypedMessage<A43> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -1246,7 +1261,7 @@ public class Person44 <: MessageLite & TypedMessage<Person44> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount44>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -1331,12 +1346,12 @@ public class Person44 <: MessageLite & TypedMessage<Person44> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -1354,7 +1369,7 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> & JsonSerializable &
     var phoneType: Int32/*PhoneType44*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType44*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -1415,8 +1430,8 @@ public class Phone44 <: MessageLite & TypedMessage<Phone44> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -1433,7 +1448,7 @@ public func packPhone44(json: String): Array<Byte> {
 public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> & JsonSerializable & JsonDeserializable<SocialAccount44> {
     private var account: SocialAccount44_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount44_Oneof_Account = SocialAccount44_Oneof_Account.None
     ) {
         this.account = account
@@ -1497,7 +1512,12 @@ public class SocialAccount44 <: MessageLite & TypedMessage<SocialAccount44> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -1579,7 +1599,7 @@ public func packExample44(json: String): Array<Byte> {
 public class A44 <: MessageLite & TypedMessage<A44> & JsonSerializable & JsonDeserializable<A44> {
     var kind: RepeatedField<Int32/*Kind44*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind44*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind44*/>(kind)
@@ -1634,7 +1654,7 @@ public class A44 <: MessageLite & TypedMessage<A44> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -1656,7 +1676,7 @@ public class Person45 <: MessageLite & TypedMessage<Person45> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount45>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -1741,12 +1761,12 @@ public class Person45 <: MessageLite & TypedMessage<Person45> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -1764,7 +1784,7 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> & JsonSerializable &
     var phoneType: Int32/*PhoneType45*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType45*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -1825,8 +1845,8 @@ public class Phone45 <: MessageLite & TypedMessage<Phone45> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -1843,7 +1863,7 @@ public func packPhone45(json: String): Array<Byte> {
 public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> & JsonSerializable & JsonDeserializable<SocialAccount45> {
     private var account: SocialAccount45_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount45_Oneof_Account = SocialAccount45_Oneof_Account.None
     ) {
         this.account = account
@@ -1907,7 +1927,12 @@ public class SocialAccount45 <: MessageLite & TypedMessage<SocialAccount45> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -1989,7 +2014,7 @@ public func packExample45(json: String): Array<Byte> {
 public class A45 <: MessageLite & TypedMessage<A45> & JsonSerializable & JsonDeserializable<A45> {
     var kind: RepeatedField<Int32/*Kind45*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind45*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind45*/>(kind)
@@ -2044,7 +2069,7 @@ public class A45 <: MessageLite & TypedMessage<A45> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -2066,7 +2091,7 @@ public class Person46 <: MessageLite & TypedMessage<Person46> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount46>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -2151,12 +2176,12 @@ public class Person46 <: MessageLite & TypedMessage<Person46> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -2174,7 +2199,7 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> & JsonSerializable &
     var phoneType: Int32/*PhoneType46*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType46*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -2235,8 +2260,8 @@ public class Phone46 <: MessageLite & TypedMessage<Phone46> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -2253,7 +2278,7 @@ public func packPhone46(json: String): Array<Byte> {
 public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> & JsonSerializable & JsonDeserializable<SocialAccount46> {
     private var account: SocialAccount46_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount46_Oneof_Account = SocialAccount46_Oneof_Account.None
     ) {
         this.account = account
@@ -2317,7 +2342,12 @@ public class SocialAccount46 <: MessageLite & TypedMessage<SocialAccount46> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -2399,7 +2429,7 @@ public func packExample46(json: String): Array<Byte> {
 public class A46 <: MessageLite & TypedMessage<A46> & JsonSerializable & JsonDeserializable<A46> {
     var kind: RepeatedField<Int32/*Kind46*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind46*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind46*/>(kind)
@@ -2454,7 +2484,7 @@ public class A46 <: MessageLite & TypedMessage<A46> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -2476,7 +2506,7 @@ public class Person47 <: MessageLite & TypedMessage<Person47> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount47>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -2561,12 +2591,12 @@ public class Person47 <: MessageLite & TypedMessage<Person47> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -2584,7 +2614,7 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> & JsonSerializable &
     var phoneType: Int32/*PhoneType47*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType47*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -2645,8 +2675,8 @@ public class Phone47 <: MessageLite & TypedMessage<Phone47> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -2663,7 +2693,7 @@ public func packPhone47(json: String): Array<Byte> {
 public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> & JsonSerializable & JsonDeserializable<SocialAccount47> {
     private var account: SocialAccount47_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount47_Oneof_Account = SocialAccount47_Oneof_Account.None
     ) {
         this.account = account
@@ -2727,7 +2757,12 @@ public class SocialAccount47 <: MessageLite & TypedMessage<SocialAccount47> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -2809,7 +2844,7 @@ public func packExample47(json: String): Array<Byte> {
 public class A47 <: MessageLite & TypedMessage<A47> & JsonSerializable & JsonDeserializable<A47> {
     var kind: RepeatedField<Int32/*Kind47*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind47*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind47*/>(kind)
@@ -2864,7 +2899,7 @@ public class A47 <: MessageLite & TypedMessage<A47> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -2886,7 +2921,7 @@ public class Person48 <: MessageLite & TypedMessage<Person48> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount48>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -2971,12 +3006,12 @@ public class Person48 <: MessageLite & TypedMessage<Person48> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -2994,7 +3029,7 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> & JsonSerializable &
     var phoneType: Int32/*PhoneType48*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType48*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -3055,8 +3090,8 @@ public class Phone48 <: MessageLite & TypedMessage<Phone48> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -3073,7 +3108,7 @@ public func packPhone48(json: String): Array<Byte> {
 public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> & JsonSerializable & JsonDeserializable<SocialAccount48> {
     private var account: SocialAccount48_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount48_Oneof_Account = SocialAccount48_Oneof_Account.None
     ) {
         this.account = account
@@ -3137,7 +3172,12 @@ public class SocialAccount48 <: MessageLite & TypedMessage<SocialAccount48> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -3219,7 +3259,7 @@ public func packExample48(json: String): Array<Byte> {
 public class A48 <: MessageLite & TypedMessage<A48> & JsonSerializable & JsonDeserializable<A48> {
     var kind: RepeatedField<Int32/*Kind48*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind48*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind48*/>(kind)
@@ -3274,7 +3314,7 @@ public class A48 <: MessageLite & TypedMessage<A48> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -3296,7 +3336,7 @@ public class Person49 <: MessageLite & TypedMessage<Person49> & JsonSerializable
     var socialAccounts: RepeatedMessage<SocialAccount49>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -3381,12 +3421,12 @@ public class Person49 <: MessageLite & TypedMessage<Person49> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -3404,7 +3444,7 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> & JsonSerializable &
     var phoneType: Int32/*PhoneType49*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType49*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -3465,8 +3505,8 @@ public class Phone49 <: MessageLite & TypedMessage<Phone49> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -3483,7 +3523,7 @@ public func packPhone49(json: String): Array<Byte> {
 public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> & JsonSerializable & JsonDeserializable<SocialAccount49> {
     private var account: SocialAccount49_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount49_Oneof_Account = SocialAccount49_Oneof_Account.None
     ) {
         this.account = account
@@ -3547,7 +3587,12 @@ public class SocialAccount49 <: MessageLite & TypedMessage<SocialAccount49> & Js
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -3629,7 +3674,7 @@ public func packExample49(json: String): Array<Byte> {
 public class A49 <: MessageLite & TypedMessage<A49> & JsonSerializable & JsonDeserializable<A49> {
     var kind: RepeatedField<Int32/*Kind49*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind49*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind49*/>(kind)
@@ -3684,7 +3729,7 @@ public class A49 <: MessageLite & TypedMessage<A49> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }
@@ -3706,7 +3751,7 @@ public class Person410 <: MessageLite & TypedMessage<Person410> & JsonSerializab
     var socialAccounts: RepeatedMessage<SocialAccount410>
     var associates: MapField<String, String>
 
-    public init(
+    init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = "",
@@ -3791,12 +3836,12 @@ public class Person410 <: MessageLite & TypedMessage<Person410> & JsonSerializab
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('id').writeValue(id)
-        w.writeName('email').writeValue(email)
-        w.writeName('phones').writeValue(phones.getRawData())
-        w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
-        w.writeName('associates').writeValue(associates.getRawData())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (id != 0) { w.writeName('id').writeValue(id) }
+        if (!email.isEmpty()) { w.writeName('email').writeValue(email) }
+        if (!phones.isEmpty()) { w.writeName('phones').writeValue(phones.getRawData()) }
+        if (!socialAccounts.isEmpty()) { w.writeName('socialAccounts').writeValue(socialAccounts.getRawData()) }
+        if (!associates.isEmpty()) { w.writeName('associates').writeValue(associates.getRawData()) }
         w.endObject()
     }
 }
@@ -3814,7 +3859,7 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> & JsonSerializable
     var phoneType: Int32/*PhoneType410*/
     var phoneNumber: String
 
-    public init(
+    init(
         phoneType!: Int32/*PhoneType410*/ = 0i32,
         phoneNumber!: String = ""
     ) {
@@ -3875,8 +3920,8 @@ public class Phone410 <: MessageLite & TypedMessage<Phone410> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(phoneType)
-        w.writeName('phoneNumber').writeValue(phoneNumber)
+        if (phoneType!=-1) { w.writeName('phoneType').writeValue(phoneType) }
+        if (!phoneNumber.isEmpty()) { w.writeName('phoneNumber').writeValue(phoneNumber) }
         w.endObject()
     }
 }
@@ -3893,7 +3938,7 @@ public func packPhone410(json: String): Array<Byte> {
 public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> & JsonSerializable & JsonDeserializable<SocialAccount410> {
     private var account: SocialAccount410_Oneof_Account
 
-    public init(
+    init(
         account!: SocialAccount410_Oneof_Account = SocialAccount410_Oneof_Account.None
     ) {
         this.account = account
@@ -3957,7 +4002,12 @@ public class SocialAccount410 <: MessageLite & TypedMessage<SocialAccount410> & 
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('account').writeValue(account)
+        match (account) {
+            case QQ(_v) => w.writeName('account').writeValue(account)
+            case WECHAT(_v) => w.writeName('account').writeValue(account)
+            case _ => ()
+        }
+
         w.endObject()
     }
 }
@@ -4039,7 +4089,7 @@ public func packExample410(json: String): Array<Byte> {
 public class A410 <: MessageLite & TypedMessage<A410> & JsonSerializable & JsonDeserializable<A410> {
     var kind: RepeatedField<Int32/*Kind410*/>
 
-    public init(
+    init(
         kind!: Array<Int32/*Kind410*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind410*/>(kind)
@@ -4094,7 +4144,7 @@ public class A410 <: MessageLite & TypedMessage<A410> & JsonSerializable & JsonD
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('kind').writeValue(kind.getRawData())
+        if (!kind.isEmpty()) { w.writeName('kind').writeValue(kind.getRawData()) }
         w.endObject()
     }
 }

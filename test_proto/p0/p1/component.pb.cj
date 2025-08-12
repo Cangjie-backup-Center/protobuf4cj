@@ -3,7 +3,7 @@ package p0.p1
 import std.collection.*
 import std.convert.*
 import stdx.encoding.json.stream.*
-////import ohos.ark_interop_macro.*
+//import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
 import protobuf.*
 
@@ -12,7 +12,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     var name: String
     var frequency: Int64
 
-    public init(
+    init(
         name!: String = "",
         frequency!: Int64 = 0
     ) {
@@ -73,8 +73,8 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('frequency').writeValue(frequency.toString())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (frequency != 0) { w.writeName('frequency').writeValue(frequency.toString()) }
         w.endObject()
     }
 }

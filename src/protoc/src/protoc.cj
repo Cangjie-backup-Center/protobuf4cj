@@ -639,7 +639,7 @@ func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, 
     let str = StringBuilder()
     for (field in fields where !field.hasOneofIndex) {
         let name = field.innerName
-        str.append("\n${' '*4*2}w.writeName('${name}').writeValue(")
+        str.append("\n${' '*4*2}if (${getFieldNoEmptyExpr(field)}) { w.writeName('${name}').writeValue(")
         str.append(
         match((field.label,field.type_)) {
             case (_,TYPE_MESSAGE) where field.typeName.startsWith("MapMessage<String") => "${name}.getRawData()"
@@ -652,11 +652,16 @@ func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, 
             case (_,TYPE_UINT64) => "${name}.toString()"
             case _ => "${name}"
         })
-        str.append(")")
+        str.append(") }")
     }
 
-    for ((name, _) in helper.oneofDecl) {
-        str.append("\n${' '*4*2}w.writeName('${name}').writeValue(${name})")
+    for ((name, ofields) in helper.oneofDecl) {
+        str.append("\n${' '*4*2}match (${name}) {\n")
+        for (field in ofields) {
+            str.append("${' '*4*3}case ${field.enumCaseName}(_v) => w.writeName('${name}').writeValue(${name})\n")
+        }
+        str.append("${' '*4*3}case _ => ()\n")
+        str.append("${' '*4*2}}\n")
     }
     """
     public func toJson(w: JsonWriter): Unit {

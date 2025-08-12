@@ -3,7 +3,7 @@ package p0
 import std.collection.*
 import std.convert.*
 import stdx.encoding.json.stream.*
-////import ohos.ark_interop_macro.*
+//import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
 import protobuf.*
 
@@ -11,7 +11,7 @@ import protobuf.*
 public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSerializable & JsonDeserializable<Example3_e31> {
     var url: String
 
-    public init(
+    init(
         url!: String = ""
     ) {
         this.url = url
@@ -66,7 +66,7 @@ public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSeri
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('url').writeValue(url)
+        if (!url.isEmpty()) { w.writeName('url').writeValue(url) }
         w.endObject()
     }
 }
@@ -88,7 +88,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
     var field7: UInt64
     var field8: RepeatedField<Int64>
 
-    public init(
+    init(
         field1!: BytesSlice = BytesSlice(),
         field4!: MapField<UInt64, Example3_e31> = MapField(),
         field5!: MapField<String, Example3_e31> = MapField(),
@@ -173,12 +173,12 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('field1').writeValue(field1)
-        w.writeName('field4').writeValue(field4)
-        w.writeName('field5').writeValue(field5.getRawData())
-        w.writeName('field6').writeValue(field6.toString())
-        w.writeName('field7').writeValue(field7.toString())
-        w.writeName('field8').writeValue(field8.getRawData())
+        if (!field1.isEmpty()) { w.writeName('field1').writeValue(field1) }
+        if (!field4.isEmpty()) { w.writeName('field4').writeValue(field4) }
+        if (!field5.isEmpty()) { w.writeName('field5').writeValue(field5.getRawData()) }
+        if (field6 != 0) { w.writeName('field6').writeValue(field6.toString()) }
+        if (field7 != 0) { w.writeName('field7').writeValue(field7.toString()) }
+        if (!field8.isEmpty()) { w.writeName('field8').writeValue(field8.getRawData()) }
         w.endObject()
     }
 }
@@ -195,7 +195,7 @@ public func packExample3(json: String): Array<Byte> {
 public class t1 <: MessageLite & TypedMessage<t1> & JsonSerializable & JsonDeserializable<t1> {
     var type_: Int64
 
-    public init(
+    init(
         type_!: Int64 = 0
     ) {
         this.type_ = type_
@@ -250,7 +250,7 @@ public class t1 <: MessageLite & TypedMessage<t1> & JsonSerializable & JsonDeser
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('type_').writeValue(type_.toString())
+        if (type_ != 0) { w.writeName('type_').writeValue(type_.toString()) }
         w.endObject()
     }
 }
@@ -267,7 +267,7 @@ public func packt1(json: String): Array<Byte> {
 public class t2 <: MessageLite & TypedMessage<t2> & JsonSerializable & JsonDeserializable<t2> {
     var type_: RepeatedField<Int64>
 
-    public init(
+    init(
         type_!: Array<Int64> = []
     ) {
         this.type_ = RepeatedField<Int64>(type_)
@@ -322,7 +322,7 @@ public class t2 <: MessageLite & TypedMessage<t2> & JsonSerializable & JsonDeser
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('type_').writeValue(type_.getRawData())
+        if (!type_.isEmpty()) { w.writeName('type_').writeValue(type_.getRawData()) }
         w.endObject()
     }
 }
@@ -339,7 +339,7 @@ public func packt2(json: String): Array<Byte> {
 public class t3 <: MessageLite & TypedMessage<t3> & JsonSerializable & JsonDeserializable<t3> {
     var type_: String
 
-    public init(
+    init(
         type_!: String = ""
     ) {
         this.type_ = type_
@@ -394,7 +394,7 @@ public class t3 <: MessageLite & TypedMessage<t3> & JsonSerializable & JsonDeser
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('type_').writeValue(type_)
+        if (!type_.isEmpty()) { w.writeName('type_').writeValue(type_) }
         w.endObject()
     }
 }
@@ -412,7 +412,7 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
     var type_: RepeatedField<String>
     var extend_: PbMessage<t3>
 
-    public init(
+    init(
         type_!: Array<String> = [],
         extend_!: Option<t3> = None
     ) {
@@ -473,8 +473,8 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('type_').writeValue(type_.getRawData())
-        w.writeName('extend_').writeValue(extend_)
+        if (!type_.isEmpty()) { w.writeName('type_').writeValue(type_.getRawData()) }
+        if (let Some(_v) <- extend_.nonEmptyData()) { w.writeName('extend_').writeValue(extend_) }
         w.endObject()
     }
 }

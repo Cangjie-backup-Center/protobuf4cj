@@ -25,12 +25,10 @@ done
 # 注释interop 便于 cjpm test
 pattern="@Interop\\[ArkTS\\] \\/\\*InteropJsonFunc\\*\\/"
 replacement="//&"
-pattern1="import ohos\.ark_interop_macro.*"
+pattern1="import ohos\.ark_interop"
 replacement1="//&"
-pattern2="import ohos\.ark_interop.*"
-replacement2="//&"
 find ./test_proto -type f -name "*.cj" | while read file; do
-  sed -i.bak -e "s|$pattern|$replacement|" -e "s|$pattern1|$replacement1|" -e "s|$pattern2|$replacement2|" "$file"
+  sed -i.bak -e "s|$pattern|$replacement|" -e "s|$pattern1|$replacement1|" "$file"
 done
 # 测试cj代码
 (cd test_proto && cjpm clean && cjpm test --show-all-output)

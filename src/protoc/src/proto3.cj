@@ -225,7 +225,7 @@ func genCodeMessageFieldInit(typeName: String, fields: RepeatedMessage<FieldDesc
     let append: (String) -> Unit = helper.outbuf.append
 
     /* init with named params */
-    append("\n    public init(")
+    append("\n    init(")
     var flag = false
     for (field in fields where !field.hasOneofIndex) {
         if (flag) { append(",\n") } else { flag = true; append("\n") }

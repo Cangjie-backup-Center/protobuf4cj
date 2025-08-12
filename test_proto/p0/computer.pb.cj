@@ -3,7 +3,7 @@ package p0
 import std.collection.*
 import std.convert.*
 import stdx.encoding.json.stream.*
-////import ohos.ark_interop_macro.*
+//import ohos.ark_interop_macro.*
 //import ohos.ark_interop.*
 import protobuf.*
 import p0.p1 as pkg_p0_p1
@@ -14,7 +14,7 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
     var name: String
     var cpu: PbMessage<pkg_p0_p1.CPU>
 
-    public init(
+    init(
         name!: String = "",
         cpu!: Option<pkg_p0_p1.CPU> = None
     ) {
@@ -75,8 +75,8 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('cpu').writeValue(cpu)
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (let Some(_v) <- cpu.nonEmptyData()) { w.writeName('cpu').writeValue(cpu) }
         w.endObject()
     }
 }
@@ -94,7 +94,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     var name: String
     var frequency: Int64
 
-    public init(
+    init(
         name!: String = "",
         frequency!: Int64 = 0
     ) {
@@ -155,8 +155,8 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(name)
-        w.writeName('frequency').writeValue(frequency.toString())
+        if (!name.isEmpty()) { w.writeName('name').writeValue(name) }
+        if (frequency != 0) { w.writeName('frequency').writeValue(frequency.toString()) }
         w.endObject()
     }
 }
