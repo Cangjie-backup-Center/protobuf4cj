@@ -7,6 +7,7 @@ import {t1} from './e3_pb'
 import {t2} from './e3_pb'
 import {t3} from './e3_pb'
 import {t4} from './e3_pb'
+import {t5} from './e3_pb'
 const cjLib: CustomLib = requireCJLib('libp0.so') as CustomLib
 export function unpackExample3_e31(bytes: ArrayBuffer): Example3_e31{
     return JSON.parse(cjLib.unpackExample3_e31(bytes),(key,value)=>{
@@ -77,6 +78,18 @@ export function unpackt4(bytes: ArrayBuffer): t4{
 }
 export function packt4(jsobj: t4): ArrayBuffer {
     return cjLib.packt4(JSON.stringify(jsobj,(key,value)=>{
+        return value
+    }))
+}
+export function unpackt5(bytes: ArrayBuffer): t5{
+    return JSON.parse(cjLib.unpackt5(bytes),(key,value)=>{
+        if(key=='field1'){return new Uint8Array(value)}
+        return value
+    }) as t5
+}
+export function packt5(jsobj: t5): ArrayBuffer {
+    return cjLib.packt5(JSON.stringify(jsobj,(key,value)=>{
+        if(key=='field1'){return Array.from(value)}
         return value
     }))
 }

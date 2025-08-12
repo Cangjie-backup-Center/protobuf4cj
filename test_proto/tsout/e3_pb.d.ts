@@ -127,3 +127,18 @@ export declare type t4 =  {
  * Use `create(t4Schema)` to create a new message.
  */
 
+/**
+ * @generated from message p0.t5
+ */
+export declare type t5 =  {
+  /**
+   * @generated from field: repeated bytes field1 = 1;
+   */
+  field1: Uint8Array[];
+};
+
+/**
+ * Describes the message p0.t5.
+ * Use `create(t5Schema)` to create a new message.
+ */
+

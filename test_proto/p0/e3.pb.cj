@@ -486,3 +486,75 @@ public func unpackt4(bytes: Array<Byte>): String {
 public func packt4(json: String): Array<Byte> {
     return Json2Message2Bytes<t4>(json)
 }
+
+//@InteropV2[ArkTS]
+public class t5 <: MessageLite & TypedMessage<t5> & JsonSerializable & JsonDeserializable<t5> {
+    var field1: RepeatedField<BytesSlice>
+
+    public init(
+        field1!: Array<Bytes> = []
+    ) {
+        this.field1 = RepeatedField<BytesSlice>(field1.size) { _i => BytesSlice(field1[_i]) }
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    protected func m_size(): Int64 {
+        var _x = 0
+        if (!field1.isEmpty()) { for (_i in field1) { _x += 1 + binSize(_i) } }
+        return _x
+    }
+
+    public func unpack(src: BytesReader): Unit {
+        while (!src.isEmpty()) {
+            let _x = src.parseTag();log1(_x)
+            match (_x[0]) {
+                case 1 => s_add(field1, src.parseBytesSlice())
+                case _ => m_unknown(src, _x)
+            }
+        }
+        markDirty()
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public func pack(out: BytesWriter): Unit {
+        let outappend=out.append
+        if (!field1.isEmpty()) { for (_i in field1) { outappend(10); out.packBin(_i) } }
+        m_unknown(out)
+    }
+
+    //@InteropV2[ArkTS,Invisible]
+    public static func fromBytes(src: BytesReader):t5 { let _x = t5(); _x.unpack(src); _x }
+    public static func fromJson(r: JsonReader): t5 {
+        var res = t5()
+        while (let Some(v) <- r.peek()) {
+            match (v) {
+                case BeginObject =>
+                    r.startObject()
+                    while (r.peek() != EndObject) {
+                        let n = r.readName()
+                        match (n) {
+                            case 'field1'=>let src:Array<Array<Byte>>=r.readValue();res.field1 = RepeatedField<BytesSlice>(src.size) { _i => BytesSlice(src[_i]) }
+                            case _ => ()
+                        }
+                    }
+                    r.endObject()
+                    break
+                case _ => throw Exception()
+            }
+        }
+        return res
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.startObject()
+        if (!field1.isEmpty()) { w.writeName('field1').writeValue(field1) }
+        w.endObject()
+    }
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func unpackt5(bytes: Array<Byte>): String {
+    return Bytes2Message2Json<t5>(bytes)
+}
+//@Interop[ArkTS] /*InteropJsonFunc*/
+public func packt5(json: String): Array<Byte> {
+    return Json2Message2Bytes<t5>(json)
+}

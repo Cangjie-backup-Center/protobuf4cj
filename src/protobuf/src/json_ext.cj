@@ -107,3 +107,23 @@ extend<T> PbMessage<T> <: JsonSerializable & JsonDeserializable<PbMessage<T>> wh
         }
     }
 }
+
+extend<T> RepeatedField<T> <: JsonSerializable & JsonDeserializable<RepeatedField<T>> where T <: JsonSerializable & JsonDeserializable<T> {
+    public static func fromJson(r: JsonReader): RepeatedField<T> {
+        let t = r.readValue<T>()
+        return RepeatedField<T>(t)
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.writeValue(getRawData())
+    }
+}
+
+extend<T> RepeatedMessage<T> <: JsonSerializable & JsonDeserializable<RepeatedMessage<T>> where T <: JsonSerializable & JsonDeserializable<T> {
+    public static func fromJson(r: JsonReader): RepeatedMessage<T> {
+        let t = r.readValue<T>()
+        return RepeatedMessage<T>(t)
+    }
+    public func toJson(w: JsonWriter): Unit {
+        w.writeValue(getRawData())
+    }
+}

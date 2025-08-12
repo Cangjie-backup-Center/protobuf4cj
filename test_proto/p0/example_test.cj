@@ -223,3 +223,27 @@ public func json9(): Unit {
     let json1 = Bytes2Message2Json<Computer>(bytes)
     @Assert(json,json1)
 }
+
+@Test
+public func json10(): Unit {
+    let pb = t5(
+        field1: [[9u8],[9u8]]
+    )
+    let bytes = pb.pack()
+
+    let buf = ByteBuffer()
+    let writer = JsonWriter(buf)
+    pb.toJson(writer)
+    writer.flush()
+    let json = readString(buf)
+
+    println(bytes)
+    println(json)
+
+    let bytes1 = Json2Message2Bytes<t5>(json)
+    println(bytes1)
+    @Assert(bytes,bytes1)
+
+    let json1 = Bytes2Message2Json<t5>(bytes)
+    @Assert(json,json1)
+}

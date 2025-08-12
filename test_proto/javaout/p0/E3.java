@@ -4243,6 +4243,539 @@ p0.E3.Example3.e31 defaultValue) {
 
   }
 
+  public interface t5OrBuilder extends
+      // @@protoc_insertion_point(interface_extends:p0.t5)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated bytes field1 = 1;</code>
+     * @return A list containing the field1.
+     */
+    java.util.List<com.google.protobuf.ByteString> getField1List();
+    /**
+     * <code>repeated bytes field1 = 1;</code>
+     * @return The count of field1.
+     */
+    int getField1Count();
+    /**
+     * <code>repeated bytes field1 = 1;</code>
+     * @param index The index of the element to return.
+     * @return The field1 at the given index.
+     */
+    com.google.protobuf.ByteString getField1(int index);
+  }
+  /**
+   * Protobuf type {@code p0.t5}
+   */
+  public static final class t5 extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:p0.t5)
+      t5OrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 30,
+        /* patch= */ 2,
+        /* suffix= */ "",
+        t5.class.getName());
+    }
+    // Use t5.newBuilder() to construct.
+    private t5(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private t5() {
+      field1_ = emptyList(com.google.protobuf.ByteString.class);
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return p0.E3.internal_static_p0_t5_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return p0.E3.internal_static_p0_t5_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              p0.E3.t5.class, p0.E3.t5.Builder.class);
+    }
+
+    public static final int FIELD1_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.Internal.ProtobufList<com.google.protobuf.ByteString> field1_ =
+        emptyList(com.google.protobuf.ByteString.class);
+    /**
+     * <code>repeated bytes field1 = 1;</code>
+     * @return A list containing the field1.
+     */
+    @java.lang.Override
+    public java.util.List<com.google.protobuf.ByteString>
+        getField1List() {
+      return field1_;
+    }
+    /**
+     * <code>repeated bytes field1 = 1;</code>
+     * @return The count of field1.
+     */
+    public int getField1Count() {
+      return field1_.size();
+    }
+    /**
+     * <code>repeated bytes field1 = 1;</code>
+     * @param index The index of the element to return.
+     * @return The field1 at the given index.
+     */
+    public com.google.protobuf.ByteString getField1(int index) {
+      return field1_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < field1_.size(); i++) {
+        output.writeBytes(1, field1_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < field1_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeBytesSizeNoTag(field1_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getField1List().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof p0.E3.t5)) {
+        return super.equals(obj);
+      }
+      p0.E3.t5 other = (p0.E3.t5) obj;
+
+      if (!getField1List()
+          .equals(other.getField1List())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getField1Count() > 0) {
+        hash = (37 * hash) + FIELD1_FIELD_NUMBER;
+        hash = (53 * hash) + getField1List().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static p0.E3.t5 parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static p0.E3.t5 parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static p0.E3.t5 parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static p0.E3.t5 parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static p0.E3.t5 parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static p0.E3.t5 parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static p0.E3.t5 parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static p0.E3.t5 parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static p0.E3.t5 parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static p0.E3.t5 parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static p0.E3.t5 parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static p0.E3.t5 parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(p0.E3.t5 prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code p0.t5}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:p0.t5)
+        p0.E3.t5OrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return p0.E3.internal_static_p0_t5_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return p0.E3.internal_static_p0_t5_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                p0.E3.t5.class, p0.E3.t5.Builder.class);
+      }
+
+      // Construct using p0.E3.t5.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        field1_ = emptyList(com.google.protobuf.ByteString.class);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return p0.E3.internal_static_p0_t5_descriptor;
+      }
+
+      @java.lang.Override
+      public p0.E3.t5 getDefaultInstanceForType() {
+        return p0.E3.t5.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public p0.E3.t5 build() {
+        p0.E3.t5 result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public p0.E3.t5 buildPartial() {
+        p0.E3.t5 result = new p0.E3.t5(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(p0.E3.t5 result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          field1_.makeImmutable();
+          result.field1_ = field1_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof p0.E3.t5) {
+          return mergeFrom((p0.E3.t5)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(p0.E3.t5 other) {
+        if (other == p0.E3.t5.getDefaultInstance()) return this;
+        if (!other.field1_.isEmpty()) {
+          if (field1_.isEmpty()) {
+            field1_ = other.field1_;
+            field1_.makeImmutable();
+            bitField0_ |= 0x00000001;
+          } else {
+            ensureField1IsMutable();
+            field1_.addAll(other.field1_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                com.google.protobuf.ByteString v = input.readBytes();
+                ensureField1IsMutable();
+                field1_.add(v);
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.Internal.ProtobufList<com.google.protobuf.ByteString> field1_ = emptyList(com.google.protobuf.ByteString.class);
+      private void ensureField1IsMutable() {
+        if (!field1_.isModifiable()) {
+          field1_ = makeMutableCopy(field1_);
+        }
+        bitField0_ |= 0x00000001;
+      }
+      /**
+       * <code>repeated bytes field1 = 1;</code>
+       * @return A list containing the field1.
+       */
+      public java.util.List<com.google.protobuf.ByteString>
+          getField1List() {
+        field1_.makeImmutable();
+        return field1_;
+      }
+      /**
+       * <code>repeated bytes field1 = 1;</code>
+       * @return The count of field1.
+       */
+      public int getField1Count() {
+        return field1_.size();
+      }
+      /**
+       * <code>repeated bytes field1 = 1;</code>
+       * @param index The index of the element to return.
+       * @return The field1 at the given index.
+       */
+      public com.google.protobuf.ByteString getField1(int index) {
+        return field1_.get(index);
+      }
+      /**
+       * <code>repeated bytes field1 = 1;</code>
+       * @param index The index to set the value at.
+       * @param value The field1 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setField1(
+          int index, com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureField1IsMutable();
+        field1_.set(index, value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated bytes field1 = 1;</code>
+       * @param value The field1 to add.
+       * @return This builder for chaining.
+       */
+      public Builder addField1(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureField1IsMutable();
+        field1_.add(value);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated bytes field1 = 1;</code>
+       * @param values The field1 to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllField1(
+          java.lang.Iterable<? extends com.google.protobuf.ByteString> values) {
+        ensureField1IsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, field1_);
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated bytes field1 = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearField1() {
+        field1_ = emptyList(com.google.protobuf.ByteString.class);
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:p0.t5)
+    }
+
+    // @@protoc_insertion_point(class_scope:p0.t5)
+    private static final p0.E3.t5 DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new p0.E3.t5();
+    }
+
+    public static p0.E3.t5 getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<t5>
+        PARSER = new com.google.protobuf.AbstractParser<t5>() {
+      @java.lang.Override
+      public t5 parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<t5> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<t5> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public p0.E3.t5 getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_p0_Example3_descriptor;
   private static final 
@@ -4283,6 +4816,11 @@ p0.E3.Example3.e31 defaultValue) {
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_p0_t4_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_p0_t5_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_p0_t5_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -4302,7 +4840,8 @@ p0.E3.Example3.e31 defaultValue) {
       "ey\030\001 \001(\t\022\037\n\005value\030\002 \001(\0132\020.p0.Example3.e3" +
       "1:\0028\001\"\022\n\002t1\022\014\n\004type\030\001 \001(\003\"\022\n\002t2\022\014\n\004type\030" +
       "\001 \003(\003\"\022\n\002t3\022\014\n\004type\030\001 \001(\t\"*\n\002t4\022\014\n\004type\030" +
-      "\001 \003(\t\022\026\n\006extend\030\002 \001(\0132\006.p0.t3b\006proto3"
+      "\001 \003(\t\022\026\n\006extend\030\002 \001(\0132\006.p0.t3\"\024\n\002t5\022\016\n\006f" +
+      "ield1\030\001 \003(\014b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -4356,6 +4895,12 @@ p0.E3.Example3.e31 defaultValue) {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_p0_t4_descriptor,
         new java.lang.String[] { "Type", "Extend", });
+    internal_static_p0_t5_descriptor =
+      getDescriptor().getMessageTypes().get(5);
+    internal_static_p0_t5_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_p0_t5_descriptor,
+        new java.lang.String[] { "Field1", });
     descriptor.resolveAllFeaturesImmutable();
   }
 

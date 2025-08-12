@@ -25,3 +25,6 @@ message t4{
   repeated string type = 1;
   t3 extend = 2;
 }
+message t5{
+  repeated bytes field1 = 1;
+}
