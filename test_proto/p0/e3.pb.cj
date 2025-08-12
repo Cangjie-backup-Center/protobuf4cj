@@ -26,7 +26,7 @@ public class Example3_e31 <: MessageLite & TypedMessage<Example3_e31> & JsonSeri
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => url = src.parseString()
                 case _ => m_unknown(src, _x)
@@ -118,7 +118,7 @@ public class Example3 <: MessageLite & TypedMessage<Example3> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => field1 = src.parseBytesSlice()
                 case 3 => let _s = subReader(src); var _k = UInt64(0); var _v = Example3_e31(); while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseUInt64() case 2 => _v.unpack(subReader(_s)) case _ => throw ParseValueExecption("map") } }; s_add(field4, _k, _v)
@@ -210,7 +210,7 @@ public class t1 <: MessageLite & TypedMessage<t1> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => type_ = src.parseInt64()
                 case _ => m_unknown(src, _x)
@@ -282,7 +282,7 @@ public class t2 <: MessageLite & TypedMessage<t2> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(type_, _s.parseInt64()) } } else { s_add(type_, src.parseInt64()) }
                 case _ => m_unknown(src, _x)
@@ -354,7 +354,7 @@ public class t3 <: MessageLite & TypedMessage<t3> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => type_ = src.parseString()
                 case _ => m_unknown(src, _x)
@@ -430,7 +430,7 @@ public class t4 <: MessageLite & TypedMessage<t4> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => s_add(type_, src.parseString())
                 case 2 => extend_.getOrDefault(this).unpack(subReader(src))
@@ -506,7 +506,7 @@ public class t5 <: MessageLite & TypedMessage<t5> & JsonSerializable & JsonDeser
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => s_add(field1, src.parseBytesSlice())
                 case _ => m_unknown(src, _x)

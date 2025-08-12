@@ -46,7 +46,7 @@ public class Person31 <: MessageLite & TypedMessage<Person31> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -142,7 +142,7 @@ public class Phone31 <: MessageLite & TypedMessage<Phone31> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -222,7 +222,7 @@ public class SocialAccount31 <: MessageLite & TypedMessage<SocialAccount31> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount31_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount31_Oneof_Account.WECHAT(src.parseString())
@@ -369,7 +369,7 @@ public class A31 <: MessageLite & TypedMessage<A31> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -461,7 +461,7 @@ public class Person32 <: MessageLite & TypedMessage<Person32> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -557,7 +557,7 @@ public class Phone32 <: MessageLite & TypedMessage<Phone32> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -637,7 +637,7 @@ public class SocialAccount32 <: MessageLite & TypedMessage<SocialAccount32> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount32_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount32_Oneof_Account.WECHAT(src.parseString())
@@ -784,7 +784,7 @@ public class A32 <: MessageLite & TypedMessage<A32> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -876,7 +876,7 @@ public class Person33 <: MessageLite & TypedMessage<Person33> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -972,7 +972,7 @@ public class Phone33 <: MessageLite & TypedMessage<Phone33> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -1052,7 +1052,7 @@ public class SocialAccount33 <: MessageLite & TypedMessage<SocialAccount33> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount33_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount33_Oneof_Account.WECHAT(src.parseString())
@@ -1199,7 +1199,7 @@ public class A33 <: MessageLite & TypedMessage<A33> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -1291,7 +1291,7 @@ public class Person34 <: MessageLite & TypedMessage<Person34> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -1387,7 +1387,7 @@ public class Phone34 <: MessageLite & TypedMessage<Phone34> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -1467,7 +1467,7 @@ public class SocialAccount34 <: MessageLite & TypedMessage<SocialAccount34> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount34_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount34_Oneof_Account.WECHAT(src.parseString())
@@ -1614,7 +1614,7 @@ public class A34 <: MessageLite & TypedMessage<A34> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -1706,7 +1706,7 @@ public class Person35 <: MessageLite & TypedMessage<Person35> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -1802,7 +1802,7 @@ public class Phone35 <: MessageLite & TypedMessage<Phone35> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -1882,7 +1882,7 @@ public class SocialAccount35 <: MessageLite & TypedMessage<SocialAccount35> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount35_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount35_Oneof_Account.WECHAT(src.parseString())
@@ -2029,7 +2029,7 @@ public class A35 <: MessageLite & TypedMessage<A35> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -2121,7 +2121,7 @@ public class Person36 <: MessageLite & TypedMessage<Person36> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -2217,7 +2217,7 @@ public class Phone36 <: MessageLite & TypedMessage<Phone36> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -2297,7 +2297,7 @@ public class SocialAccount36 <: MessageLite & TypedMessage<SocialAccount36> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount36_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount36_Oneof_Account.WECHAT(src.parseString())
@@ -2444,7 +2444,7 @@ public class A36 <: MessageLite & TypedMessage<A36> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -2536,7 +2536,7 @@ public class Person37 <: MessageLite & TypedMessage<Person37> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -2632,7 +2632,7 @@ public class Phone37 <: MessageLite & TypedMessage<Phone37> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -2712,7 +2712,7 @@ public class SocialAccount37 <: MessageLite & TypedMessage<SocialAccount37> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount37_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount37_Oneof_Account.WECHAT(src.parseString())
@@ -2859,7 +2859,7 @@ public class A37 <: MessageLite & TypedMessage<A37> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -2951,7 +2951,7 @@ public class Person38 <: MessageLite & TypedMessage<Person38> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -3047,7 +3047,7 @@ public class Phone38 <: MessageLite & TypedMessage<Phone38> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -3127,7 +3127,7 @@ public class SocialAccount38 <: MessageLite & TypedMessage<SocialAccount38> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount38_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount38_Oneof_Account.WECHAT(src.parseString())
@@ -3274,7 +3274,7 @@ public class A38 <: MessageLite & TypedMessage<A38> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -3366,7 +3366,7 @@ public class Person39 <: MessageLite & TypedMessage<Person39> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -3462,7 +3462,7 @@ public class Phone39 <: MessageLite & TypedMessage<Phone39> & JsonSerializable &
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -3542,7 +3542,7 @@ public class SocialAccount39 <: MessageLite & TypedMessage<SocialAccount39> & Js
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount39_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount39_Oneof_Account.WECHAT(src.parseString())
@@ -3689,7 +3689,7 @@ public class A39 <: MessageLite & TypedMessage<A39> & JsonSerializable & JsonDes
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)
@@ -3781,7 +3781,7 @@ public class Person310 <: MessageLite & TypedMessage<Person310> & JsonSerializab
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => name = src.parseString()
                 case 2 => id = src.parseInt32()
@@ -3877,7 +3877,7 @@ public class Phone310 <: MessageLite & TypedMessage<Phone310> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => phoneType = (src.parseInt32())
                 case 2 => phoneNumber = src.parseString()
@@ -3957,7 +3957,7 @@ public class SocialAccount310 <: MessageLite & TypedMessage<SocialAccount310> & 
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => account = SocialAccount310_Oneof_Account.QQ(src.parseString())
                 case 2 => account = SocialAccount310_Oneof_Account.WECHAT(src.parseString())
@@ -4104,7 +4104,7 @@ public class A310 <: MessageLite & TypedMessage<A310> & JsonSerializable & JsonD
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => if (_x[1] == PREFIXED) { let _s = subReader(src); while (!_s.isEmpty()) { s_add(kind, (_s.parseInt32())) } } else { s_add(kind, (src.parseInt32())) }
                 case _ => m_unknown(src, _x)

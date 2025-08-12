@@ -54,7 +54,7 @@ public class Example2 <: MessageLite & TypedMessage<Example2> & JsonSerializable
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
-            let _x = src.parseTag();log1(_x)
+            let _x = src.parseTag()
             match (_x[0]) {
                 case 1 => field1 = src.parseString()
                 case 2 => field2 = (src.parseInt32())

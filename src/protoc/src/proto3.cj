@@ -264,7 +264,7 @@ func genCodeMessageFieldUnpack(typeName: String, fields: RepeatedMessage<FieldDe
     append("\n")
     append("    public func unpack(src: BytesReader): Unit {\n")
     append("        while (!src.isEmpty()) {\n")
-    append("            let _x = src.parseTag();log1(_x)\n")
+    append("            let _x = src.parseTag()\n")
     append("            match (_x[0]) {\n")
 
     for (field in fields where !field.hasOneofIndex) {
