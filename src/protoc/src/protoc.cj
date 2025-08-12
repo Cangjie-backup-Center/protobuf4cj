@@ -236,8 +236,7 @@ import { CustomLib } from 'libark_interop_api.so'/*package:${package_}*/
     func calcOneofDecl(decls: RepeatedMessage<OneofDescriptorProto>, fields: RepeatedMessage<FieldDescriptorProto>) {
         oneofDecl.clear()
         for (decl in decls) {
-            decl.name = lowerCamelCase(decl.name)
-            oneofDecl.add((decl.name, RepeatedMessage<FieldDescriptorProto>()))
+            oneofDecl.add((decl.innerName, RepeatedMessage<FieldDescriptorProto>()))
         }
         for (field in fields where field.hasOneofIndex) {
             oneofDecl[Int64(field.oneofIndex)][1].append(field)
@@ -590,7 +589,7 @@ func getImplIterfaceApi(typeName: String) {
 func getFromJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper):String {
     let str = StringBuilder()
     for (field in fields where !field.hasOneofIndex) {
-        let name = field.propName
+        let name = field.innerName
         str.append("\n${' '*4*7}case '${name}'=>")
         str.append(
         match((field.label,field.type_)) {
@@ -605,8 +604,8 @@ func getFromJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>
             case (_,TYPE_UINT64) => "res.${name}=UInt64.parse(r.readValue<String>())"
             case (_,TYPE_BYTES) => "res.${name}=RoArray(r.readValue<Array<UInt8>>())"
             case (_,TYPE_MESSAGE) where field.typeName.endsWith(">") => "res.${name} = r.readValue<${field.typeName}>()"
-            case (_,TYPE_MESSAGE) => "res.p_${field.name} = PbMessage(r.readValue<${field.shortTypeName}>())"
-            case _ => "res.p_${field.name} = r.readValue<${typeConvert(field)}>()"
+            case (_,TYPE_MESSAGE) => "res.${field.innerName} = PbMessage(r.readValue<${field.shortTypeName}>())"
+            case _ => "res.${field.innerName} = r.readValue<${typeConvert(field)}>()"
         })
     }
 
@@ -639,7 +638,7 @@ func getFromJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>
 func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper):String {
     let str = StringBuilder()
     for (field in fields where !field.hasOneofIndex) {
-        let name = field.propName
+        let name = field.innerName
         str.append("\n${' '*4*2}w.writeName('${name}').writeValue(")
         str.append(
         match((field.label,field.type_)) {
@@ -651,7 +650,7 @@ func getToJson(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, 
             case (LABEL_REPEATED,_)=>"${name}.getRawData()"
             case (_,TYPE_INT64) => "${name}.toString()"
             case (_,TYPE_UINT64) => "${name}.toString()"
-            case _ => "p_${field.name}"
+            case _ => "${name}"
         })
         str.append(")")
     }

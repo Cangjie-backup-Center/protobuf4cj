@@ -9,52 +9,36 @@ import protobuf.*
 
 //@InteropV2[ArkTS]
 public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable & JsonDeserializable<Person1> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
+    var name: String
+    var id: Int32
+    var email: String
 
     public init(
         name!: String = "",
         id!: Int32 = Int32(0),
         email!: String = ""
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
-        m_init()
+        this.name = name
+        this.id = id
+        this.email = email
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -64,9 +48,9 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         m_unknown(out)
     }
 
@@ -81,9 +65,9 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -96,9 +80,9 @@ public class Person1 <: MessageLite & TypedMessage<Person1> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.endObject()
     }
 }

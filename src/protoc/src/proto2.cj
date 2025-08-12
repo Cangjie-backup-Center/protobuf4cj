@@ -52,55 +52,6 @@ func getFieldVarInitSrc2(field: FieldDescriptorProto) {
     }
 }
 
-/* field is not empty expr */
-func getFieldNoEmptyExpr2(field: FieldDescriptorProto) {
-    if (field.label == LABEL_REPEATED) {
-        return "!${field.propName}.isEmpty()"
-    }
-
-    if (field.type_ == TYPE_MESSAGE) {
-        return "let Some(_v) <- p_${field.name}.data"
-    }
-
-    return "let Some(_v) <- p_${field.name}"
-}
-
-/* field clear expr */
-func getFieldClearExpr2(field: FieldDescriptorProto) {
-    if (field.label == LABEL_REPEATED) {
-        return "${field.propName}.clear()"
-    }
-
-    if (field.type_ == TYPE_MESSAGE) {
-        return "p_${field.name}.removeFrom(this)"
-    }
-
-    return "p_${field.name} = None"
-}
-
-/* field size expr */
-func getFieldSizeExpr2(field: FieldDescriptorProto) {
-    if (field.label == LABEL_REPEATED) {
-        return getFieldSizeExpr(field)
-    }
-
-    return "_x += ${tagSize(UInt32(field.number))} + " + namedSize("_v", field)
-}
-
-/* field hashCode expr */
-func getFieldHashExpr2(field: FieldDescriptorProto) {
-    if (field.label == LABEL_REPEATED) {
-        return "_x.write(${field.propName}.hashCode())"
-    }
-
-    let arg = match (field.type_) {
-        case TYPE_BYTES | TYPE_STRING | TYPE_MESSAGE | TYPE_ENUM => "_v.hashCode()"
-        case _ => "_v"
-    }
-
-    return "_x.write(${arg})"
-}
-
 /* field unpack expr */
 func getFieldUnpackExpr2(field: FieldDescriptorProto) {
     if (field.label == LABEL_REPEATED) {
@@ -208,223 +159,6 @@ func genCodeMessageFieldInit2(typeName: String, fields: RepeatedMessage<FieldDes
     append("    }\n")
 }
 
-/* message props define */
-func genCodeMessageFieldProps2(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    // normal field props
-    for (field in fields where !field.hasOneofIndex && field.label != LABEL_REPEATED) {
-        let uName = titleCase(field.name)
-        let pName = "p_${field.name}"
-
-        append("\n")
-        if (field.type_ == TYPE_MESSAGE) {
-            append("    public func clear${uName}() { ${pName}.removeFrom(this); markDirty() }\n")
-            append("    public prop has${uName}: Bool { get() { isPresent(${pName}.data) } }\n")
-            append("    public mut prop ${field.propName}: ${field.typeName} { get() { ${pName}.data.getOrThrow() } set(_v) { ${pName}.set(this, _v); markDirty() } }\n")
-        } else {
-            append("    public func clear${uName}() { ${pName} = None; markDirty() }\n")
-            append("    public prop has${uName}: Bool { get() { isPresent(${pName}) } }\n")
-            append("    public mut prop ${field.propName}: ${typeConvert(field)} { ${getFieldPropVarExpr2(field)} }\n")
-        }
-    }
-
-    // oneof field props
-    for ((name, ofields) in helper.oneofDecl) {
-        append("\n")
-        append("    public mut prop ${getMessagePropName(name)}: ${typeName}_Oneof_${titleCase(name)} { get() { p_${name} } set(_v) { m_assign(p_${name}, _v); p_${name} = _v; markDirty() } }\n")
-        for (field in ofields) {
-            append("\n")
-            append("    public prop has${titleCase(field.name)}: Bool { get() { match(p_${name}) { case ${enumCase(field.name)}(_) => true case _ => false } } }\n")
-            append("    public mut prop ${field.propName}: ${typeConvert(field)} { get() { ${getFieldOneofPropGetExpr(name, field)} } set(_v) { ${getFieldOneofPropSetExpr(typeName, name, field)} } }\n")
-        }
-    }
-}
-
-/* message m_size */
-func genCodeMessageFieldSize2(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("    protected func m_size(): Int64 {\n")
-    append("        var _x = 0\n")
-
-    /* normal fields size */
-    for (field in fields where !field.hasOneofIndex) {
-        append("        if (${getFieldNoEmptyExpr2(field)}) { ${getFieldSizeExpr2(field)} }\n")
-    }
-
-    /* oneof fields size */
-    for ((name, ofields) in helper.oneofDecl) {
-        append("        match (p_${name}) {\n")
-        for (field in ofields) {
-            append("            case ${enumCase(field.name)}(_v) => _x += ${tagSize(UInt32(field.number))} + ${namedSize("_v", field)}\n")
-        }
-        append("            case _ => ()\n        }\n")
-    }
-
-    append("        return _x\n")
-    append("    }\n")
-}
-
-/* message m_hashCode */
-func genCodeMessageFieldHash2(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("    protected func m_hashCode(): Int64 {\n")
-    append("        var _x = DefaultHasher()\n")
-
-    /* normal fields hashCode */
-    for (field in fields where !field.hasOneofIndex) {
-        append("        if (${getFieldNoEmptyExpr2(field)}) { ${getFieldHashExpr2(field)} }\n")
-    }
-
-    /* oneof fields hashCode */
-    for ((name, ofields) in helper.oneofDecl) {
-        append("        if (!p_${name}.isEmpty()) { _x.write(p_${name}.hashCode()) }\n")
-    }
-
-    append("        return _x.finish()\n")
-    append("    }\n")
-}
-
-/* message m_isEmpty */
-func genCodeMessageFieldIsEmpty2(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper) {
-    let append: (String) -> Unit = helper.outbuf.append
-    let sepOut = LineSepOut(helper.outbuf, sep: " &&", sn: 8)
-
-    append("\n")
-    append("    protected func m_isEmpty(): Bool {\n")
-
-    /* normal fields */
-    for (field in fields where !field.hasOneofIndex) {
-        sepOut.append(match {
-            case field.label == LABEL_REPEATED => "${field.propName}.isEmpty()"
-            case field.type_ == TYPE_MESSAGE => "isNone(p_${field.name}.data)"
-            case _ => "isNone(p_${field.name})"
-        })
-    }
-
-    /* oneof fields */
-    for ((name, _) in helper.oneofDecl) {
-        sepOut.append("p_${name}.isEmpty()")
-    }
-
-    append("\n")
-    append("    }\n")
-}
-
-/* message m_clear */
-func genCodeMessageFieldClear2(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("    protected func m_clear(): Unit {\n")
-
-    /* normal fields */
-    for (field in fields where !field.hasOneofIndex) {
-        append("        ${getFieldClearExpr2(field)}\n")
-    }
-
-    /* oneof fields */
-    for ((name, _) in helper.oneofDecl) {
-        append("        m_assign(p_${name}); p_${name} = None\n")
-    }
-
-    append("    }\n")
-}
-
-/* message == != */
-func genCodeMessageFieldEquat2(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper) {
-    let append: (String) -> Unit = helper.outbuf.append
-    let sepOut = LineSepOut(helper.outbuf, sep: " &&", sn: 8)
-
-    append("\n")
-    append("    public operator func !=(src: ${typeName}): Bool { !(this == src) }\n")
-    append("    public operator func ==(src: ${typeName}): Bool {\n")
-    /* common pre compare */
-    sepOut.append("hashCode() == src.hashCode() && size == src.size && unknownFields == src.unknownFields")
-
-    /* normal fields */
-    for (field in fields where !field.hasOneofIndex) {
-        sepOut.append(match {
-            case field.label == LABEL_REPEATED => "${field.propName} == src.${field.propName}"
-            case field.type_ == TYPE_MESSAGE => "p_${field.name}.data == src.p_${field.name}.data"
-            case _ => "p_${field.name} == src.p_${field.name}"
-        })
-    }
-
-    /* oneof fields */
-    for ((name, _) in helper.oneofDecl) {
-        sepOut.append("p_${name} == src.p_${name}")
-    }
-
-    append("\n")
-    append("    }\n")
-}
-
-/* message mergeFrom */
-func genCodeMessageFieldMergeFrom2(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("    public func mergeFrom(src: ${typeName}): Unit {\n")
-
-    /* normal fields hashCode */
-    for (field in fields where !field.hasOneofIndex) {
-        if (field.label == LABEL_REPEATED) {
-            let name = field.propName
-            let mergeFunc = if (field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">")) { "putAll" } else { "appendAll" }
-            append("        if (!src.${name}.isEmpty()) { ${name}.${mergeFunc}(src.${name}) }\n")
-        } else if (field.type_ == TYPE_MESSAGE) {
-            append("        if (let Some(_v) <- src.p_${field.name}.data) { p_${field.name}.getOrDefault(this).mergeFrom(_v) }\n")
-        } else {
-            append("        if (let Some(_v) <- src.p_${field.name}) { p_${field.name} = _v }\n")
-        }
-    }
-
-    /* oneof fields hashCode */
-    for ((name, ofields) in helper.oneofDecl) {
-        append("        if (!src.p_${name}.isEmpty()) { ${getMessagePropName(name)} = src.p_${name}.clone() }\n")
-    }
-
-    append("        if (!src.unknownFields.isEmpty()) { unknownFields.appendAll(src.unknownFields) }\n")
-    append("        markDirty()\n")
-    append("    }\n")
-}
-
-/* message copyFrom */
-func genCodeMessageFieldCopyFrom2(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("    public func copyFrom(src: ${typeName}): ${typeName} {\n")
-
-    /* normal fields */
-    for (field in fields where !field.hasOneofIndex) {
-        let name = field.propName
-        let pName = "p_${field.name}"
-
-        if (field.label == LABEL_REPEATED) {
-            append("        ${name}.copyFrom(src.${name})\n")
-        } else if (field.type_ == TYPE_MESSAGE) {
-            append("        ${pName}.copyFrom(this, src.${pName}.data)\n")
-        } else {
-            append("        ${pName} = src.${pName}\n")
-        }
-    }
-
-    /* oneof fields */
-    for ((name, _) in helper.oneofDecl) {
-        append("        m_assign(p_${name}); p_${name} = m_init(src.p_${name}.clone())\n")
-    }
-
-    append("        m_innerCopyFrom(src)\n")
-    append("        return this\n")
-    append("    }\n")
-}
-
 /* message unpack */
 func genCodeMessageFieldUnpack2(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
     let append: (String) -> Unit = helper.outbuf.append
@@ -452,25 +186,6 @@ func genCodeMessageFieldUnpack2(typeName: String, fields: RepeatedMessage<FieldD
     append("    }\n")
 }
 
-/* message check */
-func genCodeMessageFieldCheck2(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("    public func check(): Unit /* throws RequiredFieldNotSetException */ {\n")
-
-    for (field in fields where !field.hasOneofIndex && field.label == LABEL_REQUIRED && field.hasDefaultValue == false) {
-        let empty = if (field.type_ == TYPE_MESSAGE) {
-            "isNone(p_${field.name}.data)"
-        } else {
-            "isNone(p_${field.name})"
-        }
-        append("        if (${empty}) { throw RequiredFieldNotSetException(\"${field.name}\") }\n")
-    }
-
-    append("    }\n")
-}
-
 /* message pack */
 func genCodeMessageFieldPack2(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
     let append: (String) -> Unit = helper.outbuf.append
@@ -484,7 +199,7 @@ func genCodeMessageFieldPack2(fields: RepeatedMessage<FieldDescriptorProto>, hel
         if (field.label == LABEL_REPEATED) {
             append("        if (!${field.propName}.isEmpty()) { ${getFieldPackExpr(field)} }\n")
         } else {
-            append("        if (${getFieldNoEmptyExpr2(field)}) { ${namedPack("_v", field)} }\n")
+            append("        if (${(field)}) { ${namedPack("_v", field)} }\n")
         }
     }
 
@@ -500,60 +215,6 @@ func genCodeMessageFieldPack2(fields: RepeatedMessage<FieldDescriptorProto>, hel
     append("    }\n")
 }
 
-/* message toString */
-func genCodeMessageFieldToString2(fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("    public func toString(): String {\n")
-    append("        var _x = StructPrinter()\n")
-
-    for (field in fields where !field.hasOneofIndex) {
-        if (field.label == LABEL_REPEATED) {
-            let name = field.propName
-            append("        if (!${name}.isEmpty()) { _x.append(\"${field.name}\", ${name}) }\n")
-        } else {
-            append("        if (${getFieldNoEmptyExpr2(field)}) { _x.append(\"${field.name}\", _v) }\n")
-        }
-    }
-
-    for ((name, ofields) in helper.oneofDecl) {
-        append("        if (!p_${name}.isEmpty()) { _x.append(p_${name}.which(), p_${name}) }\n")
-    }
-
-    append("        return _x.done().toString()\n")
-    append("    }\n")
-}
-
-/* message builder */
-func genCodeMessageBuilder2(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
-    let append: (String) -> Unit = helper.outbuf.append
-
-    append("\n")
-    append("public class ${typeName}__Builder {\n")
-
-    for (field in fields where !field.hasOneofIndex) {
-        let pName = field.propName
-        let type_ = match {
-            case field.type_ == TYPE_MESSAGE && field.typeName.endsWith(">") => "Array<(${field.typeName[field.typeName.indexOf("<").getOrThrow() + 1 .. field.typeName.size - 1]})>"
-            case field.label == LABEL_REPEATED && field.type_ == TYPE_BYTES => "Array<Bytes>"
-            case field.label == LABEL_REPEATED => "Array<${typeConvert(field)}>"
-            case _ => "${typeConvert(field)}"
-        }
-        append("    public var ${pName}: ${getFieldVarDefault2(field)}\n")
-        append("    public func set${titleCase(field.name)}(${pName}: ${type_}) { this.${pName} = ${pName}; return this }\n\n")
-    }
-
-    for ((name, _) in helper.oneofDecl) {
-        let pName = getMessagePropName(name)
-        let type_ = "${typeName}_Oneof_${titleCase(name)}"
-        append("    public var ${pName} = ${type_}.None\n")
-        append("    public func set${titleCase(name)}(${pName}: ${type_}) { this.${pName} = ${pName}; return this }\n\n")
-    }
-
-    append("    public func build() { ${typeName}(this) }\n")
-    append("}\n")
-}
 
 /* gen proto2 message codes */
 func genCodeMessageField2(typeName: String, fields: RepeatedMessage<FieldDescriptorProto>, helper: GenCodeHelper): Unit {
@@ -566,7 +227,7 @@ func genCodeMessageField2(typeName: String, fields: RepeatedMessage<FieldDescrip
     genCodeMessageFieldInit2(typeName, fields, helper)
 
     // props define
-    genCodeMessageFieldProps2(typeName, fields, helper)
+    // genCodeMessageFieldProps2(typeName, fields, helper)
 
     // func m_size
     // genCodeMessageFieldSize2(fields, helper)
@@ -596,7 +257,7 @@ func genCodeMessageField2(typeName: String, fields: RepeatedMessage<FieldDescrip
     genCodeMessageFieldUnpack2(typeName, fields, helper)
 
     // func check
-    genCodeMessageFieldCheck2(fields, helper)
+    // genCodeMessageFieldCheck2(fields, helper)
 
     // func pack
     genCodeMessageFieldPack2(fields, helper)

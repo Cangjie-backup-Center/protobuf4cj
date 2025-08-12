@@ -190,6 +190,7 @@ public func json8(): Unit {
     println(bytes)
     println(json)
 
+    let bytes1 = Json2Message2Bytes<Computer>(json)
     @Assert(json,Bytes2Message2Json<Computer>(bytes))
-    @Assert(bytes,Json2Message2Bytes<Computer>(json))
+    @Assert(bytes,bytes1)
 }

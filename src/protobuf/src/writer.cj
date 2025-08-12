@@ -162,13 +162,15 @@ public interface BytesWriter {
         packVarint(val.size)
         appendBytes(unsafe { val.rawData() })
     }
+
+    prop data:Array<UInt8>
 }
 
 public class SimpleWriter <: BytesWriter {
     public var offset = 0               /* curren write position */
 
     public SimpleWriter(
-        public let data: Bytes          /* data's buffer */
+        public let data_: Bytes          /* data's buffer */
     ) { }
 
     public init() {
@@ -181,17 +183,49 @@ public class SimpleWriter <: BytesWriter {
 
     /* reset offset to `0` */
     public func clear() { offset = 0 }
-    public func isFull() { offset >= data.size }
+    public func isFull() { offset >= data_.size }
 
     @OverflowWrapping
     public func append(val: Byte) {
-        data[offset] = val
+        data_[offset] = val
         offset++
     }
 
     @OverflowWrapping
     public func appendBytes(val: Bytes) {
-        val.copyTo(data, 0, offset, val.size)
+        val.copyTo(data_, 0, offset, val.size)
         offset += val.size
+    }
+
+    public prop data:Array<UInt8>{
+        get(){data_}
+    }
+}
+
+public class ArrayListWriter <: BytesWriter {
+    public ArrayListWriter(
+        public let data_: ArrayList<Byte>
+    ) { }
+
+    public init() {
+        this(ArrayList<Byte>())
+    }
+
+    public init(size: Int64) {
+        this(ArrayList(size))
+    }
+
+    @OverflowWrapping
+    public func append(val: Byte) {
+        data_.add(val)
+    }
+
+    @OverflowWrapping
+    public func appendBytes(val: Bytes) {
+        data_.add(all:val)
+    }
+
+    public prop data:Array<UInt8>{
+        get(){unsafe{data_.getRawArray()[..data_.size]}}
     }
 }

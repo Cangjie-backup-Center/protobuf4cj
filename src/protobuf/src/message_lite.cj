@@ -59,7 +59,7 @@ public abstract class MessageLite <: ToString {
      */
 
     /* message is empty */
-    protected open func m_isEmpty(): Bool{throw Exception('slim')}
+    protected open func m_isEmpty(): Bool{false}
     public func isEmpty(): Bool {
         if (m_cachedSize == 0) {
             return true
@@ -115,7 +115,7 @@ public abstract class MessageLite <: ToString {
 
     /* pack message to bytes */
     public open func pack(): Bytes {
-        let out = SimpleWriter(size)
+        let out = ArrayListWriter()
         pack(out)
 
         return out.data

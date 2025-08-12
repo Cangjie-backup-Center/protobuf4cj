@@ -11,46 +11,31 @@ import p0.p1.*
 
 //@InteropV2[ArkTS]
 public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable & JsonDeserializable<Computer> {
-    private var p_name: String
-    private var p_cpu: PbMessage<pkg_p0_p1.CPU>
+    var name: String
+    var cpu: PbMessage<pkg_p0_p1.CPU>
 
     public init(
         name!: String = "",
         cpu!: Option<pkg_p0_p1.CPU> = None
     ) {
-        this.p_name = name
-        this.p_cpu = PbMessage<pkg_p0_p1.CPU>(cpu)
-        m_init()
+        this.name = name
+        this.cpu = PbMessage<pkg_p0_p1.CPU>(cpu)
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        if (let Some(_v) <- p_cpu.data) { m_init(_v) }
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop cpu: pkg_p0_p1.CPU { get() { p_cpu.getOrDefault(this) } set(_v) { p_cpu.set(this, _v); markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (let Some(_v) <- p_cpu.nonEmptyData()) { _x += 1 + binSize(_v) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (let Some(_v) <- cpu.nonEmptyData()) { _x += 1 + binSize(_v) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_cpu.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_cpu.getOrDefault(this).unpack(subReader(src))
+                case 1 => name = src.parseString()
+                case 2 => cpu.getOrDefault(this).unpack(subReader(src))
                 case _ => m_unknown(src, _x)
             }
         }
@@ -60,8 +45,8 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (let Some(_v) <- p_cpu.nonEmptyData()) { outappend(18); out.packVarint(_v.size); _v.pack(out) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (let Some(_v) <- cpu.nonEmptyData()) { outappend(18); out.packVarint(_v.size); _v.pack(out) }
         m_unknown(out)
     }
 
@@ -76,8 +61,8 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'cpu'=>res.p_cpu = PbMessage(r.readValue<pkg_p0_p1.CPU>())
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'cpu'=>res.cpu = PbMessage(r.readValue<pkg_p0_p1.CPU>())
                             case _ => ()
                         }
                     }
@@ -90,8 +75,8 @@ public class Computer <: MessageLite & TypedMessage<Computer> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('cpu').writeValue(p_cpu)
+        w.writeName('name').writeValue(name)
+        w.writeName('cpu').writeValue(cpu)
         w.endObject()
     }
 }
@@ -106,45 +91,31 @@ public func packComputer(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDeserializable<CPU> {
-    private var p_name: String
-    private var p_frequency: Int64
+    var name: String
+    var frequency: Int64
 
     public init(
         name!: String = "",
         frequency!: Int64 = 0
     ) {
-        this.p_name = name
-        this.p_frequency = frequency
-        m_init()
+        this.name = name
+        this.frequency = frequency
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop frequency: Int64 { get() { p_frequency } set(_v) { p_frequency = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_frequency != 0) { _x += 1 + varintSize(p_frequency) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (frequency != 0) { _x += 1 + varintSize(frequency) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_frequency == 0
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_frequency = src.parseInt64()
+                case 1 => name = src.parseString()
+                case 2 => frequency = src.parseInt64()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -154,8 +125,8 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_frequency != 0) { outappend(16); out.packVarint(p_frequency) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (frequency != 0) { outappend(16); out.packVarint(frequency) }
         m_unknown(out)
     }
 
@@ -170,7 +141,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
                             case 'frequency'=>res.frequency=Int64.parse(r.readValue<String>())
                             case _ => ()
                         }
@@ -184,7 +155,7 @@ public class CPU <: MessageLite & TypedMessage<CPU> & JsonSerializable & JsonDes
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
+        w.writeName('name').writeValue(name)
         w.writeName('frequency').writeValue(frequency.toString())
         w.endObject()
     }

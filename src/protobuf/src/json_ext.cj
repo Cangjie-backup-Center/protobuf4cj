@@ -47,7 +47,9 @@ public func Bytes2Message2Json<T>(bytes: Array<Byte>): String where T <: TypedMe
 public func Json2Message2Bytes<T>(json: String): Array<Byte> where T <: MessageLite & JsonDeserializable<T> {
     let reader = JsonReader(ByteBuffer(unsafe { json.rawData() }))
     let obj = T.fromJson(reader)
-    let bytes = obj.pack()
+    let w = ArrayListWriter()
+    obj.pack(w)
+    let bytes = w.data
     return bytes
 }
 

@@ -9,12 +9,12 @@ import protobuf.*
 
 //@InteropV2[ArkTS]
 public class Person21 <: MessageLite & TypedMessage<Person21> & JsonSerializable & JsonDeserializable<Person21> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone21>
-     let socialAccounts: RepeatedMessage<SocialAccount21>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone21>
+    var socialAccounts: RepeatedMessage<SocialAccount21>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -24,53 +24,33 @@ public class Person21 <: MessageLite & TypedMessage<Person21> & JsonSerializable
         socialAccounts!: Array<SocialAccount21> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone21>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount21>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -83,9 +63,9 @@ public class Person21 <: MessageLite & TypedMessage<Person21> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -103,9 +83,9 @@ public class Person21 <: MessageLite & TypedMessage<Person21> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone21>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount21>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -121,9 +101,9 @@ public class Person21 <: MessageLite & TypedMessage<Person21> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -141,45 +121,31 @@ public func packPerson21(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone21 <: MessageLite & TypedMessage<Phone21> & JsonSerializable & JsonDeserializable<Phone21> {
-    private var p_phoneType: Int32/*PhoneType21*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType21*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType21*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType21*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -189,8 +155,8 @@ public class Phone21 <: MessageLite & TypedMessage<Phone21> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -205,8 +171,8 @@ public class Phone21 <: MessageLite & TypedMessage<Phone21> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType21*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType21*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -219,8 +185,8 @@ public class Phone21 <: MessageLite & TypedMessage<Phone21> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -241,12 +207,6 @@ public class SocialAccount21 <: MessageLite & TypedMessage<SocialAccount21> & Js
         account!: SocialAccount21_Oneof_Account = SocialAccount21_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -258,10 +218,6 @@ public class SocialAccount21 <: MessageLite & TypedMessage<SocialAccount21> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -391,19 +347,12 @@ public func packExample21(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A21 <: MessageLite & TypedMessage<A21> & JsonSerializable & JsonDeserializable<A21> {
-     let kind: RepeatedField<Int32/*Kind21*/>
+    var kind: RepeatedField<Int32/*Kind21*/>
 
     public init(
         kind!: Array<Int32/*Kind21*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind21*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -411,10 +360,6 @@ public class A21 <: MessageLite & TypedMessage<A21> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -474,12 +419,12 @@ public func packA21(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person22 <: MessageLite & TypedMessage<Person22> & JsonSerializable & JsonDeserializable<Person22> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone22>
-     let socialAccounts: RepeatedMessage<SocialAccount22>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone22>
+    var socialAccounts: RepeatedMessage<SocialAccount22>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -489,53 +434,33 @@ public class Person22 <: MessageLite & TypedMessage<Person22> & JsonSerializable
         socialAccounts!: Array<SocialAccount22> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone22>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount22>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -548,9 +473,9 @@ public class Person22 <: MessageLite & TypedMessage<Person22> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -568,9 +493,9 @@ public class Person22 <: MessageLite & TypedMessage<Person22> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone22>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount22>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -586,9 +511,9 @@ public class Person22 <: MessageLite & TypedMessage<Person22> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -606,45 +531,31 @@ public func packPerson22(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone22 <: MessageLite & TypedMessage<Phone22> & JsonSerializable & JsonDeserializable<Phone22> {
-    private var p_phoneType: Int32/*PhoneType22*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType22*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType22*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType22*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -654,8 +565,8 @@ public class Phone22 <: MessageLite & TypedMessage<Phone22> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -670,8 +581,8 @@ public class Phone22 <: MessageLite & TypedMessage<Phone22> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType22*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType22*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -684,8 +595,8 @@ public class Phone22 <: MessageLite & TypedMessage<Phone22> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -706,12 +617,6 @@ public class SocialAccount22 <: MessageLite & TypedMessage<SocialAccount22> & Js
         account!: SocialAccount22_Oneof_Account = SocialAccount22_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -723,10 +628,6 @@ public class SocialAccount22 <: MessageLite & TypedMessage<SocialAccount22> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -856,19 +757,12 @@ public func packExample22(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A22 <: MessageLite & TypedMessage<A22> & JsonSerializable & JsonDeserializable<A22> {
-     let kind: RepeatedField<Int32/*Kind22*/>
+    var kind: RepeatedField<Int32/*Kind22*/>
 
     public init(
         kind!: Array<Int32/*Kind22*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind22*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -876,10 +770,6 @@ public class A22 <: MessageLite & TypedMessage<A22> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -939,12 +829,12 @@ public func packA22(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person23 <: MessageLite & TypedMessage<Person23> & JsonSerializable & JsonDeserializable<Person23> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone23>
-     let socialAccounts: RepeatedMessage<SocialAccount23>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone23>
+    var socialAccounts: RepeatedMessage<SocialAccount23>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -954,53 +844,33 @@ public class Person23 <: MessageLite & TypedMessage<Person23> & JsonSerializable
         socialAccounts!: Array<SocialAccount23> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone23>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount23>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -1013,9 +883,9 @@ public class Person23 <: MessageLite & TypedMessage<Person23> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -1033,9 +903,9 @@ public class Person23 <: MessageLite & TypedMessage<Person23> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone23>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount23>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -1051,9 +921,9 @@ public class Person23 <: MessageLite & TypedMessage<Person23> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -1071,45 +941,31 @@ public func packPerson23(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone23 <: MessageLite & TypedMessage<Phone23> & JsonSerializable & JsonDeserializable<Phone23> {
-    private var p_phoneType: Int32/*PhoneType23*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType23*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType23*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType23*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -1119,8 +975,8 @@ public class Phone23 <: MessageLite & TypedMessage<Phone23> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -1135,8 +991,8 @@ public class Phone23 <: MessageLite & TypedMessage<Phone23> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType23*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType23*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -1149,8 +1005,8 @@ public class Phone23 <: MessageLite & TypedMessage<Phone23> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -1171,12 +1027,6 @@ public class SocialAccount23 <: MessageLite & TypedMessage<SocialAccount23> & Js
         account!: SocialAccount23_Oneof_Account = SocialAccount23_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -1188,10 +1038,6 @@ public class SocialAccount23 <: MessageLite & TypedMessage<SocialAccount23> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1321,19 +1167,12 @@ public func packExample23(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A23 <: MessageLite & TypedMessage<A23> & JsonSerializable & JsonDeserializable<A23> {
-     let kind: RepeatedField<Int32/*Kind23*/>
+    var kind: RepeatedField<Int32/*Kind23*/>
 
     public init(
         kind!: Array<Int32/*Kind23*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind23*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -1341,10 +1180,6 @@ public class A23 <: MessageLite & TypedMessage<A23> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1404,12 +1239,12 @@ public func packA23(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person24 <: MessageLite & TypedMessage<Person24> & JsonSerializable & JsonDeserializable<Person24> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone24>
-     let socialAccounts: RepeatedMessage<SocialAccount24>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone24>
+    var socialAccounts: RepeatedMessage<SocialAccount24>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -1419,53 +1254,33 @@ public class Person24 <: MessageLite & TypedMessage<Person24> & JsonSerializable
         socialAccounts!: Array<SocialAccount24> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone24>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount24>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -1478,9 +1293,9 @@ public class Person24 <: MessageLite & TypedMessage<Person24> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -1498,9 +1313,9 @@ public class Person24 <: MessageLite & TypedMessage<Person24> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone24>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount24>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -1516,9 +1331,9 @@ public class Person24 <: MessageLite & TypedMessage<Person24> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -1536,45 +1351,31 @@ public func packPerson24(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone24 <: MessageLite & TypedMessage<Phone24> & JsonSerializable & JsonDeserializable<Phone24> {
-    private var p_phoneType: Int32/*PhoneType24*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType24*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType24*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType24*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -1584,8 +1385,8 @@ public class Phone24 <: MessageLite & TypedMessage<Phone24> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -1600,8 +1401,8 @@ public class Phone24 <: MessageLite & TypedMessage<Phone24> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType24*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType24*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -1614,8 +1415,8 @@ public class Phone24 <: MessageLite & TypedMessage<Phone24> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -1636,12 +1437,6 @@ public class SocialAccount24 <: MessageLite & TypedMessage<SocialAccount24> & Js
         account!: SocialAccount24_Oneof_Account = SocialAccount24_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -1653,10 +1448,6 @@ public class SocialAccount24 <: MessageLite & TypedMessage<SocialAccount24> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1786,19 +1577,12 @@ public func packExample24(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A24 <: MessageLite & TypedMessage<A24> & JsonSerializable & JsonDeserializable<A24> {
-     let kind: RepeatedField<Int32/*Kind24*/>
+    var kind: RepeatedField<Int32/*Kind24*/>
 
     public init(
         kind!: Array<Int32/*Kind24*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind24*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -1806,10 +1590,6 @@ public class A24 <: MessageLite & TypedMessage<A24> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -1869,12 +1649,12 @@ public func packA24(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person25 <: MessageLite & TypedMessage<Person25> & JsonSerializable & JsonDeserializable<Person25> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone25>
-     let socialAccounts: RepeatedMessage<SocialAccount25>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone25>
+    var socialAccounts: RepeatedMessage<SocialAccount25>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -1884,53 +1664,33 @@ public class Person25 <: MessageLite & TypedMessage<Person25> & JsonSerializable
         socialAccounts!: Array<SocialAccount25> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone25>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount25>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -1943,9 +1703,9 @@ public class Person25 <: MessageLite & TypedMessage<Person25> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -1963,9 +1723,9 @@ public class Person25 <: MessageLite & TypedMessage<Person25> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone25>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount25>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -1981,9 +1741,9 @@ public class Person25 <: MessageLite & TypedMessage<Person25> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -2001,45 +1761,31 @@ public func packPerson25(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone25 <: MessageLite & TypedMessage<Phone25> & JsonSerializable & JsonDeserializable<Phone25> {
-    private var p_phoneType: Int32/*PhoneType25*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType25*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType25*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType25*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -2049,8 +1795,8 @@ public class Phone25 <: MessageLite & TypedMessage<Phone25> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -2065,8 +1811,8 @@ public class Phone25 <: MessageLite & TypedMessage<Phone25> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType25*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType25*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -2079,8 +1825,8 @@ public class Phone25 <: MessageLite & TypedMessage<Phone25> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -2101,12 +1847,6 @@ public class SocialAccount25 <: MessageLite & TypedMessage<SocialAccount25> & Js
         account!: SocialAccount25_Oneof_Account = SocialAccount25_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -2118,10 +1858,6 @@ public class SocialAccount25 <: MessageLite & TypedMessage<SocialAccount25> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -2251,19 +1987,12 @@ public func packExample25(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A25 <: MessageLite & TypedMessage<A25> & JsonSerializable & JsonDeserializable<A25> {
-     let kind: RepeatedField<Int32/*Kind25*/>
+    var kind: RepeatedField<Int32/*Kind25*/>
 
     public init(
         kind!: Array<Int32/*Kind25*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind25*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -2271,10 +2000,6 @@ public class A25 <: MessageLite & TypedMessage<A25> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -2334,12 +2059,12 @@ public func packA25(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person26 <: MessageLite & TypedMessage<Person26> & JsonSerializable & JsonDeserializable<Person26> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone26>
-     let socialAccounts: RepeatedMessage<SocialAccount26>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone26>
+    var socialAccounts: RepeatedMessage<SocialAccount26>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -2349,53 +2074,33 @@ public class Person26 <: MessageLite & TypedMessage<Person26> & JsonSerializable
         socialAccounts!: Array<SocialAccount26> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone26>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount26>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -2408,9 +2113,9 @@ public class Person26 <: MessageLite & TypedMessage<Person26> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -2428,9 +2133,9 @@ public class Person26 <: MessageLite & TypedMessage<Person26> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone26>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount26>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -2446,9 +2151,9 @@ public class Person26 <: MessageLite & TypedMessage<Person26> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -2466,45 +2171,31 @@ public func packPerson26(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone26 <: MessageLite & TypedMessage<Phone26> & JsonSerializable & JsonDeserializable<Phone26> {
-    private var p_phoneType: Int32/*PhoneType26*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType26*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType26*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType26*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -2514,8 +2205,8 @@ public class Phone26 <: MessageLite & TypedMessage<Phone26> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -2530,8 +2221,8 @@ public class Phone26 <: MessageLite & TypedMessage<Phone26> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType26*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType26*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -2544,8 +2235,8 @@ public class Phone26 <: MessageLite & TypedMessage<Phone26> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -2566,12 +2257,6 @@ public class SocialAccount26 <: MessageLite & TypedMessage<SocialAccount26> & Js
         account!: SocialAccount26_Oneof_Account = SocialAccount26_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -2583,10 +2268,6 @@ public class SocialAccount26 <: MessageLite & TypedMessage<SocialAccount26> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -2716,19 +2397,12 @@ public func packExample26(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A26 <: MessageLite & TypedMessage<A26> & JsonSerializable & JsonDeserializable<A26> {
-     let kind: RepeatedField<Int32/*Kind26*/>
+    var kind: RepeatedField<Int32/*Kind26*/>
 
     public init(
         kind!: Array<Int32/*Kind26*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind26*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -2736,10 +2410,6 @@ public class A26 <: MessageLite & TypedMessage<A26> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -2799,12 +2469,12 @@ public func packA26(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person27 <: MessageLite & TypedMessage<Person27> & JsonSerializable & JsonDeserializable<Person27> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone27>
-     let socialAccounts: RepeatedMessage<SocialAccount27>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone27>
+    var socialAccounts: RepeatedMessage<SocialAccount27>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -2814,53 +2484,33 @@ public class Person27 <: MessageLite & TypedMessage<Person27> & JsonSerializable
         socialAccounts!: Array<SocialAccount27> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone27>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount27>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -2873,9 +2523,9 @@ public class Person27 <: MessageLite & TypedMessage<Person27> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -2893,9 +2543,9 @@ public class Person27 <: MessageLite & TypedMessage<Person27> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone27>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount27>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -2911,9 +2561,9 @@ public class Person27 <: MessageLite & TypedMessage<Person27> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -2931,45 +2581,31 @@ public func packPerson27(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone27 <: MessageLite & TypedMessage<Phone27> & JsonSerializable & JsonDeserializable<Phone27> {
-    private var p_phoneType: Int32/*PhoneType27*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType27*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType27*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType27*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -2979,8 +2615,8 @@ public class Phone27 <: MessageLite & TypedMessage<Phone27> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -2995,8 +2631,8 @@ public class Phone27 <: MessageLite & TypedMessage<Phone27> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType27*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType27*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -3009,8 +2645,8 @@ public class Phone27 <: MessageLite & TypedMessage<Phone27> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -3031,12 +2667,6 @@ public class SocialAccount27 <: MessageLite & TypedMessage<SocialAccount27> & Js
         account!: SocialAccount27_Oneof_Account = SocialAccount27_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -3048,10 +2678,6 @@ public class SocialAccount27 <: MessageLite & TypedMessage<SocialAccount27> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3181,19 +2807,12 @@ public func packExample27(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A27 <: MessageLite & TypedMessage<A27> & JsonSerializable & JsonDeserializable<A27> {
-     let kind: RepeatedField<Int32/*Kind27*/>
+    var kind: RepeatedField<Int32/*Kind27*/>
 
     public init(
         kind!: Array<Int32/*Kind27*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind27*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -3201,10 +2820,6 @@ public class A27 <: MessageLite & TypedMessage<A27> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3264,12 +2879,12 @@ public func packA27(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person28 <: MessageLite & TypedMessage<Person28> & JsonSerializable & JsonDeserializable<Person28> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone28>
-     let socialAccounts: RepeatedMessage<SocialAccount28>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone28>
+    var socialAccounts: RepeatedMessage<SocialAccount28>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -3279,53 +2894,33 @@ public class Person28 <: MessageLite & TypedMessage<Person28> & JsonSerializable
         socialAccounts!: Array<SocialAccount28> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone28>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount28>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -3338,9 +2933,9 @@ public class Person28 <: MessageLite & TypedMessage<Person28> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -3358,9 +2953,9 @@ public class Person28 <: MessageLite & TypedMessage<Person28> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone28>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount28>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -3376,9 +2971,9 @@ public class Person28 <: MessageLite & TypedMessage<Person28> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -3396,45 +2991,31 @@ public func packPerson28(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone28 <: MessageLite & TypedMessage<Phone28> & JsonSerializable & JsonDeserializable<Phone28> {
-    private var p_phoneType: Int32/*PhoneType28*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType28*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType28*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType28*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -3444,8 +3025,8 @@ public class Phone28 <: MessageLite & TypedMessage<Phone28> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -3460,8 +3041,8 @@ public class Phone28 <: MessageLite & TypedMessage<Phone28> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType28*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType28*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -3474,8 +3055,8 @@ public class Phone28 <: MessageLite & TypedMessage<Phone28> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -3496,12 +3077,6 @@ public class SocialAccount28 <: MessageLite & TypedMessage<SocialAccount28> & Js
         account!: SocialAccount28_Oneof_Account = SocialAccount28_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -3513,10 +3088,6 @@ public class SocialAccount28 <: MessageLite & TypedMessage<SocialAccount28> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3646,19 +3217,12 @@ public func packExample28(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A28 <: MessageLite & TypedMessage<A28> & JsonSerializable & JsonDeserializable<A28> {
-     let kind: RepeatedField<Int32/*Kind28*/>
+    var kind: RepeatedField<Int32/*Kind28*/>
 
     public init(
         kind!: Array<Int32/*Kind28*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind28*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -3666,10 +3230,6 @@ public class A28 <: MessageLite & TypedMessage<A28> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -3729,12 +3289,12 @@ public func packA28(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person29 <: MessageLite & TypedMessage<Person29> & JsonSerializable & JsonDeserializable<Person29> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone29>
-     let socialAccounts: RepeatedMessage<SocialAccount29>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone29>
+    var socialAccounts: RepeatedMessage<SocialAccount29>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -3744,53 +3304,33 @@ public class Person29 <: MessageLite & TypedMessage<Person29> & JsonSerializable
         socialAccounts!: Array<SocialAccount29> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone29>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount29>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -3803,9 +3343,9 @@ public class Person29 <: MessageLite & TypedMessage<Person29> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -3823,9 +3363,9 @@ public class Person29 <: MessageLite & TypedMessage<Person29> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone29>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount29>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -3841,9 +3381,9 @@ public class Person29 <: MessageLite & TypedMessage<Person29> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -3861,45 +3401,31 @@ public func packPerson29(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone29 <: MessageLite & TypedMessage<Phone29> & JsonSerializable & JsonDeserializable<Phone29> {
-    private var p_phoneType: Int32/*PhoneType29*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType29*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType29*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType29*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -3909,8 +3435,8 @@ public class Phone29 <: MessageLite & TypedMessage<Phone29> & JsonSerializable &
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -3925,8 +3451,8 @@ public class Phone29 <: MessageLite & TypedMessage<Phone29> & JsonSerializable &
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType29*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType29*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -3939,8 +3465,8 @@ public class Phone29 <: MessageLite & TypedMessage<Phone29> & JsonSerializable &
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -3961,12 +3487,6 @@ public class SocialAccount29 <: MessageLite & TypedMessage<SocialAccount29> & Js
         account!: SocialAccount29_Oneof_Account = SocialAccount29_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -3978,10 +3498,6 @@ public class SocialAccount29 <: MessageLite & TypedMessage<SocialAccount29> & Js
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -4111,19 +3627,12 @@ public func packExample29(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A29 <: MessageLite & TypedMessage<A29> & JsonSerializable & JsonDeserializable<A29> {
-     let kind: RepeatedField<Int32/*Kind29*/>
+    var kind: RepeatedField<Int32/*Kind29*/>
 
     public init(
         kind!: Array<Int32/*Kind29*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind29*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -4131,10 +3640,6 @@ public class A29 <: MessageLite & TypedMessage<A29> & JsonSerializable & JsonDes
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -4194,12 +3699,12 @@ public func packA29(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Person210 <: MessageLite & TypedMessage<Person210> & JsonSerializable & JsonDeserializable<Person210> {
-    private var p_name: String
-    private var p_id: Int32
-    private var p_email: String
-     let phones: RepeatedMessage<Phone210>
-     let socialAccounts: RepeatedMessage<SocialAccount210>
-     let associates: MapField<String, String>
+    var name: String
+    var id: Int32
+    var email: String
+    var phones: RepeatedMessage<Phone210>
+    var socialAccounts: RepeatedMessage<SocialAccount210>
+    var associates: MapField<String, String>
 
     public init(
         name!: String = "",
@@ -4209,53 +3714,33 @@ public class Person210 <: MessageLite & TypedMessage<Person210> & JsonSerializab
         socialAccounts!: Array<SocialAccount210> = [],
         associates!: MapField<String, String> = MapField()
     ) {
-        this.p_name = name
-        this.p_id = id
-        this.p_email = email
+        this.name = name
+        this.id = id
+        this.email = email
         this.phones = RepeatedMessage<Phone210>(phones)
         this.socialAccounts = RepeatedMessage<SocialAccount210>(socialAccounts)
         this.associates = MapField<String, String>(associates)
-        m_init()
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(phones)
-        m_init(socialAccounts)
-        m_init(associates)
-        m_innerInit()
-    }
-
-    mut prop name: String { get() { p_name } set(_v) { p_name = _v; markDirty() } }
-
-    mut prop id: Int32 { get() { p_id } set(_v) { p_id = _v; markDirty() } }
-
-    mut prop email: String { get() { p_email } set(_v) { p_email = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (!p_name.isEmpty()) { _x += 1 + binSize(p_name) }
-        if (p_id != 0) { _x += 1 + varintSize(p_id) }
-        if (!p_email.isEmpty()) { _x += 1 + binSize(p_email) }
+        if (!name.isEmpty()) { _x += 1 + binSize(name) }
+        if (id != 0) { _x += 1 + varintSize(id) }
+        if (!email.isEmpty()) { _x += 1 + binSize(email) }
         if (!phones.isEmpty()) { for (_i in phones) { _x += 1 + binSize(_i) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { _x += 1 + binSize(_i) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; _x += 1 + varintSize(_s) + _s } }
         return _x
     }
 
-    protected func m_isEmpty(): Bool {
-        p_name.isEmpty() && p_id == 0 && p_email.isEmpty() && phones.isEmpty() && socialAccounts.isEmpty() &&
-        associates.isEmpty()
-    }
-
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_name = src.parseString()
-                case 2 => p_id = src.parseInt32()
-                case 3 => p_email = src.parseString()
+                case 1 => name = src.parseString()
+                case 2 => id = src.parseInt32()
+                case 3 => email = src.parseString()
                 case 4 => s_add(phones, src)
                 case 5 => s_add(socialAccounts, src)
                 case 6 => let _s = subReader(src); var _k = ""; var _v = ""; while (!_s.isEmpty()) { match (_s.parseTag()[0]) { case 1 => _k = _s.parseString() case 2 => _v = _s.parseString() case _ => throw ParseValueExecption("map") } }; s_add(associates, _k, _v)
@@ -4268,9 +3753,9 @@ public class Person210 <: MessageLite & TypedMessage<Person210> & JsonSerializab
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (!p_name.isEmpty()) { outappend(10); out.packBin(p_name) }
-        if (p_id != 0) { outappend(16); out.packVarint(p_id) }
-        if (!p_email.isEmpty()) { outappend(26); out.packBin(p_email) }
+        if (!name.isEmpty()) { outappend(10); out.packBin(name) }
+        if (id != 0) { outappend(16); out.packVarint(id) }
+        if (!email.isEmpty()) { outappend(26); out.packBin(email) }
         if (!phones.isEmpty()) { for (_i in phones) { outappend(34); out.packVarint(_i.size); _i.pack(out) } }
         if (!socialAccounts.isEmpty()) { for (_i in socialAccounts) { outappend(42); out.packVarint(_i.size); _i.pack(out) } }
         if (!associates.isEmpty()) { for ((_k, _v) in associates) { outappend(50); var _s = 0; if (!_k.isEmpty()) { _s += 1 + binSize(_k) }; if (!_v.isEmpty()) { _s += 1 + binSize(_v) }; out.packVarint(_s); if (!_k.isEmpty()) { outappend(10); out.packBin(_k) }; if (!_v.isEmpty()) { outappend(18); out.packBin(_v) } } }
@@ -4288,9 +3773,9 @@ public class Person210 <: MessageLite & TypedMessage<Person210> & JsonSerializab
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'name'=>res.p_name = r.readValue<String>()
-                            case 'id'=>res.p_id = r.readValue<Int32>()
-                            case 'email'=>res.p_email = r.readValue<String>()
+                            case 'name'=>res.name = r.readValue<String>()
+                            case 'id'=>res.id = r.readValue<Int32>()
+                            case 'email'=>res.email = r.readValue<String>()
                             case 'phones'=>res.phones.appendAll(r.readValue<Array<Phone210>>())
                             case 'socialAccounts'=>res.socialAccounts.appendAll(r.readValue<Array<SocialAccount210>>())
                             case 'associates'=>res.associates.putAll(r.readValue<HashMap<String, String>>())
@@ -4306,9 +3791,9 @@ public class Person210 <: MessageLite & TypedMessage<Person210> & JsonSerializab
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('name').writeValue(p_name)
-        w.writeName('id').writeValue(p_id)
-        w.writeName('email').writeValue(p_email)
+        w.writeName('name').writeValue(name)
+        w.writeName('id').writeValue(id)
+        w.writeName('email').writeValue(email)
         w.writeName('phones').writeValue(phones.getRawData())
         w.writeName('socialAccounts').writeValue(socialAccounts.getRawData())
         w.writeName('associates').writeValue(associates.getRawData())
@@ -4326,45 +3811,31 @@ public func packPerson210(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class Phone210 <: MessageLite & TypedMessage<Phone210> & JsonSerializable & JsonDeserializable<Phone210> {
-    private var p_phoneType: Int32/*PhoneType210*/
-    private var p_phoneNumber: String
+    var phoneType: Int32/*PhoneType210*/
+    var phoneNumber: String
 
     public init(
         phoneType!: Int32/*PhoneType210*/ = 0i32,
         phoneNumber!: String = ""
     ) {
-        this.p_phoneType = phoneType
-        this.p_phoneNumber = phoneNumber
-        m_init()
+        this.phoneType = phoneType
+        this.phoneNumber = phoneNumber
     }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
-    }
-
-    mut prop phoneType: Int32/*PhoneType210*/ { get() { p_phoneType } set(_v) { p_phoneType = _v; markDirty() } }
-
-    mut prop phoneNumber: String { get() { p_phoneNumber } set(_v) { p_phoneNumber = _v; markDirty() } }
 
     //@InteropV2[ArkTS,Invisible]
     protected func m_size(): Int64 {
         var _x = 0
-        if (p_phoneType!=-1) { _x += 1 + sintSize(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { _x += 1 + binSize(p_phoneNumber) }
+        if (phoneType!=-1) { _x += 1 + sintSize(phoneType) }
+        if (!phoneNumber.isEmpty()) { _x += 1 + binSize(phoneNumber) }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        phoneType == -1 && p_phoneNumber.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
         while (!src.isEmpty()) {
             let _x = src.parseTag()
             match (_x[0]) {
-                case 1 => p_phoneType = (src.parseInt32())
-                case 2 => p_phoneNumber = src.parseString()
+                case 1 => phoneType = (src.parseInt32())
+                case 2 => phoneNumber = src.parseString()
                 case _ => m_unknown(src, _x)
             }
         }
@@ -4374,8 +3845,8 @@ public class Phone210 <: MessageLite & TypedMessage<Phone210> & JsonSerializable
     //@InteropV2[ArkTS,Invisible]
     public func pack(out: BytesWriter): Unit {
         let outappend=out.append
-        if (p_phoneType!=-1) { outappend(8); out.packVarint(p_phoneType) }
-        if (!p_phoneNumber.isEmpty()) { outappend(18); out.packBin(p_phoneNumber) }
+        if (phoneType!=-1) { outappend(8); out.packVarint(phoneType) }
+        if (!phoneNumber.isEmpty()) { outappend(18); out.packBin(phoneNumber) }
         m_unknown(out)
     }
 
@@ -4390,8 +3861,8 @@ public class Phone210 <: MessageLite & TypedMessage<Phone210> & JsonSerializable
                     while (r.peek() != EndObject) {
                         let n = r.readName()
                         match (n) {
-                            case 'phoneType'=>res.p_phoneType = r.readValue<Int32/*PhoneType210*/>()
-                            case 'phoneNumber'=>res.p_phoneNumber = r.readValue<String>()
+                            case 'phoneType'=>res.phoneType = r.readValue<Int32/*PhoneType210*/>()
+                            case 'phoneNumber'=>res.phoneNumber = r.readValue<String>()
                             case _ => ()
                         }
                     }
@@ -4404,8 +3875,8 @@ public class Phone210 <: MessageLite & TypedMessage<Phone210> & JsonSerializable
     }
     public func toJson(w: JsonWriter): Unit {
         w.startObject()
-        w.writeName('phoneType').writeValue(p_phoneType)
-        w.writeName('phoneNumber').writeValue(p_phoneNumber)
+        w.writeName('phoneType').writeValue(phoneType)
+        w.writeName('phoneNumber').writeValue(phoneNumber)
         w.endObject()
     }
 }
@@ -4426,12 +3897,6 @@ public class SocialAccount210 <: MessageLite & TypedMessage<SocialAccount210> & 
         account!: SocialAccount210_Oneof_Account = SocialAccount210_Oneof_Account.None
     ) {
         this.account = account
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -4443,10 +3908,6 @@ public class SocialAccount210 <: MessageLite & TypedMessage<SocialAccount210> & 
             case _ => ()
         }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        match(account){case None=>true;case _=>false}
     }
 
     public func unpack(src: BytesReader): Unit {
@@ -4576,19 +4037,12 @@ public func packExample210(json: String): Array<Byte> {
 
 //@InteropV2[ArkTS]
 public class A210 <: MessageLite & TypedMessage<A210> & JsonSerializable & JsonDeserializable<A210> {
-     let kind: RepeatedField<Int32/*Kind210*/>
+    var kind: RepeatedField<Int32/*Kind210*/>
 
     public init(
         kind!: Array<Int32/*Kind210*/> = []
     ) {
         this.kind = RepeatedField<Int32/*Kind210*/>(kind)
-        m_init()
-    }
-
-    //@InteropV2[ArkTS,Invisible]
-    private func m_init():Unit {
-        m_init(kind)
-        m_innerInit()
     }
 
     //@InteropV2[ArkTS,Invisible]
@@ -4596,10 +4050,6 @@ public class A210 <: MessageLite & TypedMessage<A210> & JsonSerializable & JsonD
         var _x = 0
         if (!kind.isEmpty()) { var _s = 0; for (_i in kind) { _s += varintSize(_i) }; _x += 1 + varintSize(_s) + _s }
         return _x
-    }
-
-    protected func m_isEmpty(): Bool {
-        kind.isEmpty()
     }
 
     public func unpack(src: BytesReader): Unit {
