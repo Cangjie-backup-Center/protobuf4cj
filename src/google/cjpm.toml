@@ -1,7 +1,7 @@
 [dependencies]
   protobuf = { path = "../protobuf"}
 [package]
-  cjc-version = "1.0.0"
+  cjc-version = "1.1.0"
   compile-option = ""
   description = "google.protobuf cj translation"
   link-option = ""
@@ -10,5 +10,5 @@
   override-compile-option = "-O2"
   src-dir = ""
   target-dir = "../../target"
-  version = "1.0.2"
+  version = "1.0.3"
   package-configuration = {}
